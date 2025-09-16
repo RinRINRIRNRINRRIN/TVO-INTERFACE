@@ -166,6 +166,8 @@ namespace TRUCKSCALE_TVO.SQL
             Log.Information($"Note  (หมายเหตุ) : {weightModel.NOTE}");
             Log.Information($"SO  (Sell order) : {weightModel.SO_NO}");
             Log.Information($"SO  (Sell order) : {weightModel.DO_NO}");
+            Log.Information($"Remark1  : {weightModel.REMARK1}");
+            Log.Information($"Remark2  : {weightModel.REMARK2}");
             Log.Information($"ประเภทการดึงข้อมูล  : {weightModel.CallType}");
             #endregion
         }
@@ -182,8 +184,8 @@ namespace TRUCKSCALE_TVO.SQL
                 string time_out = DateTime.Now.ToString("HH:mm:ss", System.Globalization.CultureInfo.CreateSpecificCulture("en-EN"));
 
 
-                sql = $"INSERT INTO TSC_Finsh_WG (QUEUE_NO,STATION_ID,QUEUE_ID,PLANT,QA_NO,TRUCK1,CITY1,TRUCK2,CITY2,QA_DATE,CUST_NO,NAME1,ZGROUP,GROUP_NAME,QTY_AVAIL,UOM,Q_PLANNING,Type_CAR,WEIGHT_LIMIT,DATETIME_IN,TIME_IN,WEIGHT_IN,DATETIME_OUT,TIME_OUT,WEIGHT_OUT,WEIGHT_NET,STATUS_SEND_SERVER,STATUS_SEND_SAP,Size,Note,SO,CallType,DO,STATION_ID_IN,STATION_ID_OUT)" +
-                                         "VALUES(@QUEUE_NO,@STATION_ID,@QUEUE_ID,@PLANT,@QA_NO,@TRUCK1,@CITY1,@TRUCK2,@CITY2,@QA_DATE,@CUST_NO,@NAME1,@ZGROUP,@GROUP_NAME,@QTY_AVAIL,@UOM,@Q_PLANNING,@Type_CAR,@WEIGHT_LIMIT,@DATETIME_IN,@TIME_IN,@WEIGHT_IN,@DATETIME_OUT,@TIME_OUT,@WEIGHT_OUT,@WEIGHT_NET,@STATUS_SEND_SERVER,@STATUS_SEND_SAP,@Size,@Note,@SO,@CallType,@DO,@STATION_ID_IN,@STATION_ID_OUT)";
+                sql = $"INSERT INTO TSC_Finsh_WG (QUEUE_NO,STATION_ID,QUEUE_ID,PLANT,QA_NO,TRUCK1,CITY1,TRUCK2,CITY2,QA_DATE,CUST_NO,NAME1,ZGROUP,GROUP_NAME,QTY_AVAIL,UOM,Q_PLANNING,Type_CAR,WEIGHT_LIMIT,DATETIME_IN,TIME_IN,WEIGHT_IN,DATETIME_OUT,TIME_OUT,WEIGHT_OUT,WEIGHT_NET,STATUS_SEND_SERVER,STATUS_SEND_SAP,Size,Note,SO,CallType,DO,STATION_ID_IN,STATION_ID_OUT,Remark1,Remark2)" +
+                                         "VALUES(@QUEUE_NO,@STATION_ID,@QUEUE_ID,@PLANT,@QA_NO,@TRUCK1,@CITY1,@TRUCK2,@CITY2,@QA_DATE,@CUST_NO,@NAME1,@ZGROUP,@GROUP_NAME,@QTY_AVAIL,@UOM,@Q_PLANNING,@Type_CAR,@WEIGHT_LIMIT,@DATETIME_IN,@TIME_IN,@WEIGHT_IN,@DATETIME_OUT,@TIME_OUT,@WEIGHT_OUT,@WEIGHT_NET,@STATUS_SEND_SERVER,@STATUS_SEND_SAP,@Size,@Note,@SO,@CallType,@DO,@STATION_ID_IN,@STATION_ID_OUT,@Remark1,@Remark2)";
 
                 #region Query
 
@@ -223,6 +225,8 @@ namespace TRUCKSCALE_TVO.SQL
                 cmd.Parameters.Add(new SqlParameter("@DO", weightModel.DO_NO));
                 cmd.Parameters.Add(new SqlParameter("@STATION_ID_IN", weightModel.WeightStationIn));
                 cmd.Parameters.Add(new SqlParameter("@STATION_ID_OUT", weightModel.WeightStationOut));
+                cmd.Parameters.Add(new SqlParameter("@Remark1", weightModel.REMARK1));
+                cmd.Parameters.Add(new SqlParameter("@Remark2", weightModel.REMARK2));
                 cmd.ExecuteNonQuery();
                 #endregion
 
