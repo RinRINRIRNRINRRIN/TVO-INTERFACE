@@ -1,0 +1,126 @@
+﻿using System;
+using System.Windows.Forms;
+using TRUCKSCALE_TVO.functions;
+using TRUCKSCALE_TVO.SQL;
+
+namespace TRUCKSCALE_TVO
+{
+    public partial class frm_main : Form
+    {
+        public frm_main()
+        {
+            InitializeComponent();
+        }
+
+        private void frm_main_Load(object sender, EventArgs e)
+        {
+            lblFullName.Text = account.fullname;
+            lblLevel.Text = account.position;
+            lbl_Plant.Text = config._plant;
+            lbl_staion.Text = config._station;
+        }
+
+        private void บญชผใชงานToolStripMenuItem_Click(object sender, EventArgs e)// ปุ่ม Menu ออกจากระบบ
+        {
+
+            frm_account AccountForm = new frm_account();
+            AccountForm.ShowDialog();
+
+        }
+
+        private void frm_main_FormClosed(object sender, FormClosedEventArgs e)// ปุ่ม กากยาท ปิดโปรแกรม
+        {
+            Console.Write("Good");
+
+            MessageBox.Show("Good");
+            Application.Exit();
+        }
+
+        private void Exit_ToolStripMenuItem_Click(object sender, EventArgs e) // ปุ่ม Menu ออกจากระบบ
+        {
+            Application.Exit();
+        }
+
+        private void Setting_ToolStripMenuItem_Click(object sender, EventArgs e) // ปุ่ม Menu ตั้งค่า Setting
+        {
+            frm_setting SettingForm = new frm_setting();
+
+            SettingForm.lvl = lblLevel.Text;
+            SettingForm.NameUser = lblFullName.Text;
+
+            SettingForm.ShowDialog();
+
+        }
+
+
+
+        private void frm_main_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.F9)
+            {
+                var version = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version;
+                string versions = $"{version.Major}.{version.Minor}.{version.Build}";
+                MessageBox.Show("เกี่ยวกับโปรแกรม\n" +
+                    "เวอร์ชั่นกระทรวง : 5.2.0\n" +
+                    $"เวอร์ชั่นโปรแกรม : {versions}\n" +
+                    $"บิวต์เวอร์ชั่น : {version}", "About", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+        }
+
+        private void บรษทลกคาToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frm_AddCut_Pro frm_AddCut_Pro = new frm_AddCut_Pro();
+            frm_AddCut_Pro.ShowDialog();
+        }
+
+        private void สนคาToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmProduct frmProduct = new frmProduct();
+            frmProduct.ShowDialog();
+        }
+
+
+        private void ขอมลคางสงSAPToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmReSendSAP frmReSendSAP = new frmReSendSAP();
+            frmReSendSAP.ShowDialog();
+        }
+
+        private void ขอมลคางสงSERVERToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmReSendServer frmReSendServer = new frmReSendServer();
+            frmReSendServer.ShowDialog();
+        }
+        private void ขอมลชงสำเรจToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmReport frmReport = new frmReport();
+            frmReport.ShowDialog();
+        }
+
+        private void SelectMenu(object sender, EventArgs e)
+        {
+            ToolStripMenuItem ts = sender as ToolStripMenuItem;
+            switch (ts.Tag)
+            {
+                case "CARQ":
+                    frmGetCarQ frmGetCarQ = new frmGetCarQ();
+                    frmGetCarQ.ShowDialog();
+                    break;
+                case "ETICKET":
+                    frmGetETicket frmGetETicket = new frmGetETicket();
+                    frmGetETicket.ShowDialog();
+                    break;
+                case "MANUAL":
+                    frmKeyManualData frmKeyManualData = new frmKeyManualData();
+                    frmKeyManualData.ShowDialog();
+                    break;
+            }
+        }
+
+        private void toolStripMenuItem1_Click(object sender, EventArgs e)
+        {
+            frmTest frmTest = new frmTest();
+            frmTest.ShowDialog();
+        }
+    }
+}

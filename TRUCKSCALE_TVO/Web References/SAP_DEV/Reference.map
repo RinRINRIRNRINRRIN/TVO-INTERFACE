@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DiscoveryClientResultsFile xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Results>
+    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.ContractReference" url="http://tvodev.office.tvothai.com:8000/sap/bc/srt/wsdl/srvc_4AE3736D2C521EDCA6F09519AC7E8031/wsdl11/allinone/ws_policy/document?sap-client=200?wsdl" filename="document.wsdl" />
+  </Results>
+</DiscoveryClientResultsFile>

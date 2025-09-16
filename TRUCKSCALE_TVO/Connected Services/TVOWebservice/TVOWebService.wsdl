@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="CarQueue_Data">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="p_plant" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="p_qa_date" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="p_qa_no" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CarQueue_DataResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CarQueue_DataResult" type="tns:QueueOfCar" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="QueueOfCar">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Queue_id" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Plant" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Qa_date" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Qa_no" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Truck1" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="City1" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Truck2" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="City2" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Cust_no" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Name1" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Zgroup" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Qty" type="s:double" />
+          <s:element minOccurs="0" maxOccurs="1" name="Uom" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Zsize" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Remark" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="QPlanning" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Queue_Status_ID" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="MsgID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="MsgDescript" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Queue_TBL">
+            <s:complexType>
+              <s:sequence>
+                <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+              </s:sequence>
+            </s:complexType>
+          </s:element>
+        </s:sequence>
+      </s:complexType>
+      <s:element name="CarQueue_Tagno">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="p_tagno" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="p_qa_date" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CarQueue_TagnoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CarQueue_TagnoResult" type="tns:QueueOfCar" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CarQueue_Json">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="p_plant" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="p_qa_date" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="p_q_status_id" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CarQueue_JsonResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CarQueue_JsonResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Chk_Password">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="p_userid" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="p_password" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Chk_PasswordResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="Chk_PasswordResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Unlock_User">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="p_user_lock_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="p_password_admin" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Unlock_UserResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="Unlock_UserResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="CarQueue_DataSoapIn">
+    <wsdl:part name="parameters" element="tns:CarQueue_Data" />
+  </wsdl:message>
+  <wsdl:message name="CarQueue_DataSoapOut">
+    <wsdl:part name="parameters" element="tns:CarQueue_DataResponse" />
+  </wsdl:message>
+  <wsdl:message name="CarQueue_TagnoSoapIn">
+    <wsdl:part name="parameters" element="tns:CarQueue_Tagno" />
+  </wsdl:message>
+  <wsdl:message name="CarQueue_TagnoSoapOut">
+    <wsdl:part name="parameters" element="tns:CarQueue_TagnoResponse" />
+  </wsdl:message>
+  <wsdl:message name="CarQueue_JsonSoapIn">
+    <wsdl:part name="parameters" element="tns:CarQueue_Json" />
+  </wsdl:message>
+  <wsdl:message name="CarQueue_JsonSoapOut">
+    <wsdl:part name="parameters" element="tns:CarQueue_JsonResponse" />
+  </wsdl:message>
+  <wsdl:message name="Chk_PasswordSoapIn">
+    <wsdl:part name="parameters" element="tns:Chk_Password" />
+  </wsdl:message>
+  <wsdl:message name="Chk_PasswordSoapOut">
+    <wsdl:part name="parameters" element="tns:Chk_PasswordResponse" />
+  </wsdl:message>
+  <wsdl:message name="Unlock_UserSoapIn">
+    <wsdl:part name="parameters" element="tns:Unlock_User" />
+  </wsdl:message>
+  <wsdl:message name="Unlock_UserSoapOut">
+    <wsdl:part name="parameters" element="tns:Unlock_UserResponse" />
+  </wsdl:message>
+  <wsdl:portType name="TVOWebServiceSoap">
+    <wsdl:operation name="CarQueue_Data">
+      <wsdl:input message="tns:CarQueue_DataSoapIn" />
+      <wsdl:output message="tns:CarQueue_DataSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CarQueue_Tagno">
+      <wsdl:input message="tns:CarQueue_TagnoSoapIn" />
+      <wsdl:output message="tns:CarQueue_TagnoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CarQueue_Json">
+      <wsdl:input message="tns:CarQueue_JsonSoapIn" />
+      <wsdl:output message="tns:CarQueue_JsonSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Chk_Password">
+      <wsdl:input message="tns:Chk_PasswordSoapIn" />
+      <wsdl:output message="tns:Chk_PasswordSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Unlock_User">
+      <wsdl:input message="tns:Unlock_UserSoapIn" />
+      <wsdl:output message="tns:Unlock_UserSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="TVOWebServiceSoap" type="tns:TVOWebServiceSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="CarQueue_Data">
+      <soap:operation soapAction="http://tempuri.org/CarQueue_Data" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CarQueue_Tagno">
+      <soap:operation soapAction="http://tempuri.org/CarQueue_Tagno" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CarQueue_Json">
+      <soap:operation soapAction="http://tempuri.org/CarQueue_Json" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Chk_Password">
+      <soap:operation soapAction="http://tempuri.org/Chk_Password" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Unlock_User">
+      <soap:operation soapAction="http://tempuri.org/Unlock_User" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="TVOWebServiceSoap12" type="tns:TVOWebServiceSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="CarQueue_Data">
+      <soap12:operation soapAction="http://tempuri.org/CarQueue_Data" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CarQueue_Tagno">
+      <soap12:operation soapAction="http://tempuri.org/CarQueue_Tagno" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CarQueue_Json">
+      <soap12:operation soapAction="http://tempuri.org/CarQueue_Json" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Chk_Password">
+      <soap12:operation soapAction="http://tempuri.org/Chk_Password" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Unlock_User">
+      <soap12:operation soapAction="http://tempuri.org/Unlock_User" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="TVOWebService">
+    <wsdl:port name="TVOWebServiceSoap" binding="tns:TVOWebServiceSoap">
+      <soap:address location="http://192.168.3.3:8000/TVOWebService.asmx" />
+    </wsdl:port>
+    <wsdl:port name="TVOWebServiceSoap12" binding="tns:TVOWebServiceSoap12">
+      <soap12:address location="http://192.168.3.3:8000/TVOWebService.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

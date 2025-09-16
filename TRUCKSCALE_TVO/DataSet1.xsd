@@ -1,0 +1,402 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DataSet1" targetNamespace="http://tempuri.org/DataSet1.xsd" xmlns:mstns="http://tempuri.org/DataSet1.xsd" xmlns="http://tempuri.org/DataSet1.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="2" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="Settings" AppSettingsPropertyName="TRUCKSCALEConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="TRUCKSCALEConnectionString (Settings)" ParameterPrefix="@" PropertyReference="ApplicationSettings.TRUCKSCALE_TVO.Properties.Settings.GlobalReference.Default.TRUCKSCALEConnectionString" Provider="System.Data.SqlClient" />
+          <Connection AppSettingsObjectName="Settings" AppSettingsPropertyName="ConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="ConnectionString (Settings)" ParameterPrefix="@" PropertyReference="ApplicationSettings.TRUCKSCALE_TVO.Properties.Settings.GlobalReference.Default.ConnectionString" Provider="System.Data.SqlClient" />
+          <Connection AppSettingsObjectName="Settings" AppSettingsPropertyName="DATATRUCKSCALEConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="DATATRUCKSCALEConnectionString (Settings)" ParameterPrefix="@" PropertyReference="ApplicationSettings.TRUCKSCALE_TVO.Properties.Settings.GlobalReference.Default.DATATRUCKSCALEConnectionString" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="TSC_Finsh_WGTableAdapter" GeneratorDataComponentClassName="TSC_Finsh_WGTableAdapter" Name="TSC_Finsh_WG" UserDataComponentName="TSC_Finsh_WGTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="DATATRUCKSCALEConnectionString (Settings)" DbObjectName="DATATRUCKSCALE.dbo.TSC_Finsh_WG" DbObjectType="Table" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="true" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetData" UserSourceName="Fill">
+                <DeleteCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="false">
+                    <CommandText>DELETE FROM [TSC_Finsh_WG] WHERE (([QUEUE_NO] = @Original_QUEUE_NO) AND ((@IsNull_STATION_ID = 1 AND [STATION_ID] IS NULL) OR ([STATION_ID] = @Original_STATION_ID)) AND ((@IsNull_QUEUE_ID = 1 AND [QUEUE_ID] IS NULL) OR ([QUEUE_ID] = @Original_QUEUE_ID)) AND ((@IsNull_PLANT = 1 AND [PLANT] IS NULL) OR ([PLANT] = @Original_PLANT)) AND ((@IsNull_QA_NO = 1 AND [QA_NO] IS NULL) OR ([QA_NO] = @Original_QA_NO)) AND ((@IsNull_TRUCK1 = 1 AND [TRUCK1] IS NULL) OR ([TRUCK1] = @Original_TRUCK1)) AND ((@IsNull_CITY1 = 1 AND [CITY1] IS NULL) OR ([CITY1] = @Original_CITY1)) AND ((@IsNull_TRUCK2 = 1 AND [TRUCK2] IS NULL) OR ([TRUCK2] = @Original_TRUCK2)) AND ((@IsNull_CITY2 = 1 AND [CITY2] IS NULL) OR ([CITY2] = @Original_CITY2)) AND ((@IsNull_QA_DATE = 1 AND [QA_DATE] IS NULL) OR ([QA_DATE] = @Original_QA_DATE)) AND ((@IsNull_CUST_NO = 1 AND [CUST_NO] IS NULL) OR ([CUST_NO] = @Original_CUST_NO)) AND ((@IsNull_NAME1 = 1 AND [NAME1] IS NULL) OR ([NAME1] = @Original_NAME1)) AND ((@IsNull_ZGROUP = 1 AND [ZGROUP] IS NULL) OR ([ZGROUP] = @Original_ZGROUP)) AND ((@IsNull_GROUP_NAME = 1 AND [GROUP_NAME] IS NULL) OR ([GROUP_NAME] = @Original_GROUP_NAME)) AND ((@IsNull_QTY_AVAIL = 1 AND [QTY_AVAIL] IS NULL) OR ([QTY_AVAIL] = @Original_QTY_AVAIL)) AND ((@IsNull_UOM = 1 AND [UOM] IS NULL) OR ([UOM] = @Original_UOM)) AND ((@IsNull_Q_PLANNING = 1 AND [Q_PLANNING] IS NULL) OR ([Q_PLANNING] = @Original_Q_PLANNING)) AND ((@IsNull_WEIGHT_LIMIT = 1 AND [WEIGHT_LIMIT] IS NULL) OR ([WEIGHT_LIMIT] = @Original_WEIGHT_LIMIT)) AND ((@IsNull_STATION_ID_IN = 1 AND [STATION_ID_IN] IS NULL) OR ([STATION_ID_IN] = @Original_STATION_ID_IN)) AND ((@IsNull_DATETIME_IN = 1 AND [DATETIME_IN] IS NULL) OR ([DATETIME_IN] = @Original_DATETIME_IN)) AND ((@IsNull_TIME_IN = 1 AND [TIME_IN] IS NULL) OR ([TIME_IN] = @Original_TIME_IN)) AND ((@IsNull_WEIGHT_IN = 1 AND [WEIGHT_IN] IS NULL) OR ([WEIGHT_IN] = @Original_WEIGHT_IN)) AND ((@IsNull_STATION_ID_OUT = 1 AND [STATION_ID_OUT] IS NULL) OR ([STATION_ID_OUT] = @Original_STATION_ID_OUT)) AND ((@IsNull_DATETIME_OUT = 1 AND [DATETIME_OUT] IS NULL) OR ([DATETIME_OUT] = @Original_DATETIME_OUT)) AND ((@IsNull_TIME_OUT = 1 AND [TIME_OUT] IS NULL) OR ([TIME_OUT] = @Original_TIME_OUT)) AND ((@IsNull_WEIGHT_OUT = 1 AND [WEIGHT_OUT] IS NULL) OR ([WEIGHT_OUT] = @Original_WEIGHT_OUT)) AND ((@IsNull_Trans_Flag = 1 AND [Trans_Flag] IS NULL) OR ([Trans_Flag] = @Original_Trans_Flag)) AND ((@IsNull_WEIGHT_NET = 1 AND [WEIGHT_NET] IS NULL) OR ([WEIGHT_NET] = @Original_WEIGHT_NET)))</CommandText>
+                    <Parameters>
+                      <Parameter AllowDbNull="false" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@Original_QUEUE_NO" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="QUEUE_NO" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_STATION_ID" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="STATION_ID" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@Original_STATION_ID" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="STATION_ID" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_QUEUE_ID" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="QUEUE_ID" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="AnsiString" Direction="Input" ParameterName="@Original_QUEUE_ID" Precision="0" ProviderType="VarChar" Scale="0" Size="0" SourceColumn="QUEUE_ID" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_PLANT" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="PLANT" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@Original_PLANT" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="PLANT" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_QA_NO" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="QA_NO" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@Original_QA_NO" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="QA_NO" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_TRUCK1" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="TRUCK1" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@Original_TRUCK1" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="TRUCK1" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_CITY1" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="CITY1" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@Original_CITY1" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="CITY1" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_TRUCK2" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="TRUCK2" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@Original_TRUCK2" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="TRUCK2" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_CITY2" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="CITY2" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@Original_CITY2" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="CITY2" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_QA_DATE" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="QA_DATE" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Date" Direction="Input" ParameterName="@Original_QA_DATE" Precision="0" ProviderType="Date" Scale="0" Size="0" SourceColumn="QA_DATE" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_CUST_NO" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="CUST_NO" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@Original_CUST_NO" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="CUST_NO" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_NAME1" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="NAME1" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@Original_NAME1" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="NAME1" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_ZGROUP" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="ZGROUP" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@Original_ZGROUP" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="ZGROUP" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_GROUP_NAME" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="GROUP_NAME" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@Original_GROUP_NAME" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="GROUP_NAME" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_QTY_AVAIL" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="QTY_AVAIL" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Decimal" Direction="Input" ParameterName="@Original_QTY_AVAIL" Precision="18" ProviderType="Decimal" Scale="0" Size="0" SourceColumn="QTY_AVAIL" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_UOM" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="UOM" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@Original_UOM" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="UOM" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_Q_PLANNING" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="Q_PLANNING" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@Original_Q_PLANNING" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="Q_PLANNING" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_WEIGHT_LIMIT" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="WEIGHT_LIMIT" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Decimal" Direction="Input" ParameterName="@Original_WEIGHT_LIMIT" Precision="18" ProviderType="Decimal" Scale="0" Size="0" SourceColumn="WEIGHT_LIMIT" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_STATION_ID_IN" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="STATION_ID_IN" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@Original_STATION_ID_IN" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="STATION_ID_IN" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_DATETIME_IN" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="DATETIME_IN" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Date" Direction="Input" ParameterName="@Original_DATETIME_IN" Precision="0" ProviderType="Date" Scale="0" Size="0" SourceColumn="DATETIME_IN" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_TIME_IN" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="TIME_IN" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Time" Direction="Input" ParameterName="@Original_TIME_IN" Precision="0" ProviderType="Time" Scale="0" Size="0" SourceColumn="TIME_IN" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_WEIGHT_IN" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="WEIGHT_IN" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Decimal" Direction="Input" ParameterName="@Original_WEIGHT_IN" Precision="18" ProviderType="Decimal" Scale="0" Size="0" SourceColumn="WEIGHT_IN" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_STATION_ID_OUT" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="STATION_ID_OUT" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@Original_STATION_ID_OUT" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="STATION_ID_OUT" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_DATETIME_OUT" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="DATETIME_OUT" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Date" Direction="Input" ParameterName="@Original_DATETIME_OUT" Precision="0" ProviderType="Date" Scale="0" Size="0" SourceColumn="DATETIME_OUT" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_TIME_OUT" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="TIME_OUT" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Time" Direction="Input" ParameterName="@Original_TIME_OUT" Precision="0" ProviderType="Time" Scale="0" Size="0" SourceColumn="TIME_OUT" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_WEIGHT_OUT" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="WEIGHT_OUT" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Decimal" Direction="Input" ParameterName="@Original_WEIGHT_OUT" Precision="18" ProviderType="Decimal" Scale="0" Size="0" SourceColumn="WEIGHT_OUT" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_Trans_Flag" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="Trans_Flag" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@Original_Trans_Flag" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="Trans_Flag" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_WEIGHT_NET" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="WEIGHT_NET" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Decimal" Direction="Input" ParameterName="@Original_WEIGHT_NET" Precision="18" ProviderType="Decimal" Scale="0" Size="0" SourceColumn="WEIGHT_NET" SourceColumnNullMapping="false" SourceVersion="Original" />
+                    </Parameters>
+                  </DbCommand>
+                </DeleteCommand>
+                <InsertCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="false">
+                    <CommandText>INSERT INTO [TSC_Finsh_WG] ([QUEUE_NO], [STATION_ID], [QUEUE_ID], [PLANT], [QA_NO], [TRUCK1], [CITY1], [TRUCK2], [CITY2], [QA_DATE], [CUST_NO], [NAME1], [ZGROUP], [GROUP_NAME], [QTY_AVAIL], [UOM], [Q_PLANNING], [WEIGHT_LIMIT], [STATION_ID_IN], [DATETIME_IN], [TIME_IN], [WEIGHT_IN], [STATION_ID_OUT], [DATETIME_OUT], [TIME_OUT], [WEIGHT_OUT], [Trans_Flag], [WEIGHT_NET]) VALUES (@QUEUE_NO, @STATION_ID, @QUEUE_ID, @PLANT, @QA_NO, @TRUCK1, @CITY1, @TRUCK2, @CITY2, @QA_DATE, @CUST_NO, @NAME1, @ZGROUP, @GROUP_NAME, @QTY_AVAIL, @UOM, @Q_PLANNING, @WEIGHT_LIMIT, @STATION_ID_IN, @DATETIME_IN, @TIME_IN, @WEIGHT_IN, @STATION_ID_OUT, @DATETIME_OUT, @TIME_OUT, @WEIGHT_OUT, @Trans_Flag, @WEIGHT_NET);
+SELECT QUEUE_NO, STATION_ID, QUEUE_ID, PLANT, QA_NO, TRUCK1, CITY1, TRUCK2, CITY2, QA_DATE, CUST_NO, NAME1, ZGROUP, GROUP_NAME, QTY_AVAIL, UOM, Q_PLANNING, WEIGHT_LIMIT, STATION_ID_IN, DATETIME_IN, TIME_IN, WEIGHT_IN, STATION_ID_OUT, DATETIME_OUT, TIME_OUT, WEIGHT_OUT, Trans_Flag, WEIGHT_NET FROM TSC_Finsh_WG WHERE (QUEUE_NO = @QUEUE_NO)</CommandText>
+                    <Parameters>
+                      <Parameter AllowDbNull="false" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@QUEUE_NO" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="QUEUE_NO" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@STATION_ID" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="STATION_ID" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="AnsiString" Direction="Input" ParameterName="@QUEUE_ID" Precision="0" ProviderType="VarChar" Scale="0" Size="0" SourceColumn="QUEUE_ID" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@PLANT" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="PLANT" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@QA_NO" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="QA_NO" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@TRUCK1" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="TRUCK1" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@CITY1" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="CITY1" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@TRUCK2" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="TRUCK2" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@CITY2" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="CITY2" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Date" Direction="Input" ParameterName="@QA_DATE" Precision="0" ProviderType="Date" Scale="0" Size="0" SourceColumn="QA_DATE" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@CUST_NO" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="CUST_NO" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@NAME1" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="NAME1" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@ZGROUP" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="ZGROUP" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@GROUP_NAME" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="GROUP_NAME" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Decimal" Direction="Input" ParameterName="@QTY_AVAIL" Precision="18" ProviderType="Decimal" Scale="0" Size="0" SourceColumn="QTY_AVAIL" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@UOM" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="UOM" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@Q_PLANNING" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="Q_PLANNING" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Decimal" Direction="Input" ParameterName="@WEIGHT_LIMIT" Precision="18" ProviderType="Decimal" Scale="0" Size="0" SourceColumn="WEIGHT_LIMIT" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@STATION_ID_IN" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="STATION_ID_IN" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Date" Direction="Input" ParameterName="@DATETIME_IN" Precision="0" ProviderType="Date" Scale="0" Size="0" SourceColumn="DATETIME_IN" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Time" Direction="Input" ParameterName="@TIME_IN" Precision="0" ProviderType="Time" Scale="0" Size="0" SourceColumn="TIME_IN" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Decimal" Direction="Input" ParameterName="@WEIGHT_IN" Precision="18" ProviderType="Decimal" Scale="0" Size="0" SourceColumn="WEIGHT_IN" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@STATION_ID_OUT" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="STATION_ID_OUT" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Date" Direction="Input" ParameterName="@DATETIME_OUT" Precision="0" ProviderType="Date" Scale="0" Size="0" SourceColumn="DATETIME_OUT" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Time" Direction="Input" ParameterName="@TIME_OUT" Precision="0" ProviderType="Time" Scale="0" Size="0" SourceColumn="TIME_OUT" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Decimal" Direction="Input" ParameterName="@WEIGHT_OUT" Precision="18" ProviderType="Decimal" Scale="0" Size="0" SourceColumn="WEIGHT_OUT" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@Trans_Flag" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="Trans_Flag" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Decimal" Direction="Input" ParameterName="@WEIGHT_NET" Precision="18" ProviderType="Decimal" Scale="0" Size="0" SourceColumn="WEIGHT_NET" SourceColumnNullMapping="false" SourceVersion="Current" />
+                    </Parameters>
+                  </DbCommand>
+                </InsertCommand>
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="true">
+                    <CommandText>SELECT        *
+FROM            TSC_Finsh_WG</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+                <UpdateCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="false">
+                    <CommandText>UPDATE [TSC_Finsh_WG] SET [QUEUE_NO] = @QUEUE_NO, [STATION_ID] = @STATION_ID, [QUEUE_ID] = @QUEUE_ID, [PLANT] = @PLANT, [QA_NO] = @QA_NO, [TRUCK1] = @TRUCK1, [CITY1] = @CITY1, [TRUCK2] = @TRUCK2, [CITY2] = @CITY2, [QA_DATE] = @QA_DATE, [CUST_NO] = @CUST_NO, [NAME1] = @NAME1, [ZGROUP] = @ZGROUP, [GROUP_NAME] = @GROUP_NAME, [QTY_AVAIL] = @QTY_AVAIL, [UOM] = @UOM, [Q_PLANNING] = @Q_PLANNING, [WEIGHT_LIMIT] = @WEIGHT_LIMIT, [STATION_ID_IN] = @STATION_ID_IN, [DATETIME_IN] = @DATETIME_IN, [TIME_IN] = @TIME_IN, [WEIGHT_IN] = @WEIGHT_IN, [STATION_ID_OUT] = @STATION_ID_OUT, [DATETIME_OUT] = @DATETIME_OUT, [TIME_OUT] = @TIME_OUT, [WEIGHT_OUT] = @WEIGHT_OUT, [Trans_Flag] = @Trans_Flag, [WEIGHT_NET] = @WEIGHT_NET WHERE (([QUEUE_NO] = @Original_QUEUE_NO) AND ((@IsNull_STATION_ID = 1 AND [STATION_ID] IS NULL) OR ([STATION_ID] = @Original_STATION_ID)) AND ((@IsNull_QUEUE_ID = 1 AND [QUEUE_ID] IS NULL) OR ([QUEUE_ID] = @Original_QUEUE_ID)) AND ((@IsNull_PLANT = 1 AND [PLANT] IS NULL) OR ([PLANT] = @Original_PLANT)) AND ((@IsNull_QA_NO = 1 AND [QA_NO] IS NULL) OR ([QA_NO] = @Original_QA_NO)) AND ((@IsNull_TRUCK1 = 1 AND [TRUCK1] IS NULL) OR ([TRUCK1] = @Original_TRUCK1)) AND ((@IsNull_CITY1 = 1 AND [CITY1] IS NULL) OR ([CITY1] = @Original_CITY1)) AND ((@IsNull_TRUCK2 = 1 AND [TRUCK2] IS NULL) OR ([TRUCK2] = @Original_TRUCK2)) AND ((@IsNull_CITY2 = 1 AND [CITY2] IS NULL) OR ([CITY2] = @Original_CITY2)) AND ((@IsNull_QA_DATE = 1 AND [QA_DATE] IS NULL) OR ([QA_DATE] = @Original_QA_DATE)) AND ((@IsNull_CUST_NO = 1 AND [CUST_NO] IS NULL) OR ([CUST_NO] = @Original_CUST_NO)) AND ((@IsNull_NAME1 = 1 AND [NAME1] IS NULL) OR ([NAME1] = @Original_NAME1)) AND ((@IsNull_ZGROUP = 1 AND [ZGROUP] IS NULL) OR ([ZGROUP] = @Original_ZGROUP)) AND ((@IsNull_GROUP_NAME = 1 AND [GROUP_NAME] IS NULL) OR ([GROUP_NAME] = @Original_GROUP_NAME)) AND ((@IsNull_QTY_AVAIL = 1 AND [QTY_AVAIL] IS NULL) OR ([QTY_AVAIL] = @Original_QTY_AVAIL)) AND ((@IsNull_UOM = 1 AND [UOM] IS NULL) OR ([UOM] = @Original_UOM)) AND ((@IsNull_Q_PLANNING = 1 AND [Q_PLANNING] IS NULL) OR ([Q_PLANNING] = @Original_Q_PLANNING)) AND ((@IsNull_WEIGHT_LIMIT = 1 AND [WEIGHT_LIMIT] IS NULL) OR ([WEIGHT_LIMIT] = @Original_WEIGHT_LIMIT)) AND ((@IsNull_STATION_ID_IN = 1 AND [STATION_ID_IN] IS NULL) OR ([STATION_ID_IN] = @Original_STATION_ID_IN)) AND ((@IsNull_DATETIME_IN = 1 AND [DATETIME_IN] IS NULL) OR ([DATETIME_IN] = @Original_DATETIME_IN)) AND ((@IsNull_TIME_IN = 1 AND [TIME_IN] IS NULL) OR ([TIME_IN] = @Original_TIME_IN)) AND ((@IsNull_WEIGHT_IN = 1 AND [WEIGHT_IN] IS NULL) OR ([WEIGHT_IN] = @Original_WEIGHT_IN)) AND ((@IsNull_STATION_ID_OUT = 1 AND [STATION_ID_OUT] IS NULL) OR ([STATION_ID_OUT] = @Original_STATION_ID_OUT)) AND ((@IsNull_DATETIME_OUT = 1 AND [DATETIME_OUT] IS NULL) OR ([DATETIME_OUT] = @Original_DATETIME_OUT)) AND ((@IsNull_TIME_OUT = 1 AND [TIME_OUT] IS NULL) OR ([TIME_OUT] = @Original_TIME_OUT)) AND ((@IsNull_WEIGHT_OUT = 1 AND [WEIGHT_OUT] IS NULL) OR ([WEIGHT_OUT] = @Original_WEIGHT_OUT)) AND ((@IsNull_Trans_Flag = 1 AND [Trans_Flag] IS NULL) OR ([Trans_Flag] = @Original_Trans_Flag)) AND ((@IsNull_WEIGHT_NET = 1 AND [WEIGHT_NET] IS NULL) OR ([WEIGHT_NET] = @Original_WEIGHT_NET)));
+SELECT QUEUE_NO, STATION_ID, QUEUE_ID, PLANT, QA_NO, TRUCK1, CITY1, TRUCK2, CITY2, QA_DATE, CUST_NO, NAME1, ZGROUP, GROUP_NAME, QTY_AVAIL, UOM, Q_PLANNING, WEIGHT_LIMIT, STATION_ID_IN, DATETIME_IN, TIME_IN, WEIGHT_IN, STATION_ID_OUT, DATETIME_OUT, TIME_OUT, WEIGHT_OUT, Trans_Flag, WEIGHT_NET FROM TSC_Finsh_WG WHERE (QUEUE_NO = @QUEUE_NO)</CommandText>
+                    <Parameters>
+                      <Parameter AllowDbNull="false" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@QUEUE_NO" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="QUEUE_NO" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@STATION_ID" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="STATION_ID" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="AnsiString" Direction="Input" ParameterName="@QUEUE_ID" Precision="0" ProviderType="VarChar" Scale="0" Size="0" SourceColumn="QUEUE_ID" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@PLANT" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="PLANT" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@QA_NO" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="QA_NO" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@TRUCK1" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="TRUCK1" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@CITY1" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="CITY1" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@TRUCK2" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="TRUCK2" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@CITY2" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="CITY2" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Date" Direction="Input" ParameterName="@QA_DATE" Precision="0" ProviderType="Date" Scale="0" Size="0" SourceColumn="QA_DATE" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@CUST_NO" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="CUST_NO" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@NAME1" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="NAME1" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@ZGROUP" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="ZGROUP" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@GROUP_NAME" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="GROUP_NAME" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Decimal" Direction="Input" ParameterName="@QTY_AVAIL" Precision="18" ProviderType="Decimal" Scale="0" Size="0" SourceColumn="QTY_AVAIL" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@UOM" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="UOM" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@Q_PLANNING" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="Q_PLANNING" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Decimal" Direction="Input" ParameterName="@WEIGHT_LIMIT" Precision="18" ProviderType="Decimal" Scale="0" Size="0" SourceColumn="WEIGHT_LIMIT" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@STATION_ID_IN" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="STATION_ID_IN" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Date" Direction="Input" ParameterName="@DATETIME_IN" Precision="0" ProviderType="Date" Scale="0" Size="0" SourceColumn="DATETIME_IN" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Time" Direction="Input" ParameterName="@TIME_IN" Precision="0" ProviderType="Time" Scale="0" Size="0" SourceColumn="TIME_IN" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Decimal" Direction="Input" ParameterName="@WEIGHT_IN" Precision="18" ProviderType="Decimal" Scale="0" Size="0" SourceColumn="WEIGHT_IN" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@STATION_ID_OUT" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="STATION_ID_OUT" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Date" Direction="Input" ParameterName="@DATETIME_OUT" Precision="0" ProviderType="Date" Scale="0" Size="0" SourceColumn="DATETIME_OUT" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Time" Direction="Input" ParameterName="@TIME_OUT" Precision="0" ProviderType="Time" Scale="0" Size="0" SourceColumn="TIME_OUT" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Decimal" Direction="Input" ParameterName="@WEIGHT_OUT" Precision="18" ProviderType="Decimal" Scale="0" Size="0" SourceColumn="WEIGHT_OUT" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@Trans_Flag" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="Trans_Flag" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Decimal" Direction="Input" ParameterName="@WEIGHT_NET" Precision="18" ProviderType="Decimal" Scale="0" Size="0" SourceColumn="WEIGHT_NET" SourceColumnNullMapping="false" SourceVersion="Current" />
+                      <Parameter AllowDbNull="false" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@Original_QUEUE_NO" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="QUEUE_NO" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_STATION_ID" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="STATION_ID" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@Original_STATION_ID" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="STATION_ID" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_QUEUE_ID" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="QUEUE_ID" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="AnsiString" Direction="Input" ParameterName="@Original_QUEUE_ID" Precision="0" ProviderType="VarChar" Scale="0" Size="0" SourceColumn="QUEUE_ID" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_PLANT" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="PLANT" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@Original_PLANT" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="PLANT" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_QA_NO" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="QA_NO" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@Original_QA_NO" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="QA_NO" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_TRUCK1" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="TRUCK1" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@Original_TRUCK1" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="TRUCK1" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_CITY1" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="CITY1" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@Original_CITY1" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="CITY1" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_TRUCK2" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="TRUCK2" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@Original_TRUCK2" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="TRUCK2" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_CITY2" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="CITY2" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@Original_CITY2" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="CITY2" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_QA_DATE" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="QA_DATE" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Date" Direction="Input" ParameterName="@Original_QA_DATE" Precision="0" ProviderType="Date" Scale="0" Size="0" SourceColumn="QA_DATE" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_CUST_NO" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="CUST_NO" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@Original_CUST_NO" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="CUST_NO" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_NAME1" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="NAME1" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@Original_NAME1" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="NAME1" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_ZGROUP" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="ZGROUP" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@Original_ZGROUP" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="ZGROUP" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_GROUP_NAME" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="GROUP_NAME" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@Original_GROUP_NAME" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="GROUP_NAME" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_QTY_AVAIL" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="QTY_AVAIL" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Decimal" Direction="Input" ParameterName="@Original_QTY_AVAIL" Precision="18" ProviderType="Decimal" Scale="0" Size="0" SourceColumn="QTY_AVAIL" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_UOM" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="UOM" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@Original_UOM" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="UOM" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_Q_PLANNING" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="Q_PLANNING" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@Original_Q_PLANNING" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="Q_PLANNING" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_WEIGHT_LIMIT" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="WEIGHT_LIMIT" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Decimal" Direction="Input" ParameterName="@Original_WEIGHT_LIMIT" Precision="18" ProviderType="Decimal" Scale="0" Size="0" SourceColumn="WEIGHT_LIMIT" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_STATION_ID_IN" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="STATION_ID_IN" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@Original_STATION_ID_IN" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="STATION_ID_IN" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_DATETIME_IN" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="DATETIME_IN" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Date" Direction="Input" ParameterName="@Original_DATETIME_IN" Precision="0" ProviderType="Date" Scale="0" Size="0" SourceColumn="DATETIME_IN" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_TIME_IN" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="TIME_IN" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Time" Direction="Input" ParameterName="@Original_TIME_IN" Precision="0" ProviderType="Time" Scale="0" Size="0" SourceColumn="TIME_IN" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_WEIGHT_IN" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="WEIGHT_IN" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Decimal" Direction="Input" ParameterName="@Original_WEIGHT_IN" Precision="18" ProviderType="Decimal" Scale="0" Size="0" SourceColumn="WEIGHT_IN" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_STATION_ID_OUT" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="STATION_ID_OUT" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@Original_STATION_ID_OUT" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="STATION_ID_OUT" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_DATETIME_OUT" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="DATETIME_OUT" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Date" Direction="Input" ParameterName="@Original_DATETIME_OUT" Precision="0" ProviderType="Date" Scale="0" Size="0" SourceColumn="DATETIME_OUT" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_TIME_OUT" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="TIME_OUT" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Time" Direction="Input" ParameterName="@Original_TIME_OUT" Precision="0" ProviderType="Time" Scale="0" Size="0" SourceColumn="TIME_OUT" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_WEIGHT_OUT" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="WEIGHT_OUT" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Decimal" Direction="Input" ParameterName="@Original_WEIGHT_OUT" Precision="18" ProviderType="Decimal" Scale="0" Size="0" SourceColumn="WEIGHT_OUT" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_Trans_Flag" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="Trans_Flag" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="String" Direction="Input" ParameterName="@Original_Trans_Flag" Precision="0" ProviderType="NVarChar" Scale="0" Size="0" SourceColumn="Trans_Flag" SourceColumnNullMapping="false" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Int32" Direction="Input" ParameterName="@IsNull_WEIGHT_NET" Precision="0" ProviderType="Int" Scale="0" Size="0" SourceColumn="WEIGHT_NET" SourceColumnNullMapping="true" SourceVersion="Original" />
+                      <Parameter AllowDbNull="true" AutogeneratedName="" DataSourceName="" DbType="Decimal" Direction="Input" ParameterName="@Original_WEIGHT_NET" Precision="18" ProviderType="Decimal" Scale="0" Size="0" SourceColumn="WEIGHT_NET" SourceColumnNullMapping="false" SourceVersion="Original" />
+                    </Parameters>
+                  </DbCommand>
+                </UpdateCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="QUEUE_NO" DataSetColumn="QUEUE_NO" />
+              <Mapping SourceColumn="STATION_ID" DataSetColumn="STATION_ID" />
+              <Mapping SourceColumn="QUEUE_ID" DataSetColumn="QUEUE_ID" />
+              <Mapping SourceColumn="PLANT" DataSetColumn="PLANT" />
+              <Mapping SourceColumn="QA_NO" DataSetColumn="QA_NO" />
+              <Mapping SourceColumn="TRUCK1" DataSetColumn="TRUCK1" />
+              <Mapping SourceColumn="CITY1" DataSetColumn="CITY1" />
+              <Mapping SourceColumn="TRUCK2" DataSetColumn="TRUCK2" />
+              <Mapping SourceColumn="CITY2" DataSetColumn="CITY2" />
+              <Mapping SourceColumn="QA_DATE" DataSetColumn="QA_DATE" />
+              <Mapping SourceColumn="CUST_NO" DataSetColumn="CUST_NO" />
+              <Mapping SourceColumn="NAME1" DataSetColumn="NAME1" />
+              <Mapping SourceColumn="ZGROUP" DataSetColumn="ZGROUP" />
+              <Mapping SourceColumn="GROUP_NAME" DataSetColumn="GROUP_NAME" />
+              <Mapping SourceColumn="QTY_AVAIL" DataSetColumn="QTY_AVAIL" />
+              <Mapping SourceColumn="UOM" DataSetColumn="UOM" />
+              <Mapping SourceColumn="Q_PLANNING" DataSetColumn="Q_PLANNING" />
+              <Mapping SourceColumn="WEIGHT_LIMIT" DataSetColumn="WEIGHT_LIMIT" />
+              <Mapping SourceColumn="STATION_ID_IN" DataSetColumn="STATION_ID_IN" />
+              <Mapping SourceColumn="DATETIME_IN" DataSetColumn="DATETIME_IN" />
+              <Mapping SourceColumn="TIME_IN" DataSetColumn="TIME_IN" />
+              <Mapping SourceColumn="WEIGHT_IN" DataSetColumn="WEIGHT_IN" />
+              <Mapping SourceColumn="STATION_ID_OUT" DataSetColumn="STATION_ID_OUT" />
+              <Mapping SourceColumn="DATETIME_OUT" DataSetColumn="DATETIME_OUT" />
+              <Mapping SourceColumn="TIME_OUT" DataSetColumn="TIME_OUT" />
+              <Mapping SourceColumn="WEIGHT_OUT" DataSetColumn="WEIGHT_OUT" />
+              <Mapping SourceColumn="Trans_Flag" DataSetColumn="Trans_Flag" />
+              <Mapping SourceColumn="WEIGHT_NET" DataSetColumn="WEIGHT_NET" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+        </Tables>
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DataSet1" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="DataSet1" msprop:Generator_UserDSName="DataSet1">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="TSC_Finsh_WG" msprop:Generator_TableClassName="TSC_Finsh_WGDataTable" msprop:Generator_TableVarName="tableTSC_Finsh_WG" msprop:Generator_TablePropName="TSC_Finsh_WG" msprop:Generator_RowDeletingName="TSC_Finsh_WGRowDeleting" msprop:Generator_RowChangingName="TSC_Finsh_WGRowChanging" msprop:Generator_RowEvHandlerName="TSC_Finsh_WGRowChangeEventHandler" msprop:Generator_RowDeletedName="TSC_Finsh_WGRowDeleted" msprop:Generator_UserTableName="TSC_Finsh_WG" msprop:Generator_RowChangedName="TSC_Finsh_WGRowChanged" msprop:Generator_RowEvArgName="TSC_Finsh_WGRowChangeEvent" msprop:Generator_RowClassName="TSC_Finsh_WGRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="QUEUE_NO" msprop:Generator_ColumnVarNameInTable="columnQUEUE_NO" msprop:Generator_ColumnPropNameInRow="QUEUE_NO" msprop:Generator_ColumnPropNameInTable="QUEUE_NOColumn" msprop:Generator_UserColumnName="QUEUE_NO">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="12" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="STATION_ID" msprop:Generator_ColumnVarNameInTable="columnSTATION_ID" msprop:Generator_ColumnPropNameInRow="STATION_ID" msprop:Generator_ColumnPropNameInTable="STATION_IDColumn" msprop:Generator_UserColumnName="STATION_ID" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="4" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="QUEUE_ID" msprop:Generator_ColumnVarNameInTable="columnQUEUE_ID" msprop:Generator_ColumnPropNameInRow="QUEUE_ID" msprop:Generator_ColumnPropNameInTable="QUEUE_IDColumn" msprop:Generator_UserColumnName="QUEUE_ID" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="11" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="PLANT" msprop:Generator_ColumnVarNameInTable="columnPLANT" msprop:Generator_ColumnPropNameInRow="PLANT" msprop:Generator_ColumnPropNameInTable="PLANTColumn" msprop:Generator_UserColumnName="PLANT" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="QA_NO" msprop:Generator_ColumnVarNameInTable="columnQA_NO" msprop:Generator_ColumnPropNameInRow="QA_NO" msprop:Generator_ColumnPropNameInTable="QA_NOColumn" msprop:Generator_UserColumnName="QA_NO" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="3" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="TRUCK1" msprop:Generator_ColumnVarNameInTable="columnTRUCK1" msprop:Generator_ColumnPropNameInRow="TRUCK1" msprop:Generator_ColumnPropNameInTable="TRUCK1Column" msprop:Generator_UserColumnName="TRUCK1" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="10" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="CITY1" msprop:Generator_ColumnVarNameInTable="columnCITY1" msprop:Generator_ColumnPropNameInRow="CITY1" msprop:Generator_ColumnPropNameInTable="CITY1Column" msprop:Generator_UserColumnName="CITY1" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="3" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="TRUCK2" msprop:Generator_ColumnVarNameInTable="columnTRUCK2" msprop:Generator_ColumnPropNameInRow="TRUCK2" msprop:Generator_ColumnPropNameInTable="TRUCK2Column" msprop:Generator_UserColumnName="TRUCK2" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="10" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="CITY2" msprop:Generator_ColumnVarNameInTable="columnCITY2" msprop:Generator_ColumnPropNameInRow="CITY2" msprop:Generator_ColumnPropNameInTable="CITY2Column" msprop:Generator_UserColumnName="CITY2" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="3" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="QA_DATE" msprop:Generator_ColumnVarNameInTable="columnQA_DATE" msprop:Generator_ColumnPropNameInRow="QA_DATE" msprop:Generator_ColumnPropNameInTable="QA_DATEColumn" msprop:Generator_UserColumnName="QA_DATE" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="CUST_NO" msprop:Generator_ColumnVarNameInTable="columnCUST_NO" msprop:Generator_ColumnPropNameInRow="CUST_NO" msprop:Generator_ColumnPropNameInTable="CUST_NOColumn" msprop:Generator_UserColumnName="CUST_NO" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="10" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="NAME1" msprop:Generator_ColumnVarNameInTable="columnNAME1" msprop:Generator_ColumnPropNameInRow="NAME1" msprop:Generator_ColumnPropNameInTable="NAME1Column" msprop:Generator_UserColumnName="NAME1" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="40" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="ZGROUP" msprop:Generator_ColumnVarNameInTable="columnZGROUP" msprop:Generator_ColumnPropNameInRow="ZGROUP" msprop:Generator_ColumnPropNameInTable="ZGROUPColumn" msprop:Generator_UserColumnName="ZGROUP" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="3" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="GROUP_NAME" msprop:Generator_ColumnVarNameInTable="columnGROUP_NAME" msprop:Generator_ColumnPropNameInRow="GROUP_NAME" msprop:Generator_ColumnPropNameInTable="GROUP_NAMEColumn" msprop:Generator_UserColumnName="GROUP_NAME" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="35" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="QTY_AVAIL" msprop:Generator_ColumnVarNameInTable="columnQTY_AVAIL" msprop:Generator_ColumnPropNameInRow="QTY_AVAIL" msprop:Generator_ColumnPropNameInTable="QTY_AVAILColumn" msprop:Generator_UserColumnName="QTY_AVAIL" type="xs:decimal" minOccurs="0" />
+              <xs:element name="UOM" msprop:Generator_ColumnVarNameInTable="columnUOM" msprop:Generator_ColumnPropNameInRow="UOM" msprop:Generator_ColumnPropNameInTable="UOMColumn" msprop:Generator_UserColumnName="UOM" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="3" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Q_PLANNING" msprop:Generator_ColumnVarNameInTable="columnQ_PLANNING" msprop:Generator_ColumnPropNameInRow="Q_PLANNING" msprop:Generator_ColumnPropNameInTable="Q_PLANNINGColumn" msprop:Generator_UserColumnName="Q_PLANNING" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="WEIGHT_LIMIT" msprop:Generator_ColumnVarNameInTable="columnWEIGHT_LIMIT" msprop:Generator_ColumnPropNameInRow="WEIGHT_LIMIT" msprop:Generator_ColumnPropNameInTable="WEIGHT_LIMITColumn" msprop:Generator_UserColumnName="WEIGHT_LIMIT" type="xs:decimal" minOccurs="0" />
+              <xs:element name="STATION_ID_IN" msprop:Generator_ColumnVarNameInTable="columnSTATION_ID_IN" msprop:Generator_ColumnPropNameInRow="STATION_ID_IN" msprop:Generator_ColumnPropNameInTable="STATION_ID_INColumn" msprop:Generator_UserColumnName="STATION_ID_IN" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="4" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="DATETIME_IN" msprop:Generator_ColumnVarNameInTable="columnDATETIME_IN" msprop:Generator_ColumnPropNameInRow="DATETIME_IN" msprop:Generator_ColumnPropNameInTable="DATETIME_INColumn" msprop:Generator_UserColumnName="DATETIME_IN" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="TIME_IN" msprop:Generator_ColumnVarNameInTable="columnTIME_IN" msprop:Generator_ColumnPropNameInRow="TIME_IN" msprop:Generator_ColumnPropNameInTable="TIME_INColumn" msprop:Generator_UserColumnName="TIME_IN" type="xs:duration" minOccurs="0" />
+              <xs:element name="WEIGHT_IN" msprop:Generator_ColumnVarNameInTable="columnWEIGHT_IN" msprop:Generator_ColumnPropNameInRow="WEIGHT_IN" msprop:Generator_ColumnPropNameInTable="WEIGHT_INColumn" msprop:Generator_UserColumnName="WEIGHT_IN" type="xs:decimal" minOccurs="0" />
+              <xs:element name="STATION_ID_OUT" msprop:Generator_ColumnVarNameInTable="columnSTATION_ID_OUT" msprop:Generator_ColumnPropNameInRow="STATION_ID_OUT" msprop:Generator_ColumnPropNameInTable="STATION_ID_OUTColumn" msprop:Generator_UserColumnName="STATION_ID_OUT" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="4" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="DATETIME_OUT" msprop:Generator_ColumnVarNameInTable="columnDATETIME_OUT" msprop:Generator_ColumnPropNameInRow="DATETIME_OUT" msprop:Generator_ColumnPropNameInTable="DATETIME_OUTColumn" msprop:Generator_UserColumnName="DATETIME_OUT" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="TIME_OUT" msprop:Generator_ColumnVarNameInTable="columnTIME_OUT" msprop:Generator_ColumnPropNameInRow="TIME_OUT" msprop:Generator_ColumnPropNameInTable="TIME_OUTColumn" msprop:Generator_UserColumnName="TIME_OUT" type="xs:duration" minOccurs="0" />
+              <xs:element name="WEIGHT_OUT" msprop:Generator_ColumnVarNameInTable="columnWEIGHT_OUT" msprop:Generator_ColumnPropNameInRow="WEIGHT_OUT" msprop:Generator_ColumnPropNameInTable="WEIGHT_OUTColumn" msprop:Generator_UserColumnName="WEIGHT_OUT" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Trans_Flag" msprop:Generator_ColumnVarNameInTable="columnTrans_Flag" msprop:Generator_ColumnPropNameInRow="Trans_Flag" msprop:Generator_ColumnPropNameInTable="Trans_FlagColumn" msprop:Generator_UserColumnName="Trans_Flag" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="1" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="WEIGHT_NET" msprop:Generator_ColumnVarNameInTable="columnWEIGHT_NET" msprop:Generator_ColumnPropNameInRow="WEIGHT_NET" msprop:Generator_ColumnPropNameInTable="WEIGHT_NETColumn" msprop:Generator_UserColumnName="WEIGHT_NET" type="xs:decimal" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+    <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+      <xs:selector xpath=".//mstns:TSC_Finsh_WG" />
+      <xs:field xpath="mstns:QUEUE_NO" />
+    </xs:unique>
+  </xs:element>
+</xs:schema>

@@ -1,0 +1,203 @@
+﻿using Serilog;
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.IO.Ports;
+using System.Linq;
+using System.Text;
+using System.Windows.Forms;
+using TRUCKSCALE_TVO.functions;
+
+namespace TRUCKSCALE_TVO
+{
+    public partial class frm_setting : Form
+    {
+        public frm_setting()
+        {
+            InitializeComponent();
+        }
+
+        List<byte> buffer = new List<byte>();
+
+        public string lvl, NameUser;
+
+        public SerialPort _serialPortSCALE;
+        public SerialPort _serialPortPLC;
+
+        public SerialPort _serialport_PLC;
+
+
+
+
+        private void frm_setting_Load(object sender, EventArgs e)
+        {
+            MaximizeBox = false;
+            MinimizeBox = false;
+
+            // ดึงค่า comport scale มาแสดง
+            comboBox_COMSCALE.Items.Add(scale.COM_SCALE);
+            comboBox_COMSCALE.SelectedIndex = 0;
+            comboBox_COMSCALE_BAUDRATE.Items.Add(scale.BAUDRATE_SCALE);
+            comboBox_COMSCALE_BAUDRATE.SelectedIndex = 0;
+
+
+            // ดึงค่า station ID and plant
+            txtPlantID.Text = config._plant;
+            txtStataionID.Text = config._station;
+        }
+
+
+
+
+
+
+
+        private void button_Cancel_Setting_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void COMBOBOX_DROPDOWN(object sender, EventArgs e)
+        {
+            ComboBox cbb = sender as ComboBox;
+            cbb.Items.Clear();
+            switch (cbb.Tag)
+            {
+                case "SCALE":
+                    foreach (var item in scale.ScalWgh)
+                    {
+                        cbb.Items.Add(item);
+                    }
+                    break;
+                case "COM":
+                    string[] com = SerialPort.GetPortNames();
+                    foreach (var item in com)
+                    {
+                        cbb.Items.Add(item);
+                    }
+                    break;
+                case "BAUDRATE":
+                    foreach (var item in scale.portBaudRate)
+                    {
+                        cbb.Items.Add(item);
+                    }
+                    break;
+            }
+        }
+
+        private void COMBOBOX_CLOSED(object sender, EventArgs e)
+        {
+            ComboBox cbb = sender as ComboBox;
+            if (cbb.Text == "")
+            {
+                cbb.Items.Clear();
+                switch (cbb.Tag)
+                {
+                    case "SCALE":
+                        cbb.Items.Add("--เครื่องชั่ง--");
+                        break;
+                    case "COM":
+                        cbb.Items.Add("--COM--");
+                        break;
+                    case "BAUDRATE":
+                        cbb.Items.Add("--BAUDRATE--");
+                        break;
+                }
+                cbb.SelectedIndex = 0;
+            }
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                switch (button1.Text)
+                {
+                    case "Test":
+                        serialPort1.PortName = comboBox_COMSCALE.Text;
+                        serialPort1.BaudRate = int.Parse(comboBox_COMSCALE_BAUDRATE.Text);
+                        serialPort1.Open();
+                        button1.Text = "Cancel";
+                        break;
+                    case "Cancel":
+                        serialPort1.Close();
+                        button1.Text = "Test";
+                        break;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Comport", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void serialPort1_DataReceived(object sender, SerialDataReceivedEventArgs e)
+        {
+            try
+            {
+                int a = serialPort1.BytesToRead;
+                byte[] data = new byte[a];
+                serialPort1.Read(data, 0, data.Length);
+                buffer.AddRange(data);
+                while (buffer.Count >= 17)
+                {
+                    if (buffer[0] == 0x02 && buffer[16] == 0x0d)
+                    {
+                        byte[] b = buffer.Take(17).ToArray();
+                        buffer.RemoveRange(0, 17);
+                        string c = Encoding.ASCII.GetString(b);
+                        BeginInvoke(new MethodInvoker(delegate ()
+                        {
+                            label6.Text = c;
+                        }));
+                        string cc = c.Substring(4, 8).Trim();
+                        int bb = 0;
+                        bool cd = int.TryParse(cc, out bb);
+                        if (cd)
+                        {
+                            BeginInvoke(new MethodInvoker(delegate ()
+                            {
+                                label1.Text = bb.ToString();
+                            }));
+                        }
+                    }
+                    else
+                    {
+                        buffer.RemoveAt(0);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex.Message);
+                Console.WriteLine(buffer.Count);
+            }
+        }
+
+        private void button_Save_Setting_Click(object sender, EventArgs e)
+        {
+            //Check ค่าว่าง
+            foreach (var item in gbSCALE.Controls.OfType<ComboBox>())
+            {
+                if (item.Text.Contains("--"))
+                {
+                    MessageBox.Show("กรุณาเลือกข้อมูลให้ครบก่อนการบันทึก");
+                    return;
+                }
+            }
+
+
+
+
+            //------------ Save Comport SCALE  ------------- 
+            Configuration Config1 = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
+            Config1.AppSettings.Settings["COM_SCALE"].Value = comboBox_COMSCALE.Text;
+            Config1.AppSettings.Settings["BAUDRATE_SCALE"].Value = comboBox_COMSCALE_BAUDRATE.Text;
+            Config1.AppSettings.Settings["SYSTEM_STATION"].Value = txtStataionID.Text;
+            Config1.AppSettings.Settings["SYSTEM_PLANT"].Value = txtPlantID.Text;
+            Config1.Save(ConfigurationSaveMode.Modified);
+            MessageBox.Show("บันทึกการตั้งค่าสำเร็จ โปรแกรมจะกรุณาเปิดใหม่อีกครั้ง", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            Application.Exit();
+        }
+    }
+}
