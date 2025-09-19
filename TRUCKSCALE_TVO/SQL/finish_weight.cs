@@ -165,7 +165,7 @@ namespace TRUCKSCALE_TVO.SQL
             Log.Information($"Size  (ขนาด) : {weightModel.ZSIZE}");
             Log.Information($"Note  (หมายเหตุ) : {weightModel.NOTE}");
             Log.Information($"SO  (Sell order) : {weightModel.SO_NO}");
-            Log.Information($"SO  (Sell order) : {weightModel.DO_NO}");
+            Log.Information($"DO  (Delivery order) : {weightModel.DO_NO}");
             Log.Information($"Remark1  : {weightModel.REMARK1}");
             Log.Information($"Remark2  : {weightModel.REMARK2}");
             Log.Information($"ประเภทการดึงข้อมูล  : {weightModel.CallType}");
