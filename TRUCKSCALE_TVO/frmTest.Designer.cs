@@ -57,7 +57,7 @@
             // 
             // button1
             // 
-            this.button1.Location = new System.Drawing.Point(139, 86);
+            this.button1.Location = new System.Drawing.Point(32, 35);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(169, 74);
             this.button1.TabIndex = 0;
