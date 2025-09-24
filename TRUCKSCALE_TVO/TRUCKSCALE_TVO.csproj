@@ -404,7 +404,9 @@
     <Compile Include="frm_setting.Designer.cs">
       <DependentUpon>frm_setting.cs</DependentUpon>
     </Compile>
+    <Compile Include="functions\AESEncryption.cs" />
     <Compile Include="functions\config.cs" />
+    <Compile Include="functions\QrGenerate.cs" />
     <Compile Include="functions\scale.cs" />
     <Compile Include="functions\zPrint.cs" />
     <Compile Include="localReportPrint.cs" />
