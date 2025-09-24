@@ -194,6 +194,7 @@ namespace TRUCKSCALE_TVO.SQL
             Log.Information($"DO : {weightModel.DO_NO}");
             Log.Information($"MOVE_MENT_TYPE : {weightModel.MOVEMENT_TYPE}");
             Log.Information($"FLOW_TYPE : {weightModel.FLOW_TYPE_ID}");
+            Log.Information($"CAR_TYPE_ID : {weightModel.CAR_TYPE_ID}");
         }
 
         /// <summary>

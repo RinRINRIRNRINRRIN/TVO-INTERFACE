@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Serilog;
+using System;
 using System.Data;
 using System.Data.SqlClient;
 using System.Text;
@@ -7,7 +8,7 @@ namespace TRUCKSCALE_TVO.SQL
 {
     internal class account
     {
-        static SqlConnection con = server.conLocal;     
+        static SqlConnection con = server.conLocal;
         static SqlDataAdapter da = new SqlDataAdapter();
         static SqlCommand cmd = new SqlCommand();
         static DataTable tb = new DataTable();
@@ -53,6 +54,9 @@ namespace TRUCKSCALE_TVO.SQL
             catch (System.Exception ex)
             {
                 ERR = ex.Message;
+                string className = ex.TargetSite.DeclaringType.Name;
+                string methodName = ex.TargetSite.Name;
+                Log.Error($"!! CLASS {className} METHOD {methodName} : {ex.Message}");
                 return false;
             }
             return true;
@@ -78,8 +82,11 @@ namespace TRUCKSCALE_TVO.SQL
                 tb = new DataTable();
                 da.Fill(tb);
             }
-            catch (System.Exception)
+            catch (System.Exception ex)
             {
+                string className = ex.TargetSite.DeclaringType.Name;
+                string methodName = ex.TargetSite.Name;
+                Log.Error($"!! CLASS {className} METHOD {methodName} : {ex.Message}");
                 return tb;
             }
             return tb;
@@ -94,8 +101,11 @@ namespace TRUCKSCALE_TVO.SQL
                 tb = new DataTable();
                 da.Fill(tb);
             }
-            catch (System.Exception)
+            catch (System.Exception ex)
             {
+                string className = ex.TargetSite.DeclaringType.Name;
+                string methodName = ex.TargetSite.Name;
+                Log.Error($"!! CLASS {className} METHOD {methodName} : {ex.Message}");
                 return tb;
             }
             return tb;
@@ -119,6 +129,9 @@ namespace TRUCKSCALE_TVO.SQL
             catch (Exception ex)
             {
                 ERR = ex.Message;
+                string className = ex.TargetSite.DeclaringType.Name;
+                string methodName = ex.TargetSite.Name;
+                Log.Error($"!! CLASS {className} METHOD {methodName} : {ex.Message}");
                 return false;
             }
             return true;
@@ -147,6 +160,9 @@ namespace TRUCKSCALE_TVO.SQL
             catch (Exception ex)
             {
                 ERR = ex.Message;
+                string className = ex.TargetSite.DeclaringType.Name;
+                string methodName = ex.TargetSite.Name;
+                Log.Error($"!! CLASS {className} METHOD {methodName} : {ex.Message}");
                 return false;
             }
             return true;
@@ -164,6 +180,10 @@ namespace TRUCKSCALE_TVO.SQL
             catch (Exception ex)
             {
                 ERR = ex.Message;
+                string className = ex.TargetSite.DeclaringType.Name;
+                string methodName = ex.TargetSite.Name;
+                Log.Error($"!! CLASS {className} METHOD {methodName} : {ex.Message}");
+
                 return false;
             }
             return true;
