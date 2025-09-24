@@ -215,7 +215,7 @@ namespace TRUCKSCALE_TVO
                     break;
                 }
             }
-            frmWeightManual frmWeightManual = new frmWeightManual(weightModel);
+            frmWeightManual frmWeightManual = new frmWeightManual(weightModel, "");
             frmWeightManual.ShowDialog();
         }
 
@@ -312,7 +312,7 @@ namespace TRUCKSCALE_TVO
             WeightModel weightModel = GetFirstWeight(txtQrId.Text);
             if (weightModel != null)
             {
-                frmWeightManual frmWeightManual = new frmWeightManual(weightModel);
+                frmWeightManual frmWeightManual = new frmWeightManual(weightModel, "");
                 frmWeightManual.ShowDialog();
             }
             else
@@ -330,7 +330,7 @@ namespace TRUCKSCALE_TVO
                 WeightModel weightModel = GetFirstWeight(txtQrId.Text);
                 if (weightModel != null)
                 {
-                    frmWeightManual frmWeightManual = new frmWeightManual(weightModel);
+                    frmWeightManual frmWeightManual = new frmWeightManual(weightModel, "");
                     frmWeightManual.ShowDialog();
                 }
                 else
@@ -414,7 +414,7 @@ namespace TRUCKSCALE_TVO
                 WeightModel model = GetFirstWeight(ordernumber);
                 if (model != null)
                 {
-                    frmWeightManual frmWeightManual = new frmWeightManual(model);
+                    frmWeightManual frmWeightManual = new frmWeightManual(model, "");
                     frmWeightManual.ShowDialog();
                 }
                 else
@@ -465,7 +465,7 @@ namespace TRUCKSCALE_TVO
                 WeightModel model = GetFirstWeight(a[0].Trim());
                 if (model != null)
                 {
-                    frmWeightManual frm = new frmWeightManual(model);
+                    frmWeightManual frm = new frmWeightManual(model, "");
                     frm.ShowDialog();
                 }
                 this.Enabled = true;

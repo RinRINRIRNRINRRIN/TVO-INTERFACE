@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Windows.Forms;
 using TRUCKSCALE_TVO.functions;
+using TRUCKSCALE_TVO.Models;
 using TRUCKSCALE_TVO.SQL;
 
 namespace TRUCKSCALE_TVO
@@ -113,6 +114,37 @@ namespace TRUCKSCALE_TVO
                 case "MANUAL":
                     frmKeyManualData frmKeyManualData = new frmKeyManualData();
                     frmKeyManualData.ShowDialog();
+                    break;
+                case "QR CODE":
+                    try
+                    {
+                        using (var ofd = new OpenFileDialog())
+                        {
+                            ofd.Title = "เลือกภาพจากเครื่อง";
+                            ofd.Filter = "ไฟล์รูปภาพ|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.tif;*.tiff|ทุกไฟล์|*.*";
+                            ofd.Multiselect = false;
+
+                            if (ofd.ShowDialog(this) != DialogResult.OK) return;
+                            QrGenerate qrGenerate = new QrGenerate();
+
+                            WeightModel model = qrGenerate.ImportQr(ofd.FileName);
+                            if (model == null)
+                            {
+                                MessageBox.Show(this, "Import QR ล้มเหลว\n" + qrGenerate.Err, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                return;
+                            }
+
+                            frmWeightManual frmWeightManual = new frmWeightManual(model, ofd.FileName);
+                            frmWeightManual.ShowDialog();
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        string className = ex.TargetSite.DeclaringType.Name;
+                        string methodName = ex.TargetSite.Name;
+                        MessageBox.Show($"!! CLASS {className} : METHOD : {methodName} , | Exception : {ex.Message}");
+
+                    }
                     break;
             }
         }

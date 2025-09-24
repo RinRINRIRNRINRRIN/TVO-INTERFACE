@@ -36,6 +36,7 @@ namespace TRUCKSCALE_TVO
             this.ดงขอมลจากCarQToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.ดงขอมลจากETicketToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.คยขอมลManualToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
             this.Add_Cut_Pro_ToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.บรษทลกคาToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.สนคาToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -59,6 +60,7 @@ namespace TRUCKSCALE_TVO
             this.label19 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
             this.panel3 = new System.Windows.Forms.Panel();
+            this.label1 = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
             this.label16 = new System.Windows.Forms.Label();
             this.label12 = new System.Windows.Forms.Label();
@@ -76,7 +78,6 @@ namespace TRUCKSCALE_TVO
             this.label11 = new System.Windows.Forms.Label();
             this.label13 = new System.Windows.Forms.Label();
             this.timer1 = new System.Windows.Forms.Timer(this.components);
-            this.label1 = new System.Windows.Forms.Label();
             this.menuStrip1.SuspendLayout();
             this.groupBox1.SuspendLayout();
             this.panel1.SuspendLayout();
@@ -106,7 +107,8 @@ namespace TRUCKSCALE_TVO
             this.Weigh_ToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.ดงขอมลจากCarQToolStripMenuItem,
             this.ดงขอมลจากETicketToolStripMenuItem,
-            this.คยขอมลManualToolStripMenuItem});
+            this.คยขอมลManualToolStripMenuItem,
+            this.toolStripMenuItem1});
             this.Weigh_ToolStripMenuItem.Name = "Weigh_ToolStripMenuItem";
             this.Weigh_ToolStripMenuItem.Size = new System.Drawing.Size(95, 29);
             this.Weigh_ToolStripMenuItem.Text = "ชั่งน้ำหนัก";
@@ -116,7 +118,7 @@ namespace TRUCKSCALE_TVO
             this.ดงขอมลจากCarQToolStripMenuItem.BackColor = System.Drawing.Color.White;
             this.ดงขอมลจากCarQToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("ดงขอมลจากCarQToolStripMenuItem.Image")));
             this.ดงขอมลจากCarQToolStripMenuItem.Name = "ดงขอมลจากCarQToolStripMenuItem";
-            this.ดงขอมลจากCarQToolStripMenuItem.Size = new System.Drawing.Size(246, 30);
+            this.ดงขอมลจากCarQToolStripMenuItem.Size = new System.Drawing.Size(253, 30);
             this.ดงขอมลจากCarQToolStripMenuItem.Tag = "CARQ";
             this.ดงขอมลจากCarQToolStripMenuItem.Text = "ดึงข้อมูลจาก CarQ";
             this.ดงขอมลจากCarQToolStripMenuItem.Click += new System.EventHandler(this.SelectMenu);
@@ -125,7 +127,7 @@ namespace TRUCKSCALE_TVO
             // 
             this.ดงขอมลจากETicketToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("ดงขอมลจากETicketToolStripMenuItem.Image")));
             this.ดงขอมลจากETicketToolStripMenuItem.Name = "ดงขอมลจากETicketToolStripMenuItem";
-            this.ดงขอมลจากETicketToolStripMenuItem.Size = new System.Drawing.Size(246, 30);
+            this.ดงขอมลจากETicketToolStripMenuItem.Size = new System.Drawing.Size(253, 30);
             this.ดงขอมลจากETicketToolStripMenuItem.Tag = "ETICKET";
             this.ดงขอมลจากETicketToolStripMenuItem.Text = "ดึงข้อมูลจาก E-Ticket";
             this.ดงขอมลจากETicketToolStripMenuItem.Click += new System.EventHandler(this.SelectMenu);
@@ -134,10 +136,19 @@ namespace TRUCKSCALE_TVO
             // 
             this.คยขอมลManualToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("คยขอมลManualToolStripMenuItem.Image")));
             this.คยขอมลManualToolStripMenuItem.Name = "คยขอมลManualToolStripMenuItem";
-            this.คยขอมลManualToolStripMenuItem.Size = new System.Drawing.Size(246, 30);
+            this.คยขอมลManualToolStripMenuItem.Size = new System.Drawing.Size(253, 30);
             this.คยขอมลManualToolStripMenuItem.Tag = "MANUAL";
             this.คยขอมลManualToolStripMenuItem.Text = "คีย์ข้อมูล Manual";
             this.คยขอมลManualToolStripMenuItem.Click += new System.EventHandler(this.SelectMenu);
+            // 
+            // toolStripMenuItem1
+            // 
+            this.toolStripMenuItem1.Image = ((System.Drawing.Image)(resources.GetObject("toolStripMenuItem1.Image")));
+            this.toolStripMenuItem1.Name = "toolStripMenuItem1";
+            this.toolStripMenuItem1.Size = new System.Drawing.Size(253, 30);
+            this.toolStripMenuItem1.Tag = "QR CODE";
+            this.toolStripMenuItem1.Text = "ดึงข้อมูลจาก QR Code";
+            this.toolStripMenuItem1.Click += new System.EventHandler(this.SelectMenu);
             // 
             // Add_Cut_Pro_ToolStripMenuItem
             // 
@@ -328,8 +339,8 @@ namespace TRUCKSCALE_TVO
             // 
             // panel1
             // 
-            this.panel1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.panel1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panel1.Controls.Add(this.panel3);
             this.panel1.Controls.Add(this.panel2);
@@ -351,6 +362,19 @@ namespace TRUCKSCALE_TVO
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(947, 949);
             this.panel3.TabIndex = 53;
+            // 
+            // label1
+            // 
+            this.label1.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.label1.AutoSize = true;
+            this.label1.BackColor = System.Drawing.Color.AntiqueWhite;
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 26.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(222)));
+            this.label1.ForeColor = System.Drawing.Color.Red;
+            this.label1.Location = new System.Drawing.Point(322, 787);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(350, 39);
+            this.label1.TabIndex = 48;
+            this.label1.Text = "Application : Firebank";
             // 
             // label8
             // 
@@ -571,19 +595,6 @@ namespace TRUCKSCALE_TVO
             this.timer1.Enabled = true;
             this.timer1.Interval = 1000;
             // 
-            // label1
-            // 
-            this.label1.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.label1.AutoSize = true;
-            this.label1.BackColor = System.Drawing.Color.AntiqueWhite;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 26.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(222)));
-            this.label1.ForeColor = System.Drawing.Color.Red;
-            this.label1.Location = new System.Drawing.Point(322, 787);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(350, 39);
-            this.label1.TabIndex = 48;
-            this.label1.Text = "Application : Firebank";
-            // 
             // frm_main
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -666,5 +677,6 @@ namespace TRUCKSCALE_TVO
         private System.Windows.Forms.ToolStripMenuItem ดงขอมลจากETicketToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem คยขอมลManualToolStripMenuItem;
         private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem1;
     }
 }

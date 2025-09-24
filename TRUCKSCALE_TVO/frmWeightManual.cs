@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
@@ -15,17 +16,19 @@ namespace TRUCKSCALE_TVO
 {
     public partial class frmWeightManual : Form
     {
-        public frmWeightManual(WeightModel weightModel)
+        public frmWeightManual(WeightModel weightModel, string qrPatch)
         {
             InitializeComponent();
             _weightModel = weightModel;
             _weightModel.StationName = config._station;
+            QrPatch = qrPatch;
         }
 
         /// <summary>
         /// สำหรับบอกว่าควรอ่านน้ำหนั้กหรือยัง
         /// </summary>
         private bool isRead { get; set; } = false;
+        private readonly string QrPatch;
 
         WeightModel _weightModel;
 
@@ -33,6 +36,18 @@ namespace TRUCKSCALE_TVO
         frist_weight _frist_Weight = new frist_weight();
 
         List<byte> buffer = new List<byte>();
+
+
+        private void SaveEncryptedQr(object payload, string filePrefix)
+        {
+            AESEncryption encry = new AESEncryption();
+            QrGenerate qrGenerate = new QrGenerate();
+            if (qrGenerate.ExportQr(payload, filePrefix))
+                MessageBox.Show("Export qr success", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            else
+                MessageBox.Show("Export error\n" + qrGenerate.Err, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+        }
 
         /// <summary>
         /// First weight or Second weight
@@ -111,7 +126,7 @@ namespace TRUCKSCALE_TVO
             txtGROUP_NAME.Text = _weightModel.GROUP_NAME;
             txtCUST_NAME.Text = _weightModel.CUST_NAME;
             lblQA_NO.Text = _weightModel.qa_no;
-            
+
             lblQueue.Text = _weightModel.queue_no;
             ///txtTranfer_no.Text = _weightModel.queue_no;
             int qty = 0;
@@ -340,7 +355,8 @@ namespace TRUCKSCALE_TVO
                             zQ.InsertNew(int.Parse(_weightModel.qa_no));
                             break;
                     }
-
+                    // export qr code
+                    SaveEncryptedQr(_weightModel, _weightModel.queue_no);
                     // ส่งข้อมูลเข้า SAP
                     SendDataToSap();
                     this.Close();
@@ -415,6 +431,12 @@ namespace TRUCKSCALE_TVO
                                 MessageBox.Show($"Error : {eTicket.ERR}", "Send data faild", MessageBoxButtons.OK, MessageBoxIcon.Error);
                             }
                             break;
+                    }
+
+                    // ลบไฟล์
+                    if (!string.IsNullOrEmpty(QrPatch) && File.Exists(QrPatch))
+                    {
+                        File.Delete(QrPatch);
                     }
 
                     // ส่งข้อมูลเข้า SAP

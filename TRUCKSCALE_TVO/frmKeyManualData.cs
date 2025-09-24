@@ -69,7 +69,7 @@ namespace TRUCKSCALE_TVO
                     weightModel.tranfer_no = tranfer_no;
                     break;
             }
-            frmWeightManual frm = new frmWeightManual(weightModel);
+            frmWeightManual frm = new frmWeightManual(weightModel, "");
             frm.ShowDialog();
             ClearFrom();
         }
