@@ -57,7 +57,9 @@ namespace TRUCKSCALE_TVO.Service
             catch (Exception ex)
             {
                 ERR = ex.Message;
-                Log.Error(ex, "Get token E-Ticket");
+                string className = ex.TargetSite.DeclaringType.Name;
+                string methodName = ex.TargetSite.Name;
+                Log.Error($"!! CLASS {className} METHOD {methodName} : {ex.Message}");
                 return false;
             }
             Log.Information("Get token success");
@@ -152,7 +154,9 @@ namespace TRUCKSCALE_TVO.Service
             }
             catch (Exception ex)
             {
-                Log.Error("GetQR_ID : " + ex.Message);
+                string className = ex.TargetSite.DeclaringType.Name;
+                string methodName = ex.TargetSite.Name;
+                Log.Error($"!! CLASS {className} METHOD {methodName} : {ex.Message}");
                 return null;
             }
             return eticketModel;
@@ -223,7 +227,9 @@ namespace TRUCKSCALE_TVO.Service
             }
             catch (Exception ex)
             {
-                Log.Error("GetByCityTruck : " + ex.Message);
+                string className = ex.TargetSite.DeclaringType.Name;
+                string methodName = ex.TargetSite.Name;
+                Log.Error($"!! CLASS {className} METHOD {methodName} : {ex.Message}");
                 return null;
             }
             return eticketModels;
@@ -298,7 +304,9 @@ namespace TRUCKSCALE_TVO.Service
             catch (Exception ex)
             {
                 ERR = ex.Message;
-                Log.Warning($"Server is error : {ERR}");
+                string className = ex.TargetSite.DeclaringType.Name;
+                string methodName = ex.TargetSite.Name;
+                Log.Error($"!! CLASS {className} METHOD {methodName} : {ex.Message}");
                 return false;
             }
             Log.Information($"Set data success");

@@ -281,6 +281,9 @@ namespace TRUCKSCALE_TVO.Service
             catch (Exception ex)
             {
                 ERR = ex.Message;
+                string className = ex.TargetSite.DeclaringType.Name;
+                string methodName = ex.TargetSite.Name;
+                Log.Error($"!! CLASS {className} METHOD {methodName} : {ex.Message}");
                 return null;
             }
             return carQModel;
@@ -350,6 +353,9 @@ namespace TRUCKSCALE_TVO.Service
             catch (Exception ex)
             {
                 ERR = ex.Message;
+                string className = ex.TargetSite.DeclaringType.Name;
+                string methodName = ex.TargetSite.Name;
+                Log.Error($"!! CLASS {className} METHOD {methodName} : {ex.Message}");
                 return null;
 
             }

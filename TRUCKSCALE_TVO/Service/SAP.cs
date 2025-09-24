@@ -241,7 +241,9 @@ namespace TRUCKSCALE_TVO.Service
             catch (Exception ex)
             {
                 ERR = ex.Message;
-                Log.Error(ex, "Send SAP");
+                string className = ex.TargetSite.DeclaringType.Name;
+                string methodName = ex.TargetSite.Name;
+                Log.Error($"!! CLASS {className} METHOD {methodName} : {ex.Message}");
                 return false;
             }
             Log.Information("Send data to SAP success");
@@ -356,7 +358,9 @@ namespace TRUCKSCALE_TVO.Service
             catch (Exception ex)
             {
                 ERR = ex.Message;
-                Log.Error(ex, "Send SAP");
+                string className = ex.TargetSite.DeclaringType.Name;
+                string methodName = ex.TargetSite.Name;
+                Log.Error($"!! CLASS {className} METHOD {methodName} : {ex.Message}");
                 return false;
             }
             Log.Information("Send data to SAP success");
