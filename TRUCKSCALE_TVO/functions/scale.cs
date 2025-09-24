@@ -56,7 +56,9 @@ namespace TRUCKSCALE_TVO.functions
             catch (System.Exception ex)
             {
                 ERR = $"Error connect Scale {serialPort.PortName} : {ex.Message}";
-                Log.Information($"Error connect Scale {serialPort.PortName} : {ex.Message}");
+                string className = ex.TargetSite.DeclaringType.Name;
+                string methodName = ex.TargetSite.Name;
+                Log.Error($"!! CLASS {className} METHOD {methodName} : {ex.Message}");
                 return false;
             }
             return true;
@@ -79,6 +81,9 @@ namespace TRUCKSCALE_TVO.functions
             catch (System.Exception ex)
             {
                 ERR = ex.Message;
+                string className = ex.TargetSite.DeclaringType.Name;
+                string methodName = ex.TargetSite.Name;
+                Log.Error($"!! CLASS {className} METHOD {methodName} : {ex.Message}");
                 return false;
             }
             return true;
