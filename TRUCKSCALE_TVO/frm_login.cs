@@ -25,13 +25,12 @@ namespace TRUCKSCALE_TVO
              .WriteTo.File(Application.StartupPath + "\\Logs\\log-.txt", rollingInterval: RollingInterval.Day)
              .WriteTo.Console(Serilog.Events.LogEventLevel.Debug)
              .CreateLogger();
-            Log.Information("Open program");
-
-
-            var version = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version;
-            string versions = $"{version.Major}.{version.Minor}.{version.Build}";
-            Log.Information($"Version : {versions}");
-            label7.Text = $"V{versions}";
+            Log.Information("========================== Open program");
+            VersionF versionF = new VersionF();
+            Log.Information($"Build version  : {versionF.GetFullVersion()}");
+            Log.Information($"Version  : {versionF.GetMajor()}.{versionF.GetMinor()}.{versionF.GetBuild()}");
+            Log.Information($"Build Date : {versionF.GetBuildDate()}");
+            label7.Text = $"V{versionF.GetFullVersion()}";
 
 
             label6.Text = "กำชังเชื่อมต่อ server local";
