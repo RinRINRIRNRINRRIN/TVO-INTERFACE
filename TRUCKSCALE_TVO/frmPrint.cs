@@ -114,7 +114,7 @@ namespace TRUCKSCALE_TVO
                 }
                 ReportParameter net = new ReportParameter("net", _net);
                 ReportParameter uom = new ReportParameter("uom", _uom);
-                ReportParameter note = new ReportParameter("note", $"{rw["Note"].ToString()} , {rw["Remark1"].ToString()} , {rw["Remark2"].ToString()}");
+                ReportParameter note = new ReportParameter("note", $" {rw["Remark1"].ToString()}  {rw["Remark2"].ToString()}");
                 ReportParameter _so = new ReportParameter("so", rw["SO"].ToString());
                 ReportParameter _do = new ReportParameter("do", rw["DO"].ToString());
 
