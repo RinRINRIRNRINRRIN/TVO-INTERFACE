@@ -54,9 +54,7 @@
             this.lblQTY = new System.Windows.Forms.Label();
             this.label12 = new System.Windows.Forms.Label();
             this.label13 = new System.Windows.Forms.Label();
-            this.label1 = new System.Windows.Forms.Label();
             this.txtCITY2 = new System.Windows.Forms.TextBox();
-            this.label7 = new System.Windows.Forms.Label();
             this.txtCITY1 = new System.Windows.Forms.TextBox();
             this.tbCheckWeight = new System.Windows.Forms.Timer(this.components);
             this.lblMessage = new System.Windows.Forms.Label();
@@ -73,6 +71,8 @@
             this.printDocument1 = new System.Drawing.Printing.PrintDocument();
             this.lblQueue = new System.Windows.Forms.TextBox();
             this.label3 = new System.Windows.Forms.Label();
+            this.label1 = new System.Windows.Forms.Label();
+            this.label6 = new System.Windows.Forms.Label();
             this.pnKeyIn.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -237,7 +237,7 @@
             this.label9.AutoSize = true;
             this.label9.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold);
             this.label9.ForeColor = System.Drawing.Color.Black;
-            this.label9.Location = new System.Drawing.Point(341, 473);
+            this.label9.Location = new System.Drawing.Point(335, 331);
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(125, 21);
             this.label9.TabIndex = 143;
@@ -250,10 +250,10 @@
             this.txtWeightIn.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.txtWeightIn.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtWeightIn.ForeColor = System.Drawing.Color.Black;
-            this.txtWeightIn.Location = new System.Drawing.Point(472, 472);
+            this.txtWeightIn.Location = new System.Drawing.Point(466, 330);
             this.txtWeightIn.Name = "txtWeightIn";
             this.txtWeightIn.ReadOnly = true;
-            this.txtWeightIn.Size = new System.Drawing.Size(200, 29);
+            this.txtWeightIn.Size = new System.Drawing.Size(209, 29);
             this.txtWeightIn.TabIndex = 142;
             this.txtWeightIn.Text = "-";
             this.txtWeightIn.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
@@ -293,7 +293,7 @@
             this.label8.AutoSize = true;
             this.label8.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold);
             this.label8.ForeColor = System.Drawing.Color.Black;
-            this.label8.Location = new System.Drawing.Point(37, 468);
+            this.label8.Location = new System.Drawing.Point(382, 462);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(79, 21);
             this.label8.TabIndex = 149;
@@ -305,10 +305,10 @@
             this.txtGROUP_NAME.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.txtGROUP_NAME.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtGROUP_NAME.ForeColor = System.Drawing.Color.Black;
-            this.txtGROUP_NAME.Location = new System.Drawing.Point(121, 465);
+            this.txtGROUP_NAME.Location = new System.Drawing.Point(466, 459);
             this.txtGROUP_NAME.Name = "txtGROUP_NAME";
             this.txtGROUP_NAME.ReadOnly = true;
-            this.txtGROUP_NAME.Size = new System.Drawing.Size(200, 29);
+            this.txtGROUP_NAME.Size = new System.Drawing.Size(209, 29);
             this.txtGROUP_NAME.TabIndex = 148;
             // 
             // label10
@@ -317,7 +317,7 @@
             this.label10.AutoSize = true;
             this.label10.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold);
             this.label10.ForeColor = System.Drawing.Color.Black;
-            this.label10.Location = new System.Drawing.Point(389, 429);
+            this.label10.Location = new System.Drawing.Point(38, 462);
             this.label10.Name = "label10";
             this.label10.Size = new System.Drawing.Size(78, 21);
             this.label10.TabIndex = 150;
@@ -329,10 +329,10 @@
             this.txtCUST_NAME.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.txtCUST_NAME.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtCUST_NAME.ForeColor = System.Drawing.Color.Black;
-            this.txtCUST_NAME.Location = new System.Drawing.Point(472, 427);
+            this.txtCUST_NAME.Location = new System.Drawing.Point(121, 460);
             this.txtCUST_NAME.Name = "txtCUST_NAME";
             this.txtCUST_NAME.ReadOnly = true;
-            this.txtCUST_NAME.Size = new System.Drawing.Size(200, 29);
+            this.txtCUST_NAME.Size = new System.Drawing.Size(210, 29);
             this.txtCUST_NAME.TabIndex = 151;
             // 
             // scalePort
@@ -381,47 +381,25 @@
             this.label13.Text = "น้ำหนักทีต้องการ";
             this.label13.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
-            // label1
-            // 
-            this.label1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(434, 388);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(82, 21);
-            this.label1.TabIndex = 161;
-            this.label1.Text = "จังหวัดหาง";
-            // 
             // txtCITY2
             // 
             this.txtCITY2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.txtCITY2.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtCITY2.Location = new System.Drawing.Point(522, 385);
+            this.txtCITY2.Location = new System.Drawing.Point(466, 417);
             this.txtCITY2.Name = "txtCITY2";
             this.txtCITY2.ReadOnly = true;
-            this.txtCITY2.Size = new System.Drawing.Size(150, 29);
+            this.txtCITY2.Size = new System.Drawing.Size(209, 29);
             this.txtCITY2.TabIndex = 160;
             this.txtCITY2.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            // 
-            // label7
-            // 
-            this.label7.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.label7.AutoSize = true;
-            this.label7.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.Location = new System.Drawing.Point(442, 341);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(74, 21);
-            this.label7.TabIndex = 159;
-            this.label7.Text = "จังหวัดหัว";
             // 
             // txtCITY1
             // 
             this.txtCITY1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.txtCITY1.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtCITY1.Location = new System.Drawing.Point(522, 337);
+            this.txtCITY1.Location = new System.Drawing.Point(466, 377);
             this.txtCITY1.Name = "txtCITY1";
             this.txtCITY1.ReadOnly = true;
-            this.txtCITY1.Size = new System.Drawing.Size(150, 29);
+            this.txtCITY1.Size = new System.Drawing.Size(209, 29);
             this.txtCITY1.TabIndex = 158;
             this.txtCITY1.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
@@ -600,20 +578,48 @@
             this.label3.Text = "QueueNo";
             this.label3.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
+            // label1
+            // 
+            this.label1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold);
+            this.label1.ForeColor = System.Drawing.Color.Black;
+            this.label1.Location = new System.Drawing.Point(386, 380);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(74, 21);
+            this.label1.TabIndex = 171;
+            this.label1.Text = "จังหวัดหัว";
+            this.label1.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            this.label1.Visible = false;
+            // 
+            // label6
+            // 
+            this.label6.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.label6.AutoSize = true;
+            this.label6.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold);
+            this.label6.ForeColor = System.Drawing.Color.Black;
+            this.label6.Location = new System.Drawing.Point(378, 420);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(82, 21);
+            this.label6.TabIndex = 172;
+            this.label6.Text = "จังหวัดหาง";
+            this.label6.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            this.label6.Visible = false;
+            // 
             // frmWeightManual
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 21F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
             this.ClientSize = new System.Drawing.Size(1062, 577);
+            this.Controls.Add(this.label6);
+            this.Controls.Add(this.label1);
             this.Controls.Add(this.label3);
             this.Controls.Add(this.lblQueue);
             this.Controls.Add(this.pnKeyIn);
             this.Controls.Add(this.lblQA_NO);
             this.Controls.Add(this.lblMessage);
-            this.Controls.Add(this.label1);
             this.Controls.Add(this.txtCITY2);
-            this.Controls.Add(this.label7);
             this.Controls.Add(this.txtCITY1);
             this.Controls.Add(this.lblQTY);
             this.Controls.Add(this.label12);
@@ -679,9 +685,7 @@
         public System.Windows.Forms.Label lblQTY;
         private System.Windows.Forms.Label label12;
         private System.Windows.Forms.Label label13;
-        private System.Windows.Forms.Label label1;
         private System.Windows.Forms.TextBox txtCITY2;
-        private System.Windows.Forms.Label label7;
         private System.Windows.Forms.TextBox txtCITY1;
         private System.Windows.Forms.TextBox txtID;
         private System.Windows.Forms.Timer tbCheckWeight;
@@ -699,5 +703,7 @@
         private System.Drawing.Printing.PrintDocument printDocument1;
         private System.Windows.Forms.TextBox lblQueue;
         private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label label6;
     }
 }
