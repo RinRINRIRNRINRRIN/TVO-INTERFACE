@@ -59,12 +59,12 @@ namespace TRUCKSCALE_TVO
         {
             if (e.KeyCode == Keys.F9)
             {
-                var version = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version;
-                string versions = $"{version.Major}.{version.Minor}.{version.Build}";
+                VersionF versionF = new VersionF();
                 MessageBox.Show("เกี่ยวกับโปรแกรม\n" +
                     "เวอร์ชั่นกระทรวง : 5.2.0\n" +
-                    $"เวอร์ชั่นโปรแกรม : {versions}\n" +
-                    $"บิวต์เวอร์ชั่น : {version}", "About", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    $"บิวต์วันที่ : {versionF.GetBuildDate()}\n" +
+                    $"เวอร์ชั่นโปรแกรม : {versionF.GetMajor()}.{versionF.GetMinor()}.{versionF.GetBuild()}\n" +
+                    $"บิวต์เวอร์ชั่น : {versionF.GetFullVersion()}", "About", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
 
