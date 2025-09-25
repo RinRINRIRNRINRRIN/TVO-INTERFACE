@@ -408,6 +408,7 @@
     <Compile Include="functions\config.cs" />
     <Compile Include="functions\QrGenerate.cs" />
     <Compile Include="functions\scale.cs" />
+    <Compile Include="functions\VersionF.cs" />
     <Compile Include="functions\zPrint.cs" />
     <Compile Include="localReportPrint.cs" />
     <Compile Include="Models\CarQModel.cs" />
