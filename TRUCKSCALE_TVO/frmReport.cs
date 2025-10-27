@@ -27,7 +27,6 @@ namespace TRUCKSCALE_TVO
 
                 case "btnSearchCar":
                     dgv.DataSource = _finish_Weight.SELECT_CAR(txtCar.Text);
-
                     break;
             }
         }
@@ -57,8 +56,8 @@ namespace TRUCKSCALE_TVO
                         ZGROUP = dgv.Rows[e.RowIndex].Cells[32].Value.ToString(),
                         SO_NO = dgv.Rows[e.RowIndex].Cells[31].Value.ToString(),
                         DO_NO = dgv.Rows[e.RowIndex].Cells[18].Value.ToString(),
+                        CAR_TYPE_ID = int.Parse(dgv.Rows[e.RowIndex].Cells[18].Value.ToString())
                     };
-
                     frmPrint frmPrint = new frmPrint(weightModel);
                     frmPrint.ShowDialog();
                 }
