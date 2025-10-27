@@ -52,8 +52,6 @@ namespace TRUCKSCALE_TVO
 
             MaximizeBox = false;
             MinimizeBox = false;
-
-
         }
 
         private void btn_close_Click(object sender, EventArgs e) //ปุ่ม ยกเลิก
