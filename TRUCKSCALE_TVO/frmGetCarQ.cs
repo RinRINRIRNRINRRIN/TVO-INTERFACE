@@ -116,6 +116,10 @@ namespace TRUCKSCALE_TVO
             {
                 DataTable dataTable = frist_Weight.SELECT_IDCarQorQRID(q_id);
 
+                if (dataTable == null)
+                {
+                    return null;
+                }
                 if (dataTable.Rows.Count == 0)
                 {
                     return null;
