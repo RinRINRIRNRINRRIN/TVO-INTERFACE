@@ -143,6 +143,7 @@
                     <Style>
                       <FontFamily>Angsana New</FontFamily>
                       <FontSize>14pt</FontSize>
+                      <FontWeight>Normal</FontWeight>
                       <Format>dd/MM/yyyy</Format>
                       <Language>th-TH</Language>
                     </Style>
@@ -157,7 +158,7 @@
             <Top>4.95654cm</Top>
             <Left>11.006cm</Left>
             <Height>0.81139cm</Height>
-            <Width>6.05096cm</Width>
+            <Width>9.24895cm</Width>
             <ZIndex>2</ZIndex>
             <Style>
               <Border>
