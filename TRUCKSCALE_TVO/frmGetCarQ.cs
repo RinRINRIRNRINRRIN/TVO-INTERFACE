@@ -364,10 +364,10 @@ namespace TRUCKSCALE_TVO
         {
             DataTable tb = frist_Weight.SELECT_WEIGHT_PROCESS("CARQ");
             cbbWeightProcess.Items.Clear();
-
-            if (tb.Rows.Count == 0)
+            if (tb == null || tb.Rows.Count == 0)
             {
                 cbbWeightProcess.Items.Add("ไม่พบรายการค้างชั่ง");
+                return;
             }
             else
             {
