@@ -307,6 +307,7 @@ namespace TRUCKSCALE_TVO
                             if (txtRemark2.Text == "")
                                 txtRemark2.Text = "-";
                         }
+                        else { return; }
                     }
 
 
