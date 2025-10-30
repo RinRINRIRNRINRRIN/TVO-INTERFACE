@@ -1,4 +1,5 @@
-﻿using Serilog;
+﻿using DocumentFormat.OpenXml.EMMA;
+using Serilog;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -40,13 +41,25 @@ namespace TRUCKSCALE_TVO
 
         private void SaveEncryptedQr(object payload, string filePrefix)
         {
+            Log.Information("==================================================== export qr code when save first weight");
+            foreach (var prop in _weightModel.GetType().GetProperties())
+            {
+                string name = prop.Name;
+                object value = prop.GetValue(_weightModel) ?? "null";
+                Log.Information("{Name} : {Value}", name, value);
+            }
             AESEncryption encry = new AESEncryption();
             QrGenerate qrGenerate = new QrGenerate();
             if (qrGenerate.ExportQr(payload, filePrefix))
+            {
                 MessageBox.Show("Export qr success", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                Log.Information("export qr code success ");
+            }
             else
+            {
                 MessageBox.Show("Export error\n" + qrGenerate.Err, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-
+                Log.Error("error export qr code : " + qrGenerate.Err);
+            }
         }
 
         /// <summary>
