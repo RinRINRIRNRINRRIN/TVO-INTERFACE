@@ -142,7 +142,7 @@ namespace TRUCKSCALE_TVO
 
                             if (ofd.ShowDialog(this) != DialogResult.OK) return;
                             QrGenerate qrGenerate = new QrGenerate();
-                            Log.Information($"path qrcode : {ofd.FileNames}");
+                            Log.Information($"path qrcode : {ofd.FileName}");
 
                             WeightModel model = qrGenerate.ImportQr(ofd.FileName);
                             if (model == null)
