@@ -1,4 +1,6 @@
-﻿using Newtonsoft.Json.Linq;
+﻿
+using Newtonsoft.Json.Linq;
+using Serilog;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -113,6 +115,13 @@ namespace TRUCKSCALE_TVO.functions
                         return null;
                     }
 
+                    foreach (var item in json)
+                    {
+                        string proName = item.Key;
+                        string proValue = item.Value.ToString();
+                        Log.Information($"{proName}  : {proValue}");
+                    }
+
 
 
                     model.queue_no = json["queue_no"].ToString();
@@ -141,7 +150,7 @@ namespace TRUCKSCALE_TVO.functions
                     model.SO_NO = json["SO_NO"].ToString();
                     model.DO_NO = json["DO_NO"].ToString();
                     model.CAR_TYPE_ID = int.Parse(json["CAR_TYPE_ID"].ToString());
-                    model.TRUCK_TYPE = json["TRUCK_TYPE"].ToString();
+                    model.TRUCK_TYPE = json["TRUCK_TYPE"].ToString() + "|" + json["TRUCK_MAX_LOAD"].ToString();
                     model.UOM = json["UOM"].ToString();
                     model.ZSIZE = json["ZSIZE"].ToString();
                     model.Weight_in = int.Parse(json["Weight_in"].ToString());
@@ -168,6 +177,7 @@ namespace TRUCKSCALE_TVO.functions
                 return null;
 
             }
+            Log.Information("get order by qrcode success");
             return model;
         }
     }
