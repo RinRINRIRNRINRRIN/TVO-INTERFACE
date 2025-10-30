@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Net.NetworkInformation;
 using System.Windows.Forms;
 using TRUCKSCALE_TVO.functions;
 using TRUCKSCALE_TVO.Models;
@@ -13,12 +14,22 @@ namespace TRUCKSCALE_TVO
             InitializeComponent();
         }
 
-        private void frm_main_Load(object sender, EventArgs e)
+        private async void frm_main_Load(object sender, EventArgs e)
         {
             lblFullName.Text = account.fullname;
             lblLevel.Text = account.position;
             lbl_Plant.Text = config._plant;
             lbl_staion.Text = config._station;
+
+            Ping ping = new Ping();
+            PingReply pingReply = await ping.SendPingAsync("www.thaiscale.co.th", 5000);
+            if (pingReply.Status == IPStatus.Success)
+            {
+                await webView21.EnsureCoreWebView2Async(null);
+                webView21.CoreWebView2.Settings.IsScriptEnabled = true;
+                webView21.Source = new Uri("https://www.thaiscale.co.th/");
+            }
+            else { webView21.Visible = false; }
         }
 
         private void บญชผใชงานToolStripMenuItem_Click(object sender, EventArgs e)// ปุ่ม Menu ออกจากระบบ
@@ -153,6 +164,19 @@ namespace TRUCKSCALE_TVO
         {
             frmTest frmTest = new frmTest();
             frmTest.ShowDialog();
+        }
+
+        private void webView21_NavigationCompleted(object sender, Microsoft.Web.WebView2.Core.CoreWebView2NavigationCompletedEventArgs e)
+        {
+            if (!e.IsSuccess)
+            {
+                // โหลดไม่สำเร็จ → ซ่อน WebView2
+                webView21.Visible = false;
+            }
+            else
+            {
+                webView21.Visible = true; // โหลดสำเร็จ
+            }
         }
     }
 }
