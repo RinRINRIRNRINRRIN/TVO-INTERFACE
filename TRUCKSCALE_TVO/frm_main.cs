@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Serilog;
+using System;
 using System.Net.NetworkInformation;
 using System.Windows.Forms;
 using TRUCKSCALE_TVO.functions;
@@ -42,9 +43,6 @@ namespace TRUCKSCALE_TVO
 
         private void frm_main_FormClosed(object sender, FormClosedEventArgs e)// ปุ่ม กากยาท ปิดโปรแกรม
         {
-            Console.Write("Good");
-
-            MessageBox.Show("Good");
             Application.Exit();
         }
 
@@ -116,19 +114,26 @@ namespace TRUCKSCALE_TVO
             {
                 case "CARQ":
                     frmGetCarQ frmGetCarQ = new frmGetCarQ();
+                    this.Hide();
                     frmGetCarQ.ShowDialog();
+                    this.Show();
                     break;
                 case "ETICKET":
                     frmGetETicket frmGetETicket = new frmGetETicket();
+                    this.Hide();
                     frmGetETicket.ShowDialog();
+                    this.Show();
                     break;
                 case "MANUAL":
                     frmKeyManualData frmKeyManualData = new frmKeyManualData();
+                    this.Hide();
                     frmKeyManualData.ShowDialog();
+                    this.Show();
                     break;
                 case "QR CODE":
                     try
                     {
+                        Log.Information("================================  Get order by qrcode");
                         using (var ofd = new OpenFileDialog())
                         {
                             ofd.Title = "เลือกภาพจากเครื่อง";
@@ -137,16 +142,20 @@ namespace TRUCKSCALE_TVO
 
                             if (ofd.ShowDialog(this) != DialogResult.OK) return;
                             QrGenerate qrGenerate = new QrGenerate();
+                            Log.Information($"path qrcode : {ofd.FileNames}");
 
                             WeightModel model = qrGenerate.ImportQr(ofd.FileName);
                             if (model == null)
                             {
+                                Log.Error($"get order by qrcode error : {qrGenerate.Err}");
                                 MessageBox.Show(this, "Import QR ล้มเหลว\n" + qrGenerate.Err, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                                 return;
                             }
 
                             frmWeightManual frmWeightManual = new frmWeightManual(model, ofd.FileName);
+                            this.Hide();
                             frmWeightManual.ShowDialog();
+                            this.Show();
                         }
                     }
                     catch (Exception ex)
@@ -154,7 +163,6 @@ namespace TRUCKSCALE_TVO
                         string className = ex.TargetSite.DeclaringType.Name;
                         string methodName = ex.TargetSite.Name;
                         MessageBox.Show($"!! CLASS {className} : METHOD : {methodName} , | Exception : {ex.Message}");
-
                     }
                     break;
             }
