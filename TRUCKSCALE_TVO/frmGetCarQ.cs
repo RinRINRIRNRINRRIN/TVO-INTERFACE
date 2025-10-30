@@ -1,4 +1,5 @@
 ﻿using DocumentFormat.OpenXml.Wordprocessing;
+using Serilog;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -159,7 +160,7 @@ namespace TRUCKSCALE_TVO
                         WeightState = "SECOND",
                         CallType = item["CallType"].ToString(),
                         tranfer_no = item["TRANFER_NO"].ToString(),
-                        TRUCK_TYPE = item["TRUCK_TYPE"].ToString(),
+                        TRUCK_TYPE = item["TRUCK_TYPE"].ToString() ,
                         SO_NO = item["SO"].ToString(),
                         DO_NO = item["DO"].ToString(),
                         MOVEMENT_TYPE = item["MOVE_MENT_TYPE"].ToString(),
@@ -388,6 +389,14 @@ namespace TRUCKSCALE_TVO
                 WeightModel model = GetFirstWeight(queuue_id[0].Trim());
                 if (model != null)
                 {
+                    Log.Information("==================================================== get order by first wegith : " + queuue_id[0]);
+                    foreach (var prop in model.GetType().GetProperties())
+                    {
+                        string name = prop.Name;
+                        object value = prop.GetValue(model) ?? "null";
+
+                        Log.Information("{Name} : {Value}", name, value);
+                    }
                     frmWeightManual frm = new frmWeightManual(model, "");
                     frm.ShowDialog();
                 }
