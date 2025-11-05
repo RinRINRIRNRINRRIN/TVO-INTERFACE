@@ -27,7 +27,15 @@ namespace TRUCKSCALE_TVO.functions
         {
             try
             {
+                Log.Information("=============================================  Genarate QR CODE");
                 string json = Newtonsoft.Json.JsonConvert.SerializeObject(payload);
+                JObject jsonOb = JObject.Parse(json);
+                foreach (JProperty property in jsonOb.Children<JProperty>())
+                {
+                    string propertyName = property.Name;
+                    JToken propertyValue = property.Value;
+                    Log.Information($"{propertyName} : {propertyValue}");
+                }
                 var encry = new AESEncryption();
                 string jsonEncry = encry.Encrypt(json);
 
@@ -115,11 +123,13 @@ namespace TRUCKSCALE_TVO.functions
                         return null;
                     }
 
-                    foreach (var item in json)
+                    Log.Information("=============================================  Read QR CODE");
+                    foreach (JProperty property in json.Children<JProperty>())
                     {
-                        string proName = item.Key;
-                        string proValue = item.Value.ToString();
-                        Log.Information($"{proName}  : {proValue}");
+                        string propertyName = property.Name;
+                        JToken propertyValue = property.Value;
+
+                        Log.Information($"{propertyName} : {propertyValue}");
                     }
 
 
