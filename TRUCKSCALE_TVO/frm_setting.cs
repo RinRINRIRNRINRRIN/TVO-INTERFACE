@@ -44,6 +44,7 @@ namespace TRUCKSCALE_TVO
             // ดึงค่า station ID and plant
             txtPlantID.Text = config._plant;
             txtStataionID.Text = config._station;
+            cbUseWeb.Checked = bool.Parse(ConfigurationManager.AppSettings["WEB_VIEW_SHOW"]);
         }
 
 
@@ -195,6 +196,7 @@ namespace TRUCKSCALE_TVO
             Config1.AppSettings.Settings["BAUDRATE_SCALE"].Value = comboBox_COMSCALE_BAUDRATE.Text;
             Config1.AppSettings.Settings["SYSTEM_STATION"].Value = txtStataionID.Text;
             Config1.AppSettings.Settings["SYSTEM_PLANT"].Value = txtPlantID.Text;
+            Config1.AppSettings.Settings["WEB_VIEW_SHOW"].Value = cbUseWeb.Checked.ToString().ToLower();
             Config1.Save(ConfigurationSaveMode.Modified);
             MessageBox.Show("บันทึกการตั้งค่าสำเร็จ โปรแกรมจะกรุณาเปิดใหม่อีกครั้ง", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
             Application.Exit();

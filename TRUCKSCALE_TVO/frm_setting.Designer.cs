@@ -50,6 +50,8 @@ namespace TRUCKSCALE_TVO
             this.label4 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.serialPort1 = new System.IO.Ports.SerialPort(this.components);
+            this.label9 = new System.Windows.Forms.Label();
+            this.cbUseWeb = new System.Windows.Forms.CheckBox();
             this.gbSCALE.SuspendLayout();
             this.gbSystem.SuspendLayout();
             this.SuspendLayout();
@@ -136,7 +138,7 @@ namespace TRUCKSCALE_TVO
             this.comboBox_COMSCALE_BAUDRATE.FormattingEnabled = true;
             this.comboBox_COMSCALE_BAUDRATE.Location = new System.Drawing.Point(113, 61);
             this.comboBox_COMSCALE_BAUDRATE.Name = "comboBox_COMSCALE_BAUDRATE";
-            this.comboBox_COMSCALE_BAUDRATE.Size = new System.Drawing.Size(117, 32);
+            this.comboBox_COMSCALE_BAUDRATE.Size = new System.Drawing.Size(281, 32);
             this.comboBox_COMSCALE_BAUDRATE.TabIndex = 15;
             this.comboBox_COMSCALE_BAUDRATE.Tag = "BAUDRATE";
             this.comboBox_COMSCALE_BAUDRATE.DropDown += new System.EventHandler(this.COMBOBOX_DROPDOWN);
@@ -160,7 +162,7 @@ namespace TRUCKSCALE_TVO
             this.comboBox_COMSCALE.FormattingEnabled = true;
             this.comboBox_COMSCALE.Location = new System.Drawing.Point(113, 23);
             this.comboBox_COMSCALE.Name = "comboBox_COMSCALE";
-            this.comboBox_COMSCALE.Size = new System.Drawing.Size(117, 32);
+            this.comboBox_COMSCALE.Size = new System.Drawing.Size(281, 32);
             this.comboBox_COMSCALE.TabIndex = 13;
             this.comboBox_COMSCALE.Tag = "COM";
             this.comboBox_COMSCALE.DropDown += new System.EventHandler(this.COMBOBOX_DROPDOWN);
@@ -188,7 +190,7 @@ namespace TRUCKSCALE_TVO
             // button_Cancel_Setting
             // 
             this.button_Cancel_Setting.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(222)));
-            this.button_Cancel_Setting.Location = new System.Drawing.Point(12, 405);
+            this.button_Cancel_Setting.Location = new System.Drawing.Point(12, 426);
             this.button_Cancel_Setting.Name = "button_Cancel_Setting";
             this.button_Cancel_Setting.Size = new System.Drawing.Size(400, 41);
             this.button_Cancel_Setting.TabIndex = 17;
@@ -199,7 +201,7 @@ namespace TRUCKSCALE_TVO
             // button_Save_Setting
             // 
             this.button_Save_Setting.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(222)));
-            this.button_Save_Setting.Location = new System.Drawing.Point(12, 358);
+            this.button_Save_Setting.Location = new System.Drawing.Point(12, 379);
             this.button_Save_Setting.Name = "button_Save_Setting";
             this.button_Save_Setting.Size = new System.Drawing.Size(400, 41);
             this.button_Save_Setting.TabIndex = 16;
@@ -209,6 +211,8 @@ namespace TRUCKSCALE_TVO
             // 
             // gbSystem
             // 
+            this.gbSystem.Controls.Add(this.cbUseWeb);
+            this.gbSystem.Controls.Add(this.label9);
             this.gbSystem.Controls.Add(this.txtPlantID);
             this.gbSystem.Controls.Add(this.txtStataionID);
             this.gbSystem.Controls.Add(this.label4);
@@ -216,7 +220,7 @@ namespace TRUCKSCALE_TVO
             this.gbSystem.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(222)));
             this.gbSystem.Location = new System.Drawing.Point(12, 254);
             this.gbSystem.Name = "gbSystem";
-            this.gbSystem.Size = new System.Drawing.Size(400, 88);
+            this.gbSystem.Size = new System.Drawing.Size(400, 119);
             this.gbSystem.TabIndex = 16;
             this.gbSystem.TabStop = false;
             this.gbSystem.Text = "Setting system";
@@ -261,11 +265,32 @@ namespace TRUCKSCALE_TVO
             // 
             this.serialPort1.DataReceived += new System.IO.Ports.SerialDataReceivedEventHandler(this.serialPort1_DataReceived);
             // 
+            // label9
+            // 
+            this.label9.AutoSize = true;
+            this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(222)));
+            this.label9.Location = new System.Drawing.Point(67, 86);
+            this.label9.Name = "label9";
+            this.label9.Size = new System.Drawing.Size(96, 18);
+            this.label9.TabIndex = 17;
+            this.label9.Text = "WEB VIEW : ";
+            this.label9.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
+            // cbUseWeb
+            // 
+            this.cbUseWeb.AutoSize = true;
+            this.cbUseWeb.Location = new System.Drawing.Point(169, 86);
+            this.cbUseWeb.Name = "cbUseWeb";
+            this.cbUseWeb.Size = new System.Drawing.Size(173, 22);
+            this.cbUseWeb.TabIndex = 18;
+            this.cbUseWeb.Text = "แสดงหน้าเว็บไทยเครื่องชั่ง";
+            this.cbUseWeb.UseVisualStyleBackColor = true;
+            // 
             // frm_setting
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(424, 448);
+            this.ClientSize = new System.Drawing.Size(424, 470);
             this.Controls.Add(this.gbSystem);
             this.Controls.Add(this.button_Cancel_Setting);
             this.Controls.Add(this.button_Save_Setting);
@@ -303,5 +328,7 @@ namespace TRUCKSCALE_TVO
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.Label label6;
+        private System.Windows.Forms.Label label9;
+        private System.Windows.Forms.CheckBox cbUseWeb;
     }
 }
