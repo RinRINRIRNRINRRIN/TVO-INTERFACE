@@ -469,7 +469,7 @@ namespace TRUCKSCALE_TVO.SQL
                             queue_no = rw["QUEUE_NO"].ToString(),
                             Weight_in = int.Parse(rw["WG"].ToString()),
                             DateIn = DateTime.Parse(rw["Datetime_IN"].ToString()).ToString("yyy-MM-dd", System.Globalization.CultureInfo.CreateSpecificCulture("en-EN")),
-                            TimeIn = DateTime.Parse(rw["TIME_IN"].ToString()).ToString("yyy-MM-dd", System.Globalization.CultureInfo.CreateSpecificCulture("en-EN")),
+                            TimeIn = DateTime.Parse(rw["TIME_IN"].ToString()).ToString("HH:mm:ss", System.Globalization.CultureInfo.CreateSpecificCulture("en-EN")),
                             CAR_TYPE_ID = int.Parse(rw["Type_CAR"].ToString()),
                             qa_no = rw["QA_NO"].ToString(),
                             TRUCK1 = rw["TRUCK1"].ToString(),
