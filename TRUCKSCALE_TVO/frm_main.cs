@@ -1,5 +1,6 @@
 ﻿using Serilog;
 using System;
+using System.Configuration;
 using System.Net.NetworkInformation;
 using System.Windows.Forms;
 using TRUCKSCALE_TVO.functions;
@@ -13,6 +14,8 @@ namespace TRUCKSCALE_TVO
         public frm_main()
         {
             InitializeComponent();
+            panel1.Location = new System.Drawing.Point(7, 38);
+            webView21.Location = new System.Drawing.Point(7, 38);
         }
 
         private async void frm_main_Load(object sender, EventArgs e)
@@ -22,15 +25,30 @@ namespace TRUCKSCALE_TVO
             lbl_Plant.Text = config._plant;
             lbl_staion.Text = config._station;
 
-            Ping ping = new Ping();
-            PingReply pingReply = await ping.SendPingAsync("www.thaiscale.co.th", 5000);
-            if (pingReply.Status == IPStatus.Success)
+            bool showWebView = bool.Parse(ConfigurationManager.AppSettings["WEB_VIEW_SHOW"]);
+            if (showWebView)
             {
-                await webView21.EnsureCoreWebView2Async(null);
-                webView21.CoreWebView2.Settings.IsScriptEnabled = true;
-                webView21.Source = new Uri("https://www.thaiscale.co.th/");
+                panel1.Visible = false;
+                webView21.Visible = true;
+                Ping ping = new Ping();
+                PingReply pingReply = await ping.SendPingAsync("www.thaiscale.co.th", 5000);
+                if (pingReply.Status == IPStatus.Success)
+                {
+                    await webView21.EnsureCoreWebView2Async(null);
+                    webView21.CoreWebView2.Settings.IsScriptEnabled = true;
+                    webView21.Source = new Uri("https://www.thaiscale.co.th/");
+                }
+                else
+                {
+                    webView21.Visible = false;
+                    panel1.Visible = false;
+                }
             }
-            else { webView21.Visible = false; }
+            else
+            {
+                panel1.Visible = true;
+                webView21.Visible = false;
+            }
         }
 
         private void บญชผใชงานToolStripMenuItem_Click(object sender, EventArgs e)// ปุ่ม Menu ออกจากระบบ
@@ -180,11 +198,18 @@ namespace TRUCKSCALE_TVO
             {
                 // โหลดไม่สำเร็จ → ซ่อน WebView2
                 webView21.Visible = false;
+                panel1.Visible = true;
             }
             else
             {
                 webView21.Visible = true; // โหลดสำเร็จ
+                panel1.Visible = false;
             }
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
