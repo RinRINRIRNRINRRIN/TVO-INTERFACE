@@ -449,6 +449,66 @@ namespace TRUCKSCALE_TVO.SQL
             Log.Information("UPDATE SUCCES");
             return true;
         }
+
+        public WeightModel getFirstWeightByQueueNo(string queue_no)
+        {
+            WeightModel model = new WeightModel();
+            try
+            {
+                sql = $"SELECT * FROM TSC_FI_WG WHERE QUEUE_NO = '{queue_no}'";
+                da = new SqlDataAdapter(sql, conL);
+                DataTable tb = new DataTable();
+                da.Fill(tb);
+                if (tb != null || tb.Rows.Count > 0)
+                {
+                    foreach (DataRow rw in tb.Rows)
+                    {
+                        model = new WeightModel
+                        {
+                            queue_id = rw["QUEUE_ID"].ToString(),
+                            queue_no = rw["QUEUE_NO"].ToString(),
+                            Weight_in = int.Parse(rw["WG"].ToString()),
+                            DateIn = DateTime.Parse(rw["Datetime_IN"].ToString()).ToString("yyy-MM-dd", System.Globalization.CultureInfo.CreateSpecificCulture("en-EN")),
+                            TimeIn = DateTime.Parse(rw["TIME_IN"].ToString()).ToString("yyy-MM-dd", System.Globalization.CultureInfo.CreateSpecificCulture("en-EN")),
+                            CAR_TYPE_ID = int.Parse(rw["Type_CAR"].ToString()),
+                            qa_no = rw["QA_NO"].ToString(),
+                            TRUCK1 = rw["TRUCK1"].ToString(),
+                            CITY1 = rw["CITY1"].ToString(),
+                            TRUCK2 = rw["TRUCK2"].ToString(),
+                            CITY2 = rw["CITY2"].ToString(),
+                            qa_date = DateTime.Parse(rw["QA_DATE"].ToString()).ToString("yyy-MM-dd", System.Globalization.CultureInfo.CreateSpecificCulture("en-EN")),
+                            CUST_NO = int.Parse(rw["CUST_NO"].ToString()),
+                            VENDOR_ID = rw["VENDOR_ID"].ToString(),
+                            ZGROUP = rw["ZGROUP"].ToString(),
+                            UOM = rw["UOM"].ToString(),
+                            tranfer_no = rw["TRANFER_NO"].ToString(),
+                            StationName = rw["STATION_ID"].ToString(),
+                            NOTE = rw["Note"].ToString(),
+                            CallType = rw["CallType"].ToString(),
+                            MOVEMENT_TYPE = rw["MOVE_MENT_TYPE"].ToString(),
+                            Plant = int.Parse(rw["PLANT"].ToString()),
+
+                            CUST_NAME = rw["NAME1"].ToString(),
+                            GROUP_NAME = rw["GROUP_NAME"].ToString(),
+                            ZSIZE = rw["Size"].ToString(),
+                            REMARK1 = rw["Remark1"].ToString(),
+                            REMARK2 = rw["Remark2"].ToString(),
+                            QPLANNING = rw["Q_PLANNING"].ToString(),
+                            SO_NO = rw["SO"].ToString(),
+                            DO_NO = rw["DO"].ToString(),
+                            WeightStationIn = rw["STATION_ID"].ToString(),
+                        };
+                        break;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ERR = ex.Message;
+                return null;
+            }
+            return model;
+        }
         #endregion
     }
 }
