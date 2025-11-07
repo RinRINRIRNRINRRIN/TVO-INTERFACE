@@ -356,7 +356,7 @@ namespace TRUCKSCALE_TVO
             this.panel1.Controls.Add(this.label6);
             this.panel1.Controls.Add(this.label5);
             this.panel1.Controls.Add(this.label1);
-            this.panel1.Location = new System.Drawing.Point(0, 36);
+            this.panel1.Location = new System.Drawing.Point(700, 705);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(1513, 843);
             this.panel1.TabIndex = 22;
