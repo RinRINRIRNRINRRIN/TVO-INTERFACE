@@ -15,6 +15,11 @@ namespace TRUCKSCALE_TVO
             InitializeComponent();
         }
 
+        /// <summary>
+        /// สำหรับบอกว่าเลือกบางรายการออกจาก dgv เพื่อไม่ให้ cbCheckAll ไป checkout ออก
+        /// </summary>
+        bool checkOutFromDgv = false;
+
         void getData()
         {
             dgv.Rows.Clear();
@@ -170,6 +175,34 @@ namespace TRUCKSCALE_TVO
             getData();
             pgb.Visible = false;
             panel1.Enabled = true;
+        }
+
+        private void cbCheckAll_CheckedChanged(object sender, EventArgs e)
+        {
+            if (cbCheckAll.Checked)
+                foreach (DataGridViewRow rw in dgv.Rows)
+                    rw.Cells["cl_check"].Value = true;
+            else if (!cbCheckAll.Checked && !checkOutFromDgv)
+                foreach (DataGridViewRow rw in dgv.Rows)
+                    rw.Cells["cl_check"].Value = false;
+        }
+
+        private void dgv_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            try
+            {
+                if (dgv.Columns[e.ColumnIndex].Name == "cl_check")
+                {
+                    checkOutFromDgv = true;
+                    cbCheckAll.Checked = false;
+                    checkOutFromDgv = false;
+                }
+            }
+            catch
+            {
+
+
+            }
         }
     }
 }

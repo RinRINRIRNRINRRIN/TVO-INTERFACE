@@ -46,12 +46,14 @@
             this.btnSendData = new System.Windows.Forms.Button();
             this.pgb = new System.Windows.Forms.ProgressBar();
             this.label1 = new System.Windows.Forms.Label();
+            this.cbCheckAll = new System.Windows.Forms.CheckBox();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgv)).BeginInit();
             this.SuspendLayout();
             // 
             // panel1
             // 
+            this.panel1.Controls.Add(this.cbCheckAll);
             this.panel1.Controls.Add(this.comboBox1);
             this.panel1.Controls.Add(this.dgv);
             this.panel1.Controls.Add(this.label2);
@@ -94,11 +96,12 @@
             this.cl_city1,
             this.cl_city2,
             this.cl_weight});
-            this.dgv.Location = new System.Drawing.Point(8, 73);
+            this.dgv.Location = new System.Drawing.Point(8, 110);
             this.dgv.Name = "dgv";
             this.dgv.RowTemplate.Height = 30;
-            this.dgv.Size = new System.Drawing.Size(1098, 434);
+            this.dgv.Size = new System.Drawing.Size(1098, 397);
             this.dgv.TabIndex = 3;
+            this.dgv.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgv_CellContentClick);
             // 
             // cl_check
             // 
@@ -170,7 +173,7 @@
             // btnSendData
             // 
             this.btnSendData.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(222)));
-            this.btnSendData.Location = new System.Drawing.Point(853, 34);
+            this.btnSendData.Location = new System.Drawing.Point(854, 71);
             this.btnSendData.Name = "btnSendData";
             this.btnSendData.Size = new System.Drawing.Size(248, 33);
             this.btnSendData.TabIndex = 5;
@@ -197,6 +200,18 @@
             this.label1.Size = new System.Drawing.Size(328, 37);
             this.label1.TabIndex = 12;
             this.label1.Text = "ข้อมูลการชั่งที่ค้างส่ง SAP";
+            // 
+            // cbCheckAll
+            // 
+            this.cbCheckAll.AutoSize = true;
+            this.cbCheckAll.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(222)));
+            this.cbCheckAll.Location = new System.Drawing.Point(11, 75);
+            this.cbCheckAll.Name = "cbCheckAll";
+            this.cbCheckAll.Size = new System.Drawing.Size(149, 24);
+            this.cbCheckAll.TabIndex = 12;
+            this.cbCheckAll.Text = "เลือกรายการทั้งหมด";
+            this.cbCheckAll.UseVisualStyleBackColor = true;
+            this.cbCheckAll.CheckedChanged += new System.EventHandler(this.cbCheckAll_CheckedChanged);
             // 
             // frmReSendSAP
             // 
@@ -243,5 +258,6 @@
         private System.Windows.Forms.Button btnSendData;
         private System.Windows.Forms.ProgressBar pgb;
         private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.CheckBox cbCheckAll;
     }
 }
