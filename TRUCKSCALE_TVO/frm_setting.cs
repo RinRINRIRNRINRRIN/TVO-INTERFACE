@@ -47,12 +47,6 @@ namespace TRUCKSCALE_TVO
             cbUseWeb.Checked = bool.Parse(ConfigurationManager.AppSettings["WEB_VIEW_SHOW"]);
         }
 
-
-
-
-
-
-
         private void button_Cancel_Setting_Click(object sender, EventArgs e)
         {
             this.Close();
