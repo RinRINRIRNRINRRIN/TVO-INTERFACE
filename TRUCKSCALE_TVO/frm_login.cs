@@ -30,7 +30,7 @@ namespace TRUCKSCALE_TVO
             Log.Information($"Build version  : {versionF.GetFullVersion()}");
             Log.Information($"Version  : {versionF.GetMajor()}.{versionF.GetMinor()}.{versionF.GetBuild()}");
             Log.Information($"Build Date : {versionF.GetBuildDate()}");
-            label7.Text = $"V{versionF.GetFullVersion()}";
+            label7.Text = $"V{versionF.GetFullVersion()} , Build date : {versionF.GetBuildDate()}";
 
 
             label6.Text = "กำชังเชื่อมต่อ server local";
