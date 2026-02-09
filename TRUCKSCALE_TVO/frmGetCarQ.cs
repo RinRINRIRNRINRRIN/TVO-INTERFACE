@@ -160,7 +160,7 @@ namespace TRUCKSCALE_TVO
                         WeightState = "SECOND",
                         CallType = item["CallType"].ToString(),
                         tranfer_no = item["TRANFER_NO"].ToString(),
-                        TRUCK_TYPE = item["TRUCK_TYPE"].ToString() ,
+                        TRUCK_TYPE = item["TRUCK_TYPE"].ToString(),
                         SO_NO = item["SO"].ToString(),
                         DO_NO = item["DO"].ToString(),
                         MOVEMENT_TYPE = item["MOVE_MENT_TYPE"].ToString(),
@@ -169,7 +169,6 @@ namespace TRUCKSCALE_TVO
                         WeightStationIn = config._station,
                         WeightStationOut = config._station
                     };
-
                 }
             }
             catch (Exception ex)

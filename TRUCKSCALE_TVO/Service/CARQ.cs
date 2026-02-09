@@ -166,7 +166,6 @@ namespace TRUCKSCALE_TVO.Service
                     Log.Information($"status : {key["status"]}");
                     Log.Information($"token : {key["token"]}");
                     Log.Information($"message : {key["message"]}");
-
                     token = key["token"].ToString();
                 }
                 else
@@ -249,6 +248,43 @@ namespace TRUCKSCALE_TVO.Service
                         ERR = $"ไม่พบรายการ\n{item["MsgDescript"].ToString()}";
                         return null;
                     }
+                    // 1. สร้างตัวแปรมารอรับค่า
+                    int custNoVal = 0;
+                    int qtyVal = 0;
+                    int truckMaxLoadVal = 0;
+                    int carTypeIdVal = 0;
+
+                    // 2. ตรวจสอบ CUST_NO
+                    // ใช้ ?.ToString() เพื่อกัน Null และใช้ int.TryParse เพื่อเช็คว่าเป็นตัวเลขไหม
+                    if (!int.TryParse(item["Cust_no"]?.ToString(), out custNoVal))
+                    {
+                        ERR = $"ข้อมูลลูกค้า (Cust_no) ไม่ถูกต้อง หรือไม่ใช่ตัวเลข : {item["Cust_no"]}";
+                        return null; // หรือ break; ถ้าต้องการข้ามแค่รอบนี้
+                    }
+
+                    // 3. ตรวจสอบ QTY (กรณีนี้พิเศษ เพราะต้นฉบับมีการแปลง double ก่อน)
+                    // เราต้องเช็คเป็น double ก่อนเผื่อค่ามาเป็น "10.00" แล้วค่อยแปลงเป็น int
+                    if (!double.TryParse(item["Qty"]?.ToString(), out double qtyTemp))
+                    {
+                        ERR = $"ข้อมูลจำนวน (Qty) ไม่ถูกต้อง : {item["Qty"]}";
+                        return null;
+                    }
+                    qtyVal = (int)qtyTemp; // แปลงเป็น int หลังจากมั่นใจว่าเป็นตัวเลขแล้ว
+
+                    // 4. ตรวจสอบ TRUCK_MAX_LOAD
+                    if (!int.TryParse(item["TRUCK_MAX_LOAD"]?.ToString(), out truckMaxLoadVal))
+                    {
+                        ERR = $"ข้อมูลน้ำหนักรถ (Max Load) ไม่ถูกต้อง : {item["TRUCK_MAX_LOAD"]}";
+                        return null;
+                    }
+
+                    // 5. ตรวจสอบ CAR_TYPE_ID
+                    if (!int.TryParse(item["Car_Type_ID"]?.ToString(), out carTypeIdVal))
+                    {
+                        ERR = $"ข้อมูลประเภทรถ (Car Type) ไม่ถูกต้อง : {item["Car_Type_ID"]}";
+                        return null;
+                    }
+
                     carQModel = new CarQModel
                     {
                         // define parameter

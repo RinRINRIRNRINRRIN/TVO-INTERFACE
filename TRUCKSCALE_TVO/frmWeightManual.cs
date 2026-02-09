@@ -144,17 +144,31 @@ namespace TRUCKSCALE_TVO
             ///txtTranfer_no.Text = _weightModel.queue_no;
             int qty = 0;
             int total = 0;
+            int zsize = 0;
+
             if (_weightModel.UOM == "BAG")
             {
                 if (_weightModel.ZSIZE.Contains('K'))
                 {
                     string[] k = _weightModel.ZSIZE.Split('K');
+                    if (!int.TryParse(k[0].Trim(), out zsize))
+                    {
+                        MessageBox.Show("ไม่สามารถแปลงค่า ZSIZE ได้กรุณาตรวจสอบค่าให้ถูกต้อง", "Convert in", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        this.Close();
+                        return;
+                    }
                     qty = int.Parse(_weightModel.QTY.ToString());
-                    total = qty * int.Parse(k[0].Trim());
+                    total = qty * zsize;
                 }
                 else
                 {
-                    total = qty * int.Parse(_weightModel.ZSIZE);
+                    if (!int.TryParse(_weightModel.ZSIZE, out zsize))
+                    {
+                        MessageBox.Show("ไม่สามารถแปลงค่า ZSIZE ได้กรุณาตรวจสอบค่าให้ถูกต้อง", "Convert in", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        this.Close();
+                        return;
+                    }
+                    total = qty * zsize;
                 }
                 lblQTY.Text = total.ToString();
             }
