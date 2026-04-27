@@ -62,7 +62,6 @@ namespace TRUCKSCALE_TVO
                 {
                     case "FIRST":
                         dgv.Rows.Add(false, rw["QUEUE_NO"].ToString(), rw["QUEUE_ID"].ToString(), rw["QA_NO"].ToString(), DateTime.Parse(rw["Datetime_IN"].ToString()).ToString("dd-MM-yyy", System.Globalization.CultureInfo.CreateSpecificCulture("th-TH")), DateTime.Parse(rw["TIME_IN"].ToString()).ToString("HH:mm:ss", System.Globalization.CultureInfo.CreateSpecificCulture("th-TH")), rw["TRUCK1"].ToString(), rw["TRUCK2"].ToString(), rw["CITY1"].ToString(), rw["CITY2"].ToString(), rw["WG"].ToString());
-
                         break;
                     case "SECOND":
                         dgv.Rows.Add(false, rw["QUEUE_NO"].ToString(), rw["QUEUE_ID"].ToString(), rw["QA_NO"].ToString(), DateTime.Parse(rw["Datetime_IN"].ToString()).ToString("dd-MM-yyy", System.Globalization.CultureInfo.CreateSpecificCulture("th-TH")), DateTime.Parse(rw["TIME_IN"].ToString()).ToString("HH:mm:ss", System.Globalization.CultureInfo.CreateSpecificCulture("th-TH")), rw["TRUCK1"].ToString(), rw["TRUCK2"].ToString(), rw["CITY1"].ToString(), rw["CITY2"].ToString(), rw["WEIGHT_OUT"].ToString());
