@@ -53,13 +53,13 @@ namespace TRUCKSCALE_TVO
                         _mounth = "มีนาคม";
                         break;
                     case "04":
-                        _mounth = "เมนษายน";
+                        _mounth = "เมษายน";
                         break;
                     case "05":
                         _mounth = "พฤษภาคม";
                         break;
                     case "06":
-                        _mounth = "มินุนายน";
+                        _mounth = "มิถุนายน";
                         break;
                     case "07":
                         _mounth = "กรกฏาคม";
