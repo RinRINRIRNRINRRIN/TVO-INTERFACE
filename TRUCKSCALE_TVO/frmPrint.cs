@@ -34,7 +34,12 @@ namespace TRUCKSCALE_TVO
 
             finish_weight finish_Weight = new finish_weight();
             DataTable tb = finish_Weight.SelectQueue_no(_weightModel.queue_no);
-
+            if (tb == null)
+            {
+                MessageBox.Show($"เกิดข้อผิดพลาดในการดึงข้อมูล กรุณาลองใหม่อีกครั้ง \n Error : {finish_Weight.ERR}", "แจ้งเตือน", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                this.Close();
+                return;
+            }
             foreach (DataRow rw in tb.Rows)
             {
 
