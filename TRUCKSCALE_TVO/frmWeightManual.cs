@@ -347,7 +347,7 @@ namespace TRUCKSCALE_TVO
 
                     if (!_frist_Weight.InsertToLocal(_weightModel))
                     {
-                        MessageBox.Show($"Error \n {_frist_Weight.ERR}", "Localhost insert error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show($"เกิดข้อผิดผลาดในการบันทึกข้อมูลลงเครื่องกรุณาติดต่อฝ่าย IT \nError \n {_frist_Weight.ERR}", "Localhost insert error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                         return;
                     }
                     bool isSuccessInsertCenter = true;
@@ -355,7 +355,7 @@ namespace TRUCKSCALE_TVO
                     if (!_frist_Weight.InsertToCenter(_weightModel))
                     {
                         isSuccessInsertCenter = false;
-                        MessageBox.Show($"Error \n {_frist_Weight.ERR}", "Serverhost insert error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show($"เกิดข้อผิดผลาดในการบันทึกข้อมูลไปที่ Datacenter \nError \n {_frist_Weight.ERR}", "Data center error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     }
 
                     string mes = "";
