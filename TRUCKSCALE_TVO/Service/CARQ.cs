@@ -295,11 +295,11 @@ namespace TRUCKSCALE_TVO.Service
                         CITY1 = item["City1"].ToString(),
                         TRUCK2 = item["Truck2"].ToString(),
                         CITY2 = item["City2"].ToString(),
-                        CUST_NO = int.Parse(item["Cust_no"].ToString()),
+                        CUST_NO = custNoVal,
                         NAME1 = item["Name1"].ToString(),
                         ZGROUP = item["Zgroup"].ToString(),
                         ZGROUP_NAME = item["Zgroup_name"].ToString(),
-                        QTY = int.Parse(double.Parse(item["Qty"].ToString()).ToString()),
+                        QTY = qtyVal,
                         UOM = item["Uom"].ToString(),
                         ZSIZE = item["Zsize"].ToString(),
                         REMARK = item["Remark"].ToString(),
@@ -307,10 +307,10 @@ namespace TRUCKSCALE_TVO.Service
                         REMARK2 = item["REMARK2"].ToString(),
                         QPLANNING = item["QPlanning"].ToString(),
                         TRUCK_TYPE = item["TRUCK_TYPE_NAME"].ToString(),
-                        TRUCK_MAX_LOAD = int.Parse(item["TRUCK_MAX_LOAD"].ToString()),
+                        TRUCK_MAX_LOAD = truckMaxLoadVal,
                         SO_NO = item["So_no"].ToString(),
                         DO_NO = item["Do_no"].ToString(),
-                        CAR_TYPE_ID = int.Parse(item["Car_Type_ID"].ToString()),
+                        CAR_TYPE_ID = carTypeIdVal,
                     };
                 }
             }
@@ -319,7 +319,7 @@ namespace TRUCKSCALE_TVO.Service
                 ERR = ex.Message;
                 string className = ex.TargetSite.DeclaringType.Name;
                 string methodName = ex.TargetSite.Name;
-                Log.Error($"!! CLASS {className} METHOD {methodName} : {ex.Message}");
+                Log.Error($"!!GetByQueueId. METHOD {methodName} : {ex.Message}");
                 return null;
             }
             return carQModel;
