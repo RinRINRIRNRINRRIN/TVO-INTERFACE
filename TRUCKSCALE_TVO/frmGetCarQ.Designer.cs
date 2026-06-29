@@ -63,6 +63,7 @@
             this.label8 = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.pgbLoad = new System.Windows.Forms.ProgressBar();
             this.gbLicenseHead.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvTruck1)).BeginInit();
             this.gbQrID.SuspendLayout();
@@ -72,6 +73,9 @@
             // 
             // gbLicenseHead
             // 
+            this.gbLicenseHead.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.gbLicenseHead.Controls.Add(this.label7);
             this.gbLicenseHead.Controls.Add(this.label6);
             this.gbLicenseHead.Controls.Add(this.cbbLicenseTail);
@@ -87,7 +91,7 @@
             this.gbLicenseHead.Enabled = false;
             this.gbLicenseHead.Location = new System.Drawing.Point(5, 133);
             this.gbLicenseHead.Name = "gbLicenseHead";
-            this.gbLicenseHead.Size = new System.Drawing.Size(1014, 454);
+            this.gbLicenseHead.Size = new System.Drawing.Size(1014, 453);
             this.gbLicenseHead.TabIndex = 8;
             this.gbLicenseHead.TabStop = false;
             // 
@@ -126,6 +130,9 @@
             // 
             this.dgvTruck1.AllowUserToAddRows = false;
             this.dgvTruck1.AllowUserToDeleteRows = false;
+            this.dgvTruck1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvTruck1.BackgroundColor = System.Drawing.Color.White;
             this.dgvTruck1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvTruck1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
@@ -397,7 +404,7 @@
             this.label8.AutoSize = true;
             this.label8.Location = new System.Drawing.Point(530, 50);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(158, 21);
+            this.label8.Size = new System.Drawing.Size(160, 21);
             this.label8.TabIndex = 3;
             this.label8.Text = "รถที่ยังทำรายการไม่สำเร็จ";
             // 
@@ -412,21 +419,32 @@
             // 
             // panel1
             // 
+            this.panel1.Controls.Add(this.pgbLoad);
             this.panel1.Controls.Add(this.radioButton1);
             this.panel1.Controls.Add(this.radioButton2);
             this.panel1.Controls.Add(this.gbQrID);
             this.panel1.Controls.Add(this.gbLicenseHead);
-            this.panel1.Location = new System.Drawing.Point(10, 85);
+            this.panel1.Location = new System.Drawing.Point(10, 100);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1031, 593);
+            this.panel1.Size = new System.Drawing.Size(1031, 611);
             this.panel1.TabIndex = 12;
+            // 
+            // pgbLoad
+            // 
+            this.pgbLoad.Location = new System.Drawing.Point(5, 592);
+            this.pgbLoad.Name = "pgbLoad";
+            this.pgbLoad.Size = new System.Drawing.Size(1014, 11);
+            this.pgbLoad.Step = 50;
+            this.pgbLoad.Style = System.Windows.Forms.ProgressBarStyle.Marquee;
+            this.pgbLoad.TabIndex = 13;
+            this.pgbLoad.Visible = false;
             // 
             // frmGetCarQ
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 21F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(1051, 683);
+            this.ClientSize = new System.Drawing.Size(1051, 715);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.label9);
             this.Controls.Add(this.label8);
@@ -489,5 +507,6 @@
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.ProgressBar pgbLoad;
     }
 }
