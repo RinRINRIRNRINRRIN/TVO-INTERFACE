@@ -69,7 +69,7 @@ namespace TRUCKSCALE_TVO.SQL
             try
             {
                 Serilog.Log.Information($"Connecting to hostlocal : {_serverLocal} DATABASE : {_databaseLocal}");
-                conLocal = new SqlConnection($"Server={_serverLocal};Database={_databaseLocal};User Id={_userLocal};Password={_passLocal};Encrypt=False;TrustServerCertificate=False;Connect Timeout=5;Command Timeout=10;");
+                conLocal = new SqlConnection($"Server={_serverLocal};Database={_databaseLocal};User Id={_userLocal};Password={_passLocal};Encrypt=False;TrustServerCertificate=False;");
                 conLocal.Open();
                 Serilog.Log.Information("Connect database local success");
                 await Task.Delay(1000);
