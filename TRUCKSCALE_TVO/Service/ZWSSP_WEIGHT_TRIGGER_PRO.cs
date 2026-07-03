@@ -18,8 +18,9 @@ namespace TRUCKSCALE {
     using System.ComponentModel;
     using System.Web.Services.Protocols;
     using System.Web.Services;
-    
-    
+    using System.Configuration;
+
+
     /// <remarks/>
     // CODEGEN: The optional WSDL extension element 'Policy' from namespace 'http://schemas.xmlsoap.org/ws/2004/09/policy' was not handled.
     [System.CodeDom.Compiler.GeneratedCodeAttribute("wsdl", "4.8.3928.0")]
@@ -29,11 +30,15 @@ namespace TRUCKSCALE {
     public partial class ZWSSP_WEIGHT_TRIGGER : System.Web.Services.Protocols.SoapHttpClientProtocol {
         
         private System.Threading.SendOrPostCallback ZIWS_WEIGHT_TRIGGEROperationCompleted;
-        
+        /// <param name="type"></param>
         /// <remarks/>
-        public ZWSSP_WEIGHT_TRIGGER() {
-            this.Url = "http://tvopr1:8001/sap/bc/srt/rfc/sap/zwssp_weight_trigger/900/zwssp_weight_trigg" +
-                "er/zwssp_weight_trigger";
+        public ZWSSP_WEIGHT_TRIGGER(string type = "PRD") {
+            // ดึงค่า URL จากไฟล์ Config
+            if (type == "PRD")
+                this.Url = ConfigurationManager.AppSettings["SAP_PRD_URL"];
+
+            if(type == "UAT")
+                this.Url = ConfigurationManager.AppSettings["SAP_UAT_URL"];
         }
         
         /// <remarks/>
