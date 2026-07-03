@@ -70,6 +70,7 @@
             this.dateTimePicker1 = new System.Windows.Forms.DateTimePicker();
             this.lblQA_NO = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.pgbLoad = new System.Windows.Forms.ProgressBar();
             this.gbQrID.SuspendLayout();
             this.gbLicenseHead.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvTruck1)).BeginInit();
@@ -178,7 +179,7 @@
             this.gbLicenseHead.Enabled = false;
             this.gbLicenseHead.Location = new System.Drawing.Point(3, 129);
             this.gbLicenseHead.Name = "gbLicenseHead";
-            this.gbLicenseHead.Size = new System.Drawing.Size(1009, 337);
+            this.gbLicenseHead.Size = new System.Drawing.Size(1009, 335);
             this.gbLicenseHead.TabIndex = 4;
             this.gbLicenseHead.TabStop = false;
             // 
@@ -217,6 +218,9 @@
             // 
             this.dgvTruck1.AllowUserToAddRows = false;
             this.dgvTruck1.AllowUserToDeleteRows = false;
+            this.dgvTruck1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvTruck1.BackgroundColor = System.Drawing.Color.White;
             this.dgvTruck1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvTruck1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
@@ -233,7 +237,7 @@
             this.dgvTruck1.Name = "dgvTruck1";
             this.dgvTruck1.ReadOnly = true;
             this.dgvTruck1.RowTemplate.Height = 30;
-            this.dgvTruck1.Size = new System.Drawing.Size(990, 248);
+            this.dgvTruck1.Size = new System.Drawing.Size(990, 246);
             this.dgvTruck1.TabIndex = 7;
             this.dgvTruck1.Tag = "TRUCK1";
             this.dgvTruck1.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.SelectOrderList);
@@ -403,7 +407,7 @@
             this.label8.AutoSize = true;
             this.label8.Location = new System.Drawing.Point(517, 46);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(158, 21);
+            this.label8.Size = new System.Drawing.Size(160, 21);
             this.label8.TabIndex = 12;
             this.label8.Text = "รถที่ยังทำรายการไม่สำเร็จ";
             // 
@@ -506,6 +510,7 @@
             // 
             // panel1
             // 
+            this.panel1.Controls.Add(this.pgbLoad);
             this.panel1.Controls.Add(this.radioButton1);
             this.panel1.Controls.Add(this.radioButton2);
             this.panel1.Controls.Add(this.gbQrID);
@@ -514,6 +519,16 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(1020, 476);
             this.panel1.TabIndex = 16;
+            // 
+            // pgbLoad
+            // 
+            this.pgbLoad.Location = new System.Drawing.Point(3, 462);
+            this.pgbLoad.Name = "pgbLoad";
+            this.pgbLoad.Size = new System.Drawing.Size(1014, 11);
+            this.pgbLoad.Step = 50;
+            this.pgbLoad.Style = System.Windows.Forms.ProgressBarStyle.Marquee;
+            this.pgbLoad.TabIndex = 14;
+            this.pgbLoad.Visible = false;
             // 
             // frmGetETicket
             // 
@@ -594,5 +609,6 @@
         private System.Windows.Forms.Label lblQA_NO;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.ImageList imageList1;
+        private System.Windows.Forms.ProgressBar pgbLoad;
     }
 }

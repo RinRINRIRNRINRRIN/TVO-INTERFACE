@@ -317,7 +317,9 @@ namespace TRUCKSCALE_TVO
             }
             else
             {
+                pgbLoad.Visible = true;
                 await GetDataFromApi(btn.Tag.ToString(), txtQrId.Text);
+                pgbLoad.Visible = false;
             }
             this.Enabled = true;
         }
