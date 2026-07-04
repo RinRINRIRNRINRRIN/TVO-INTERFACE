@@ -19,6 +19,7 @@ namespace TRUCKSCALE {
     using System.Web.Services.Protocols;
     using System.Web.Services;
     using System.Configuration;
+    using Serilog;
 
 
     /// <remarks/>
@@ -33,12 +34,14 @@ namespace TRUCKSCALE {
         /// <param name="type"></param>
         /// <remarks/>
         public ZWSSP_WEIGHT_TRIGGER(string type = "PRD") {
+            Log.Information("SAP STATE : "+ type);
             // ดึงค่า URL จากไฟล์ Config
             if (type == "PRD")
                 this.Url = ConfigurationManager.AppSettings["SAP_PRD_URL"];
 
             if(type == "UAT")
                 this.Url = ConfigurationManager.AppSettings["SAP_UAT_URL"];
+            Log.Information("SAP URL : "+ this.Url);
         }
         
         /// <remarks/>
