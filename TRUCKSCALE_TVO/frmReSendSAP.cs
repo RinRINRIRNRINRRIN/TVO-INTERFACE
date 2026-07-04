@@ -96,7 +96,7 @@ namespace TRUCKSCALE_TVO
                             if (model != null)
                             {
                                 SAP sAP = new SAP();
-                                if (sAP.POST(model))
+                                if (sAP.PostToSap(model))
                                 {
                                     frist_weight firstWeightDb = new frist_weight();
                                     firstWeightDb.UPDATE_STATUS_SAP(model.queue_no);
@@ -118,7 +118,7 @@ namespace TRUCKSCALE_TVO
                             if (model != null)
                             {
                                 SAP sAP = new SAP();
-                                if (sAP.POST(model))
+                                if (sAP.PostToSap(model))
                                 {
                                     finish_weight firstWeightDb = new finish_weight();
                                     firstWeightDb.UPDATE_STATUS_SEND_SAP(model.queue_no);

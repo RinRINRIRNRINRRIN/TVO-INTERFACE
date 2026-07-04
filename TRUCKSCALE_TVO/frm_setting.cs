@@ -45,6 +45,9 @@ namespace TRUCKSCALE_TVO
             txtPlantID.Text = config._plant;
             txtStataionID.Text = config._station;
             cbUseWeb.Checked = bool.Parse(ConfigurationManager.AppSettings["WEB_VIEW_SHOW"]);
+            // ดึงค่า Endpoint UAT and Production ที่ไฟล์ config
+           txtProductionEndpoint.Text = ConfigurationManager.AppSettings["SAP_PRD_URL"];
+            txtUatEndpoint.Text = ConfigurationManager.AppSettings["SAP_UAT_URL"];
         }
 
         private void button_Cancel_Setting_Click(object sender, EventArgs e)
@@ -169,6 +172,23 @@ namespace TRUCKSCALE_TVO
             }
         }
 
+        private void SelectUseEndpoint(object sender, EventArgs e)
+        {
+            RadioButton rb = sender as RadioButton;
+            if(rb.Checked)
+            switch (rb.Tag)
+            {
+                case "PRD":
+                    txtProductionEndpoint.Enabled = true;
+                    txtUatEndpoint.Enabled = false;
+                    break;
+                case "UAT":
+                    txtProductionEndpoint.Enabled = false;
+                    txtUatEndpoint.Enabled = true;
+                    break;
+            }
+        }
+
         private void button_Save_Setting_Click(object sender, EventArgs e)
         {
             //Check ค่าว่าง
@@ -181,7 +201,12 @@ namespace TRUCKSCALE_TVO
                 }
             }
 
-
+            // เช็คค่าว่างของ SAP Endpoint
+            if(txtProductionEndpoint.Text == "" || txtUatEndpoint.Text == "")
+            {
+                MessageBox.Show("กรุณากรอกข้อมูล SAP Endpoint ให้ครบก่อนการบันทึก","ข้อมูล SAP ว่าง",MessageBoxButtons.OK,MessageBoxIcon.Warning);
+                return;
+            }
 
 
             //------------ Save Comport SCALE  ------------- 
@@ -191,6 +216,15 @@ namespace TRUCKSCALE_TVO
             Config1.AppSettings.Settings["SYSTEM_STATION"].Value = txtStataionID.Text;
             Config1.AppSettings.Settings["SYSTEM_PLANT"].Value = txtPlantID.Text;
             Config1.AppSettings.Settings["WEB_VIEW_SHOW"].Value = cbUseWeb.Checked.ToString().ToLower();
+            //------------ Save Endpoint  -------------
+            Config1.AppSettings.Settings["SAP_PRD_URL"].Value = txtProductionEndpoint.Text;
+            Config1.AppSettings.Settings["SAP_UAT_URL"].Value = txtUatEndpoint.Text;
+            string selectModeSAP = "UAT";
+            if (rdbProduction.Checked)
+                selectModeSAP = "PRD";
+            if(rdbUat.Checked)
+                selectModeSAP = "UAT";
+            Config1.AppSettings.Settings["SAP_STATE"].Value = selectModeSAP;
             Config1.Save(ConfigurationSaveMode.Modified);
             MessageBox.Show("บันทึกการตั้งค่าสำเร็จ โปรแกรมจะกรุณาเปิดใหม่อีกครั้ง", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
             Application.Exit();

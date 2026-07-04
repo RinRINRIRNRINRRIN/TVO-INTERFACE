@@ -45,19 +45,26 @@ namespace TRUCKSCALE_TVO
             this.button_Cancel_Setting = new System.Windows.Forms.Button();
             this.button_Save_Setting = new System.Windows.Forms.Button();
             this.gbSystem = new System.Windows.Forms.GroupBox();
+            this.cbUseWeb = new System.Windows.Forms.CheckBox();
+            this.label9 = new System.Windows.Forms.Label();
             this.txtPlantID = new System.Windows.Forms.TextBox();
             this.txtStataionID = new System.Windows.Forms.TextBox();
             this.label4 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.serialPort1 = new System.IO.Ports.SerialPort(this.components);
-            this.label9 = new System.Windows.Forms.Label();
-            this.cbUseWeb = new System.Windows.Forms.CheckBox();
+            this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.txtUatEndpoint = new System.Windows.Forms.TextBox();
+            this.txtProductionEndpoint = new System.Windows.Forms.TextBox();
+            this.rdbUat = new System.Windows.Forms.RadioButton();
+            this.rdbProduction = new System.Windows.Forms.RadioButton();
             this.gbSCALE.SuspendLayout();
             this.gbSystem.SuspendLayout();
+            this.groupBox1.SuspendLayout();
             this.SuspendLayout();
             // 
             // gbSCALE
             // 
+            this.gbSCALE.BackColor = System.Drawing.Color.WhiteSmoke;
             this.gbSCALE.Controls.Add(this.label8);
             this.gbSCALE.Controls.Add(this.label7);
             this.gbSCALE.Controls.Add(this.label6);
@@ -200,17 +207,20 @@ namespace TRUCKSCALE_TVO
             // 
             // button_Save_Setting
             // 
+            this.button_Save_Setting.BackColor = System.Drawing.Color.Green;
             this.button_Save_Setting.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(222)));
-            this.button_Save_Setting.Location = new System.Drawing.Point(12, 379);
+            this.button_Save_Setting.ForeColor = System.Drawing.Color.White;
+            this.button_Save_Setting.Location = new System.Drawing.Point(418, 426);
             this.button_Save_Setting.Name = "button_Save_Setting";
             this.button_Save_Setting.Size = new System.Drawing.Size(400, 41);
             this.button_Save_Setting.TabIndex = 16;
             this.button_Save_Setting.Text = "SAVE";
-            this.button_Save_Setting.UseVisualStyleBackColor = true;
+            this.button_Save_Setting.UseVisualStyleBackColor = false;
             this.button_Save_Setting.Click += new System.EventHandler(this.button_Save_Setting_Click);
             // 
             // gbSystem
             // 
+            this.gbSystem.BackColor = System.Drawing.Color.WhiteSmoke;
             this.gbSystem.Controls.Add(this.cbUseWeb);
             this.gbSystem.Controls.Add(this.label9);
             this.gbSystem.Controls.Add(this.txtPlantID);
@@ -218,23 +228,44 @@ namespace TRUCKSCALE_TVO
             this.gbSystem.Controls.Add(this.label4);
             this.gbSystem.Controls.Add(this.label5);
             this.gbSystem.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(222)));
-            this.gbSystem.Location = new System.Drawing.Point(12, 254);
+            this.gbSystem.Location = new System.Drawing.Point(418, 12);
             this.gbSystem.Name = "gbSystem";
-            this.gbSystem.Size = new System.Drawing.Size(400, 119);
+            this.gbSystem.Size = new System.Drawing.Size(400, 236);
             this.gbSystem.TabIndex = 16;
             this.gbSystem.TabStop = false;
             this.gbSystem.Text = "Setting system";
             // 
+            // cbUseWeb
+            // 
+            this.cbUseWeb.AutoSize = true;
+            this.cbUseWeb.Location = new System.Drawing.Point(181, 142);
+            this.cbUseWeb.Name = "cbUseWeb";
+            this.cbUseWeb.Size = new System.Drawing.Size(173, 22);
+            this.cbUseWeb.TabIndex = 18;
+            this.cbUseWeb.Text = "แสดงหน้าเว็บไทยเครื่องชั่ง";
+            this.cbUseWeb.UseVisualStyleBackColor = true;
+            // 
+            // label9
+            // 
+            this.label9.AutoSize = true;
+            this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(222)));
+            this.label9.Location = new System.Drawing.Point(79, 142);
+            this.label9.Name = "label9";
+            this.label9.Size = new System.Drawing.Size(96, 18);
+            this.label9.TabIndex = 17;
+            this.label9.Text = "WEB VIEW : ";
+            this.label9.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
             // txtPlantID
             // 
-            this.txtPlantID.Location = new System.Drawing.Point(164, 53);
+            this.txtPlantID.Location = new System.Drawing.Point(176, 109);
             this.txtPlantID.Name = "txtPlantID";
             this.txtPlantID.Size = new System.Drawing.Size(137, 24);
             this.txtPlantID.TabIndex = 16;
             // 
             // txtStataionID
             // 
-            this.txtStataionID.Location = new System.Drawing.Point(164, 23);
+            this.txtStataionID.Location = new System.Drawing.Point(176, 79);
             this.txtStataionID.Name = "txtStataionID";
             this.txtStataionID.Size = new System.Drawing.Size(137, 24);
             this.txtStataionID.TabIndex = 15;
@@ -243,7 +274,7 @@ namespace TRUCKSCALE_TVO
             // 
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(222)));
-            this.label4.Location = new System.Drawing.Point(78, 56);
+            this.label4.Location = new System.Drawing.Point(90, 112);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(85, 18);
             this.label4.TabIndex = 14;
@@ -254,7 +285,7 @@ namespace TRUCKSCALE_TVO
             // 
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(222)));
-            this.label5.Location = new System.Drawing.Point(62, 29);
+            this.label5.Location = new System.Drawing.Point(74, 85);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(101, 18);
             this.label5.TabIndex = 12;
@@ -265,32 +296,70 @@ namespace TRUCKSCALE_TVO
             // 
             this.serialPort1.DataReceived += new System.IO.Ports.SerialDataReceivedEventHandler(this.serialPort1_DataReceived);
             // 
-            // label9
+            // groupBox1
             // 
-            this.label9.AutoSize = true;
-            this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(222)));
-            this.label9.Location = new System.Drawing.Point(67, 86);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(96, 18);
-            this.label9.TabIndex = 17;
-            this.label9.Text = "WEB VIEW : ";
-            this.label9.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            this.groupBox1.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.groupBox1.Controls.Add(this.rdbProduction);
+            this.groupBox1.Controls.Add(this.rdbUat);
+            this.groupBox1.Controls.Add(this.txtProductionEndpoint);
+            this.groupBox1.Controls.Add(this.txtUatEndpoint);
+            this.groupBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(222)));
+            this.groupBox1.Location = new System.Drawing.Point(12, 254);
+            this.groupBox1.Name = "groupBox1";
+            this.groupBox1.Size = new System.Drawing.Size(806, 156);
+            this.groupBox1.TabIndex = 19;
+            this.groupBox1.TabStop = false;
+            this.groupBox1.Text = "SAP Setting";
             // 
-            // cbUseWeb
+            // txtUatEndpoint
             // 
-            this.cbUseWeb.AutoSize = true;
-            this.cbUseWeb.Location = new System.Drawing.Point(169, 86);
-            this.cbUseWeb.Name = "cbUseWeb";
-            this.cbUseWeb.Size = new System.Drawing.Size(173, 22);
-            this.cbUseWeb.TabIndex = 18;
-            this.cbUseWeb.Text = "แสดงหน้าเว็บไทยเครื่องชั่ง";
-            this.cbUseWeb.UseVisualStyleBackColor = true;
+            this.txtUatEndpoint.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(222)));
+            this.txtUatEndpoint.Location = new System.Drawing.Point(12, 53);
+            this.txtUatEndpoint.Name = "txtUatEndpoint";
+            this.txtUatEndpoint.Size = new System.Drawing.Size(784, 29);
+            this.txtUatEndpoint.TabIndex = 24;
+            // 
+            // txtProductionEndpoint
+            // 
+            this.txtProductionEndpoint.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(222)));
+            this.txtProductionEndpoint.Location = new System.Drawing.Point(12, 117);
+            this.txtProductionEndpoint.Name = "txtProductionEndpoint";
+            this.txtProductionEndpoint.Size = new System.Drawing.Size(784, 29);
+            this.txtProductionEndpoint.TabIndex = 25;
+            // 
+            // rdbUat
+            // 
+            this.rdbUat.AutoSize = true;
+            this.rdbUat.Location = new System.Drawing.Point(16, 26);
+            this.rdbUat.Name = "rdbUat";
+            this.rdbUat.Size = new System.Drawing.Size(152, 22);
+            this.rdbUat.TabIndex = 26;
+            this.rdbUat.TabStop = true;
+            this.rdbUat.Tag = "UAT";
+            this.rdbUat.Text = "Use Uat (Endpoint)";
+            this.rdbUat.UseVisualStyleBackColor = true;
+            this.rdbUat.CheckedChanged += new System.EventHandler(this.SelectUseEndpoint);
+            // 
+            // rdbProduction
+            // 
+            this.rdbProduction.AutoSize = true;
+            this.rdbProduction.Location = new System.Drawing.Point(16, 91);
+            this.rdbProduction.Name = "rdbProduction";
+            this.rdbProduction.Size = new System.Drawing.Size(201, 22);
+            this.rdbProduction.TabIndex = 27;
+            this.rdbProduction.TabStop = true;
+            this.rdbProduction.Tag = "PRD";
+            this.rdbProduction.Text = "Use Production (Endpoint)";
+            this.rdbProduction.UseVisualStyleBackColor = true;
+            this.rdbProduction.CheckedChanged += new System.EventHandler(this.SelectUseEndpoint);
             // 
             // frm_setting
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(424, 470);
+            this.BackColor = System.Drawing.Color.White;
+            this.ClientSize = new System.Drawing.Size(828, 470);
+            this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.gbSystem);
             this.Controls.Add(this.button_Cancel_Setting);
             this.Controls.Add(this.button_Save_Setting);
@@ -304,6 +373,8 @@ namespace TRUCKSCALE_TVO
             this.gbSCALE.PerformLayout();
             this.gbSystem.ResumeLayout(false);
             this.gbSystem.PerformLayout();
+            this.groupBox1.ResumeLayout(false);
+            this.groupBox1.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -330,5 +401,10 @@ namespace TRUCKSCALE_TVO
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.CheckBox cbUseWeb;
+        private System.Windows.Forms.GroupBox groupBox1;
+        private System.Windows.Forms.TextBox txtUatEndpoint;
+        private System.Windows.Forms.TextBox txtProductionEndpoint;
+        private System.Windows.Forms.RadioButton rdbProduction;
+        private System.Windows.Forms.RadioButton rdbUat;
     }
 }

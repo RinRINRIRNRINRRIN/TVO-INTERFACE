@@ -85,7 +85,7 @@ namespace TRUCKSCALE_TVO
                 case "FIRST":
 
                     // ส่งข้อมูล First weigh
-                    if (sAP.POST(_weightModel))
+                    if (sAP.PostToSap(_weightModel))
                     {
                         // หากส่งข้อมูลสำเร็จไปปรับสุถานะเป็นสำเร้๗
                         _frist_Weight.UPDATE_STATUS_SAP(_weightModel.queue_no);
@@ -98,7 +98,7 @@ namespace TRUCKSCALE_TVO
                     break;
                 case "SECOND":
                     // ส่งข้อมูลไป SAP
-                    if (sAP.POST(_weightModel))
+                    if (sAP.PostToSap(_weightModel))
                     {
                         // หากส่งข้อมูลสำเร็จไปปรับสุถานะเป็นสำเร้๗
                         _finish_Weight.UPDATE_STATUS_SEND_SAP(_weightModel.queue_no);
