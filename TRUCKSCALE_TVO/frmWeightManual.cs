@@ -2,6 +2,7 @@
 using Serilog;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
 using System.Drawing;
 using System.IO;
@@ -115,6 +116,13 @@ namespace TRUCKSCALE_TVO
 
         private void frmWeightManual_Load(object sender, EventArgs e)
         {
+            // เช็คว่า Endpoint มีการกำหนดค่ามาแล้วหรือยัง
+            if (ConfigurationManager.AppSettings["SAP_UAT_URL"] == "" || ConfigurationManager.AppSettings["SAP_PRD_URL"] == "")
+            {
+                MessageBox.Show("กรุณากำหนดค่า SAP Endpoint ให้เรียบร้อยก่อนใช้งาน", "SAP Endpoint not found", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                this.Close();
+                return;
+            }
             // เชื่อมต่อเครื่องชั่งก่อน
             if (!scale.Connect(scalePort))
             {
