@@ -53,13 +53,18 @@ namespace TRUCKSCALE_TVO
             this.label5 = new System.Windows.Forms.Label();
             this.serialPort1 = new System.IO.Ports.SerialPort(this.components);
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.txtUatEndpoint = new System.Windows.Forms.TextBox();
+            this.rdbSAPProduction = new System.Windows.Forms.RadioButton();
+            this.rdbSAPUat = new System.Windows.Forms.RadioButton();
             this.txtProductionEndpoint = new System.Windows.Forms.TextBox();
-            this.rdbUat = new System.Windows.Forms.RadioButton();
-            this.rdbProduction = new System.Windows.Forms.RadioButton();
+            this.txtUatEndpoint = new System.Windows.Forms.TextBox();
+            this.groupBox2 = new System.Windows.Forms.GroupBox();
+            this.rdbCarQProduction = new System.Windows.Forms.RadioButton();
+            this.rdbCarQUAT = new System.Windows.Forms.RadioButton();
+            this.rdbCarQDEV = new System.Windows.Forms.RadioButton();
             this.gbSCALE.SuspendLayout();
             this.gbSystem.SuspendLayout();
             this.groupBox1.SuspendLayout();
+            this.groupBox2.SuspendLayout();
             this.SuspendLayout();
             // 
             // gbSCALE
@@ -196,8 +201,9 @@ namespace TRUCKSCALE_TVO
             // 
             // button_Cancel_Setting
             // 
+            this.button_Cancel_Setting.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.button_Cancel_Setting.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(222)));
-            this.button_Cancel_Setting.Location = new System.Drawing.Point(12, 426);
+            this.button_Cancel_Setting.Location = new System.Drawing.Point(12, 544);
             this.button_Cancel_Setting.Name = "button_Cancel_Setting";
             this.button_Cancel_Setting.Size = new System.Drawing.Size(400, 41);
             this.button_Cancel_Setting.TabIndex = 17;
@@ -207,10 +213,11 @@ namespace TRUCKSCALE_TVO
             // 
             // button_Save_Setting
             // 
+            this.button_Save_Setting.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.button_Save_Setting.BackColor = System.Drawing.Color.Green;
             this.button_Save_Setting.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(222)));
             this.button_Save_Setting.ForeColor = System.Drawing.Color.White;
-            this.button_Save_Setting.Location = new System.Drawing.Point(418, 426);
+            this.button_Save_Setting.Location = new System.Drawing.Point(418, 544);
             this.button_Save_Setting.Name = "button_Save_Setting";
             this.button_Save_Setting.Size = new System.Drawing.Size(400, 41);
             this.button_Save_Setting.TabIndex = 16;
@@ -299,8 +306,8 @@ namespace TRUCKSCALE_TVO
             // groupBox1
             // 
             this.groupBox1.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.groupBox1.Controls.Add(this.rdbProduction);
-            this.groupBox1.Controls.Add(this.rdbUat);
+            this.groupBox1.Controls.Add(this.rdbSAPProduction);
+            this.groupBox1.Controls.Add(this.rdbSAPUat);
             this.groupBox1.Controls.Add(this.txtProductionEndpoint);
             this.groupBox1.Controls.Add(this.txtUatEndpoint);
             this.groupBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(222)));
@@ -311,13 +318,31 @@ namespace TRUCKSCALE_TVO
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "SAP Setting";
             // 
-            // txtUatEndpoint
+            // rdbSAPProduction
             // 
-            this.txtUatEndpoint.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(222)));
-            this.txtUatEndpoint.Location = new System.Drawing.Point(12, 53);
-            this.txtUatEndpoint.Name = "txtUatEndpoint";
-            this.txtUatEndpoint.Size = new System.Drawing.Size(784, 29);
-            this.txtUatEndpoint.TabIndex = 24;
+            this.rdbSAPProduction.AutoSize = true;
+            this.rdbSAPProduction.Location = new System.Drawing.Point(16, 91);
+            this.rdbSAPProduction.Name = "rdbSAPProduction";
+            this.rdbSAPProduction.Size = new System.Drawing.Size(201, 22);
+            this.rdbSAPProduction.TabIndex = 27;
+            this.rdbSAPProduction.TabStop = true;
+            this.rdbSAPProduction.Tag = "PRD";
+            this.rdbSAPProduction.Text = "Use Production (Endpoint)";
+            this.rdbSAPProduction.UseVisualStyleBackColor = true;
+            this.rdbSAPProduction.CheckedChanged += new System.EventHandler(this.SelectUseEndpoint);
+            // 
+            // rdbSAPUat
+            // 
+            this.rdbSAPUat.AutoSize = true;
+            this.rdbSAPUat.Location = new System.Drawing.Point(16, 26);
+            this.rdbSAPUat.Name = "rdbSAPUat";
+            this.rdbSAPUat.Size = new System.Drawing.Size(152, 22);
+            this.rdbSAPUat.TabIndex = 26;
+            this.rdbSAPUat.TabStop = true;
+            this.rdbSAPUat.Tag = "UAT";
+            this.rdbSAPUat.Text = "Use Uat (Endpoint)";
+            this.rdbSAPUat.UseVisualStyleBackColor = true;
+            this.rdbSAPUat.CheckedChanged += new System.EventHandler(this.SelectUseEndpoint);
             // 
             // txtProductionEndpoint
             // 
@@ -327,38 +352,74 @@ namespace TRUCKSCALE_TVO
             this.txtProductionEndpoint.Size = new System.Drawing.Size(784, 29);
             this.txtProductionEndpoint.TabIndex = 25;
             // 
-            // rdbUat
+            // txtUatEndpoint
             // 
-            this.rdbUat.AutoSize = true;
-            this.rdbUat.Location = new System.Drawing.Point(16, 26);
-            this.rdbUat.Name = "rdbUat";
-            this.rdbUat.Size = new System.Drawing.Size(152, 22);
-            this.rdbUat.TabIndex = 26;
-            this.rdbUat.TabStop = true;
-            this.rdbUat.Tag = "UAT";
-            this.rdbUat.Text = "Use Uat (Endpoint)";
-            this.rdbUat.UseVisualStyleBackColor = true;
-            this.rdbUat.CheckedChanged += new System.EventHandler(this.SelectUseEndpoint);
+            this.txtUatEndpoint.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(222)));
+            this.txtUatEndpoint.Location = new System.Drawing.Point(12, 53);
+            this.txtUatEndpoint.Name = "txtUatEndpoint";
+            this.txtUatEndpoint.Size = new System.Drawing.Size(784, 29);
+            this.txtUatEndpoint.TabIndex = 24;
             // 
-            // rdbProduction
+            // groupBox2
             // 
-            this.rdbProduction.AutoSize = true;
-            this.rdbProduction.Location = new System.Drawing.Point(16, 91);
-            this.rdbProduction.Name = "rdbProduction";
-            this.rdbProduction.Size = new System.Drawing.Size(201, 22);
-            this.rdbProduction.TabIndex = 27;
-            this.rdbProduction.TabStop = true;
-            this.rdbProduction.Tag = "PRD";
-            this.rdbProduction.Text = "Use Production (Endpoint)";
-            this.rdbProduction.UseVisualStyleBackColor = true;
-            this.rdbProduction.CheckedChanged += new System.EventHandler(this.SelectUseEndpoint);
+            this.groupBox2.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.groupBox2.Controls.Add(this.rdbCarQProduction);
+            this.groupBox2.Controls.Add(this.rdbCarQUAT);
+            this.groupBox2.Controls.Add(this.rdbCarQDEV);
+            this.groupBox2.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(222)));
+            this.groupBox2.Location = new System.Drawing.Point(12, 416);
+            this.groupBox2.Name = "groupBox2";
+            this.groupBox2.Size = new System.Drawing.Size(806, 114);
+            this.groupBox2.TabIndex = 28;
+            this.groupBox2.TabStop = false;
+            this.groupBox2.Text = "Car Q Setting";
+            // 
+            // rdbCarQProduction
+            // 
+            this.rdbCarQProduction.AutoSize = true;
+            this.rdbCarQProduction.Location = new System.Drawing.Point(16, 82);
+            this.rdbCarQProduction.Name = "rdbCarQProduction";
+            this.rdbCarQProduction.Size = new System.Drawing.Size(127, 22);
+            this.rdbCarQProduction.TabIndex = 27;
+            this.rdbCarQProduction.TabStop = true;
+            this.rdbCarQProduction.Tag = "PRD";
+            this.rdbCarQProduction.Text = "PRODUCTION";
+            this.rdbCarQProduction.UseVisualStyleBackColor = true;
+            this.rdbCarQProduction.CheckedChanged += new System.EventHandler(this.selectCarQ);
+            // 
+            // rdbCarQUAT
+            // 
+            this.rdbCarQUAT.AutoSize = true;
+            this.rdbCarQUAT.Location = new System.Drawing.Point(16, 54);
+            this.rdbCarQUAT.Name = "rdbCarQUAT";
+            this.rdbCarQUAT.Size = new System.Drawing.Size(55, 22);
+            this.rdbCarQUAT.TabIndex = 27;
+            this.rdbCarQUAT.TabStop = true;
+            this.rdbCarQUAT.Tag = "UAT";
+            this.rdbCarQUAT.Text = "UAT";
+            this.rdbCarQUAT.UseVisualStyleBackColor = true;
+            this.rdbCarQUAT.CheckedChanged += new System.EventHandler(this.selectCarQ);
+            // 
+            // rdbCarQDEV
+            // 
+            this.rdbCarQDEV.AutoSize = true;
+            this.rdbCarQDEV.Location = new System.Drawing.Point(16, 26);
+            this.rdbCarQDEV.Name = "rdbCarQDEV";
+            this.rdbCarQDEV.Size = new System.Drawing.Size(56, 22);
+            this.rdbCarQDEV.TabIndex = 26;
+            this.rdbCarQDEV.TabStop = true;
+            this.rdbCarQDEV.Tag = "DEV";
+            this.rdbCarQDEV.Text = "DEV";
+            this.rdbCarQDEV.UseVisualStyleBackColor = true;
+            this.rdbCarQDEV.CheckedChanged += new System.EventHandler(this.selectCarQ);
             // 
             // frm_setting
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(828, 470);
+            this.ClientSize = new System.Drawing.Size(828, 590);
+            this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.gbSystem);
             this.Controls.Add(this.button_Cancel_Setting);
@@ -375,6 +436,8 @@ namespace TRUCKSCALE_TVO
             this.gbSystem.PerformLayout();
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
+            this.groupBox2.ResumeLayout(false);
+            this.groupBox2.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -404,7 +467,11 @@ namespace TRUCKSCALE_TVO
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.TextBox txtUatEndpoint;
         private System.Windows.Forms.TextBox txtProductionEndpoint;
-        private System.Windows.Forms.RadioButton rdbProduction;
-        private System.Windows.Forms.RadioButton rdbUat;
+        private System.Windows.Forms.RadioButton rdbSAPProduction;
+        private System.Windows.Forms.RadioButton rdbSAPUat;
+        private System.Windows.Forms.GroupBox groupBox2;
+        private System.Windows.Forms.RadioButton rdbCarQUAT;
+        private System.Windows.Forms.RadioButton rdbCarQDEV;
+        private System.Windows.Forms.RadioButton rdbCarQProduction;
     }
 }

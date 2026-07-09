@@ -26,7 +26,8 @@ namespace TRUCKSCALE_TVO
 
         public SerialPort _serialport_PLC;
 
-
+        private string carq_state = "";
+        private string sap_state = "";
 
 
         private void frm_setting_Load(object sender, EventArgs e)
@@ -48,6 +49,33 @@ namespace TRUCKSCALE_TVO
             // ดึงค่า Endpoint UAT and Production ที่ไฟล์ config
            txtProductionEndpoint.Text = ConfigurationManager.AppSettings["SAP_PRD_URL"];
             txtUatEndpoint.Text = ConfigurationManager.AppSettings["SAP_UAT_URL"];
+            // ดึงค่า SAP STATE 
+            string sap_state = ConfigurationManager.AppSettings["SAP_STATE"];
+            switch (sap_state)
+            {
+                case "PRD":
+                    rdbSAPProduction.Checked = true;
+                    break;
+                case "UAT":
+                    rdbSAPUat.Checked = true;
+                    break;
+            }
+
+
+            carq_state = ConfigurationManager.AppSettings["CARQ_STATE"];
+            // ว่า carq_state เป็น UAT หรือ Production
+            switch (carq_state)
+            {
+                case "DEV":
+                    rdbCarQDEV.Checked = true;
+                    break;
+                case "UAT":
+                    rdbCarQUAT.Checked = true;  
+                    break;
+                case "PRD":
+                    rdbCarQProduction.Checked = true;   
+                    break;
+            }
         }
 
         private void button_Cancel_Setting_Click(object sender, EventArgs e)
@@ -181,11 +209,21 @@ namespace TRUCKSCALE_TVO
                 case "PRD":
                     txtProductionEndpoint.Enabled = true;
                     txtUatEndpoint.Enabled = false;
-                    break;
+                        break;
                 case "UAT":
                     txtProductionEndpoint.Enabled = false;
                     txtUatEndpoint.Enabled = true;
                     break;
+            }
+           sap_state = rb.Tag.ToString();  
+        }
+
+        private void selectCarQ(object sender, EventArgs e)
+        {
+            RadioButton rdb = sender as RadioButton;
+            if (rdb.Checked)
+            {
+               carq_state = rdb.Tag.ToString(); 
             }
         }
 
@@ -216,15 +254,13 @@ namespace TRUCKSCALE_TVO
             Config1.AppSettings.Settings["SYSTEM_STATION"].Value = txtStataionID.Text;
             Config1.AppSettings.Settings["SYSTEM_PLANT"].Value = txtPlantID.Text;
             Config1.AppSettings.Settings["WEB_VIEW_SHOW"].Value = cbUseWeb.Checked.ToString().ToLower();
+
+
             //------------ Save Endpoint  -------------
             Config1.AppSettings.Settings["SAP_PRD_URL"].Value = txtProductionEndpoint.Text;
             Config1.AppSettings.Settings["SAP_UAT_URL"].Value = txtUatEndpoint.Text;
-            string selectModeSAP = "UAT";
-            if (rdbProduction.Checked)
-                selectModeSAP = "PRD";
-            if(rdbUat.Checked)
-                selectModeSAP = "UAT";
-            Config1.AppSettings.Settings["SAP_STATE"].Value = selectModeSAP;
+            Config1.AppSettings.Settings["CARQ_STATE"].Value = carq_state;
+            Config1.AppSettings.Settings["SAP_STATE"].Value = sap_state;
             Config1.Save(ConfigurationSaveMode.Modified);
             MessageBox.Show("บันทึกการตั้งค่าสำเร็จ โปรแกรมจะกรุณาเปิดใหม่อีกครั้ง", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
             Application.Exit();
