@@ -207,6 +207,9 @@ namespace TRUCKSCALE_TVO.Service
                 request.AlwaysMultipartFormData = true;
                 switch (CarQState)
                 {
+                    case "DEV":
+                        request.AddParameter("method", "getdetailforthaiscal_dev");
+                        break;
                     case "UAT":
                         request.AddParameter("method", "getdetailforthaiscal_uat");
                         break;
