@@ -19,14 +19,10 @@ namespace TRUCKSCALE_TVO
 
         List<byte> buffer = new List<byte>();
 
-        public string lvl, NameUser;
-
         public SerialPort _serialPortSCALE;
         public SerialPort _serialPortPLC;
 
         public SerialPort _serialport_PLC;
-
-        private string carq_state = "";
         private string sap_state = "";
 
 
@@ -60,22 +56,12 @@ namespace TRUCKSCALE_TVO
                     rdbSAPUat.Checked = true;
                     break;
             }
-
-
-            carq_state = ConfigurationManager.AppSettings["CARQ_STATE"];
-            // ว่า carq_state เป็น UAT หรือ Production
-            switch (carq_state)
-            {
-                case "DEV":
-                    rdbCarQDEV.Checked = true;
-                    break;
-                case "UAT":
-                    rdbCarQUAT.Checked = true;  
-                    break;
-                case "PRD":
-                    rdbCarQProduction.Checked = true;   
-                    break;
-            }
+            // ดึงค่า CARQ STATE
+            txtCarQEndpoint.Text = ConfigurationManager.AppSettings["CARQ_URL"];
+            txtCarQWeightMethod.Text = ConfigurationManager.AppSettings["CARQ_METHOD_WEIGHT"];
+            txtCarQLoginMethod.Text = ConfigurationManager.AppSettings["CARQ_METHOD_LOGIN"];
+           txtCarQUser.Text = ConfigurationManager.AppSettings["CARQ_USER"];
+            txtCarQPass.Text = ConfigurationManager.AppSettings["CARQ_PASS"];
         }
 
         private void button_Cancel_Setting_Click(object sender, EventArgs e)
@@ -218,14 +204,6 @@ namespace TRUCKSCALE_TVO
            sap_state = rb.Tag.ToString();  
         }
 
-        private void selectCarQ(object sender, EventArgs e)
-        {
-            RadioButton rdb = sender as RadioButton;
-            if (rdb.Checked)
-            {
-               carq_state = rdb.Tag.ToString(); 
-            }
-        }
 
         private void button_Save_Setting_Click(object sender, EventArgs e)
         {
@@ -239,8 +217,15 @@ namespace TRUCKSCALE_TVO
                 }
             }
 
+            // check carq url and method
+            if (txtCarQEndpoint.Text == "" || txtCarQLoginMethod.Text == "" || txtCarQWeightMethod.Text == "" || txtCarQPass.Text == "" || txtCarQUser.Text == "")
+            {
+                MessageBox.Show("กรุณากรอกข้อมูล CARQ URL และ Method ให้ครบก่อนการบันทึก", "ข้อมูล CARQ ว่าง", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             // เช็คค่าว่างของ SAP Endpoint
-            if(txtProductionEndpoint.Text == "" || txtUatEndpoint.Text == "")
+            if (txtProductionEndpoint.Text == "" || txtUatEndpoint.Text == "")
             {
                 MessageBox.Show("กรุณากรอกข้อมูล SAP Endpoint ให้ครบก่อนการบันทึก","ข้อมูล SAP ว่าง",MessageBoxButtons.OK,MessageBoxIcon.Warning);
                 return;
@@ -259,7 +244,11 @@ namespace TRUCKSCALE_TVO
             //------------ Save Endpoint  -------------
             Config1.AppSettings.Settings["SAP_PRD_URL"].Value = txtProductionEndpoint.Text;
             Config1.AppSettings.Settings["SAP_UAT_URL"].Value = txtUatEndpoint.Text;
-            Config1.AppSettings.Settings["CARQ_STATE"].Value = carq_state;
+            Config1.AppSettings.Settings["CARQ_URL"].Value = txtCarQEndpoint.Text;
+            Config1.AppSettings.Settings["CARQ_METHOD_WEIGHT"].Value = txtCarQWeightMethod.Text;
+            Config1.AppSettings.Settings["CARQ_METHOD_LOGIN"].Value = txtCarQLoginMethod.Text;
+            Config1.AppSettings.Settings["CARQ_USER"].Value = txtCarQUser.Text;
+            Config1.AppSettings.Settings["CARQ_PASS"].Value = txtCarQPass.Text;
             Config1.AppSettings.Settings["SAP_STATE"].Value = sap_state;
             Config1.Save(ConfigurationSaveMode.Modified);
             MessageBox.Show("บันทึกการตั้งค่าสำเร็จ โปรแกรมจะกรุณาเปิดใหม่อีกครั้ง", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
