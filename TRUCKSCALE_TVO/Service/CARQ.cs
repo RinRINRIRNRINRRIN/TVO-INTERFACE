@@ -15,123 +15,38 @@ namespace TRUCKSCALE_TVO.Service
 
         public CARQ()
         {
-
+            // กำหนดค่าเริ่มต้นของ CarQUrl CarQMethood จากไฟล์ config
+            Address = ConfigurationManager.AppSettings["CARQ_URL"];
+            Methodz = ConfigurationManager.AppSettings["CARQ_METHOD"];   
         }
 
+        // สร้าง Property สำหรับเก็บค่า Endpoint ของ API และ Method ของ API
+        private string Address { get; set; }    
+        private string Methodz { get; set; }
+        private string Username { get; set; } 
+        private string Password { get; set; }
 
-        public static string address
-        {
-            get { return ConfigurationManager.AppSettings["CarQ"]; }
-        }
-
-        public static string _ping
-        {
-            get { return ConfigurationManager.AppSettings["CarQ_forPing"]; }
-        }
-
-        public string CarQState
-        {
-            get { return ConfigurationManager.AppSettings["CARQ_STATE"]; }
-        }
-
-
+        // สร้าง Property สำหรับเก็บ Token Key
+        private string Token { get; set; }  
 
 
         public static string ERR { get; set; }
 
+
         /// <summary>
-        /// สำหรับเก็บข้อมูล token เมื่อเวลาขอคีย์
+        /// method สำหรับตั้งค่า RestClient และ RestRequest สำหรับการเรียกใช้งาน API ของ CARQ
         /// </summary>
-        public static string token { get; set; }
-
-        public static DataTable tb { get; set; } = new DataTable();
-
-
-
-        #region Get data from Web Service
-
-
-        ///// <summary>
-        ///// สำหรับดึง
-        ///// </summary>
-        ///// <param name="PlanQ"></param>
-        ///// <param name="DateQ"></param>
-        ///// <param name="number"></param>
-        ///// <returns></returns>
-        //public static bool Get(string PlanQ, string DateQ, string number, string carType)
-        //{
-        //    try
-        //    {
-        //        Serilog.Log.Information("======================================================== REQUEST CARQ");
-        //        Serilog.Log.Information($"Request : Plant {PlanQ},DateQ : {DateQ}, NumberQ : {number}");
-
-        //        CARQ_Service.TVOWebServiceSoapClient CARQ = new CARQ_Service.TVOWebServiceSoapClient();
-        //        CARQ.Endpoint.Address = new EndpointAddress(address);
-
-
-        //        var result = CARQ.CarQueue_Data(PlanQ, DateQ, number);
-
-        //        // เช็คว่าได้อะไรจาก CarQ
-        //        if (result.MsgID != 1)
-        //        {
-        //            Serilog.Log.Information("MsgDecript : " + result.MsgDescript);
-        //            ERR = result.MsgDescript;
-        //            return false;
-        //        }
-
-
-        //        // กำหนดค่าให้กับ Property
-        //        QUEUE_ID = result.Queue_id;
-        //        TRUCK1 = result.Truck1;
-        //        CITY1 = result.City1;
-        //        TRUCK2 = result.Truck2;
-        //        CITY2 = result.City2;
-        //        CUST_NO = result.Cust_no;
-        //        NAME1 = result.Name1;
-        //        ZGROUP = result.Zgroup;
-        //        PLANT = result.Plant;
-        //        QTY = result.Qty.ToString();
-        //        UOM = result.Uom;
-        //        ZSIZE = result.Zsize;
-        //        REMARK = result.Remark;
-        //        QPLANNING = result.QPlanning;
-        //        DATE = result.Qa_date;
-        //        SO = result.SO_NO;
-        //        DO = result.DO_NO;
-        //        CAR_TYPE = carType;
-
-        //        Serilog.Log.Information("=========================================================================== RESPONSE CARQ");
-        //        Serilog.Log.Information("QUEUE_ID : " + QUEUE_ID);
-        //        Serilog.Log.Information("QA_NO : " + QA_NO);
-        //        Serilog.Log.Information("TRUCK1 : " + TRUCK1);
-        //        Serilog.Log.Information("CITY1 : " + CITY1);
-        //        Serilog.Log.Information("TRUCK1 : " + TRUCK2);
-        //        Serilog.Log.Information("CITY2 : " + CITY2);
-        //        Serilog.Log.Information("CUST_NO : " + CUST_NO);
-        //        Serilog.Log.Information("NAME1 : " + NAME1);
-        //        Serilog.Log.Information("ZGROUP : " + ZGROUP);
-        //        Serilog.Log.Information("PLANT : " + PLANT);
-        //        Serilog.Log.Information("QTY : " + QTY);
-        //        Serilog.Log.Information("UOM : " + UOM);
-        //        Serilog.Log.Information("ZSIZE : " + ZSIZE);
-        //        Serilog.Log.Information("REMARK : " + REMARK);
-        //        Serilog.Log.Information("QPLANNING : " + QPLANNING);
-        //        Serilog.Log.Information("DATE : " + DATE);
-        //        Serilog.Log.Information("SO : " + SO);
-        //        Serilog.Log.Information("DO : " + DO);
-        //        Serilog.Log.Information("MsgDecript : " + result.MsgDescript);
-        //    }
-        //    catch (System.Exception ex)
-        //    {
-        //        ERR = ex.Message;
-        //        Serilog.Log.Information(ERR);
-        //        return false;
-        //    }
-        //    return true;
-        //}
-
-        #endregion
-
+        /// <returns></returns>
+        private RestClient RestClientSetup()
+        {
+            // กำหนดค่าเริ่มต้นของ RestClient และ RestRequest
+            var options = new RestClientOptions(Address)
+            {
+                MaxTimeout = -1,
+            };
+            var client = new RestClient(options);
+            return client;
+        }
 
 
         /// <summary>
@@ -144,18 +59,13 @@ namespace TRUCKSCALE_TVO.Service
             {
                 Log.Information($"=========================================================================== Get Authentication CARQ");
 
-
-                var options = new RestClientOptions("https://api.tvothai.com")
-                {
-                    MaxTimeout = -1,
-                };
-                var client = new RestClient(options);
-                var request = new RestRequest("/apicarq", Method.Post);
-                request.AddHeader("Accept", "application/json");
-                request.AlwaysMultipartFormData = true;
-                request.AddParameter("method", "login");
-                request.AddParameter("user", "thaiscal");
-                request.AddParameter("password", "T@votha!");
+                // กำหนดค่า header
+                 var client = RestClientSetup();
+                var request = new RestRequest("", Method.Post);
+                // กำหนดค่า parameter
+                request.AddParameter("method", Methodz);
+                request.AddParameter("user", Username);
+                request.AddParameter("password", Password);
                 RestResponse response = await client.ExecuteAsync(request);
                 Log.Information("Response : " + response.Content);
 
@@ -166,7 +76,7 @@ namespace TRUCKSCALE_TVO.Service
                     Log.Information($"status : {key["status"]}");
                     Log.Information($"token : {key["token"]}");
                     Log.Information($"message : {key["message"]}");
-                    token = key["token"].ToString();
+                    Token = key["token"].ToString();
                 }
                 else
                 {
@@ -196,30 +106,22 @@ namespace TRUCKSCALE_TVO.Service
 
                 Log.Information($"=========================================================================== Get CarQ");
 
-                var options = new RestClientOptions("https://api.tvothai.com")
-                {
-                    MaxTimeout = -1,
-                };
-                var client = new RestClient(options);
-                var request = new RestRequest("/apicarq", Method.Post);
+                var client = RestClientSetup();
+                var request = new RestRequest("", Method.Post);
                 request.AddHeader("Accept", "application/json");
-                request.AddHeader("Authorization", token);
+                request.AddHeader("Authorization", Token);
                 request.AlwaysMultipartFormData = true;
-                switch (CarQState)
-                {
-                    case "DEV":
-                        request.AddParameter("method", "getdetailforthaiscal_dev");
-                        break;
-                    case "UAT":
-                        request.AddParameter("method", "getdetailforthaiscal_uat");
-                        break;
-                    case "PRD":
-                        request.AddParameter("method", "getdetailforthaiscal");
-                        break;
-                }
-
+                request.AddParameter("method", Methodz);
                 request.AddParameter("QUEUE", queue);
                 RestResponse response = await client.ExecuteAsync(request);
+                
+                // เช็คว่าสำเร็จหรือไม่
+                if(response.StatusCode != System.Net.HttpStatusCode.OK)
+                {
+                    ERR = "GetByQueueId : " + response.StatusCode.ToString();
+                    return null;
+                }
+
                 Log.Information("Response : " + response.Content);
                 JObject key = new JObject();
                 JArray value = new JArray();
@@ -341,29 +243,26 @@ namespace TRUCKSCALE_TVO.Service
 
                 Log.Information($"=========================================================================== Get CarQ");
 
-                var options = new RestClientOptions("https://api.tvothai.com")
-                {
-                    MaxTimeout = -1,
-                };
-                var client = new RestClient(options);
-                var request = new RestRequest("/apicarq", Method.Post);
+                var client = RestClientSetup();
+                var request = new RestRequest("", Method.Post);
+
                 request.AddHeader("Accept", "application/json");
-                request.AddHeader("Authorization", token);
+                request.AddHeader("Authorization", Token);
                 request.AlwaysMultipartFormData = true;
-                switch (CarQState)
-                {
-                    case "UAT":
-                        request.AddParameter("method", "getdetailforthaiscal_uat");
-                        break;
-                    case "PRD":
-                        request.AddParameter("method", "getdetailforthaiscal");
-                        break;
-                }
+                request.AddParameter("method", Methodz);
                 request.AddParameter("TRUCK1", truck1);
                 request.AddParameter("CITY1", city1);
                 request.AddParameter("TRUCK2", truck2);
                 request.AddParameter("CITY2", city2);
                 RestResponse response = await client.ExecuteAsync(request);
+
+                // เช็คว่าสำเร็จหรือไม่
+                if (response.StatusCode != System.Net.HttpStatusCode.OK)
+                {
+                    ERR = "GetByQueueId : " + response.StatusCode.ToString();
+                    return null;
+                }
+
                 Log.Information("Response : " + response.Content);
                 JObject key = new JObject();
                 JArray value = new JArray();
