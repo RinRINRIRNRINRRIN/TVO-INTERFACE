@@ -1,5 +1,6 @@
 ﻿using Newtonsoft.Json.Linq;
 using RestSharp;
+using RestSharp.Serializers.Json;
 using Serilog;
 using System;
 using System.Collections.Generic;
@@ -17,12 +18,17 @@ namespace TRUCKSCALE_TVO.Service
         {
             // กำหนดค่าเริ่มต้นของ CarQUrl CarQMethood จากไฟล์ config
             Address = ConfigurationManager.AppSettings["CARQ_URL"];
-            Methodz = ConfigurationManager.AppSettings["CARQ_METHOD"];   
+            MethodLogin = ConfigurationManager.AppSettings["CARQ_METHOD_LOGIN"];
+            MethodWeight = ConfigurationManager.AppSettings["CARQ_METHOD_WEIGHT"];
+            Username = ConfigurationManager.AppSettings["CARQ_USER"];
+            Password = ConfigurationManager.AppSettings["CARQ_PASS"];
+
         }
 
         // สร้าง Property สำหรับเก็บค่า Endpoint ของ API และ Method ของ API
         private string Address { get; set; }    
-        private string Methodz { get; set; }
+        private string MethodLogin { get; set; }
+        private string MethodWeight { get; set; }
         private string Username { get; set; } 
         private string Password { get; set; }
 
@@ -59,11 +65,13 @@ namespace TRUCKSCALE_TVO.Service
             {
                 Log.Information($"=========================================================================== Get Authentication CARQ");
 
-                // กำหนดค่า header
-                 var client = RestClientSetup();
+                var client = RestClientSetup();
                 var request = new RestRequest("", Method.Post);
                 // กำหนดค่า parameter
-                request.AddParameter("method", Methodz);
+
+                request.AddHeader("Accept", "application/json");
+                request.AlwaysMultipartFormData = true;
+                request.AddParameter("method", MethodLogin);
                 request.AddParameter("user", Username);
                 request.AddParameter("password", Password);
                 RestResponse response = await client.ExecuteAsync(request);
@@ -111,7 +119,7 @@ namespace TRUCKSCALE_TVO.Service
                 request.AddHeader("Accept", "application/json");
                 request.AddHeader("Authorization", Token);
                 request.AlwaysMultipartFormData = true;
-                request.AddParameter("method", Methodz);
+                request.AddParameter("method", MethodWeight);
                 request.AddParameter("QUEUE", queue);
                 RestResponse response = await client.ExecuteAsync(request);
                 
@@ -249,7 +257,7 @@ namespace TRUCKSCALE_TVO.Service
                 request.AddHeader("Accept", "application/json");
                 request.AddHeader("Authorization", Token);
                 request.AlwaysMultipartFormData = true;
-                request.AddParameter("method", Methodz);
+                request.AddParameter("method", MethodWeight);
                 request.AddParameter("TRUCK1", truck1);
                 request.AddParameter("CITY1", city1);
                 request.AddParameter("TRUCK2", truck2);
