@@ -72,12 +72,7 @@ namespace TRUCKSCALE_TVO
         private void Setting_ToolStripMenuItem_Click(object sender, EventArgs e) // ปุ่ม Menu ตั้งค่า Setting
         {
             frm_setting SettingForm = new frm_setting();
-
-            SettingForm.lvl = lblLevel.Text;
-            SettingForm.NameUser = lblFullName.Text;
-
             SettingForm.ShowDialog();
-
         }
 
 
