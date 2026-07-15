@@ -70,6 +70,12 @@ namespace TRUCKSCALE_TVO
             this.txtCarQLoginMethod = new System.Windows.Forms.TextBox();
             this.label11 = new System.Windows.Forms.Label();
             this.txtCarQEndpoint = new System.Windows.Forms.TextBox();
+            this.txtSapPass = new System.Windows.Forms.TextBox();
+            this.txtSapUser = new System.Windows.Forms.TextBox();
+            this.label15 = new System.Windows.Forms.Label();
+            this.label16 = new System.Windows.Forms.Label();
+            this.label17 = new System.Windows.Forms.Label();
+            this.txtEticketWeightMethod = new System.Windows.Forms.TextBox();
             this.gbSCALE.SuspendLayout();
             this.gbSystem.SuspendLayout();
             this.groupBox1.SuspendLayout();
@@ -214,9 +220,9 @@ namespace TRUCKSCALE_TVO
             // 
             this.button_Cancel_Setting.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.button_Cancel_Setting.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(222)));
-            this.button_Cancel_Setting.Location = new System.Drawing.Point(12, 588);
+            this.button_Cancel_Setting.Location = new System.Drawing.Point(698, 496);
             this.button_Cancel_Setting.Name = "button_Cancel_Setting";
-            this.button_Cancel_Setting.Size = new System.Drawing.Size(400, 41);
+            this.button_Cancel_Setting.Size = new System.Drawing.Size(150, 41);
             this.button_Cancel_Setting.TabIndex = 17;
             this.button_Cancel_Setting.Text = "CANCEL";
             this.button_Cancel_Setting.UseVisualStyleBackColor = true;
@@ -228,9 +234,9 @@ namespace TRUCKSCALE_TVO
             this.button_Save_Setting.BackColor = System.Drawing.Color.Green;
             this.button_Save_Setting.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(222)));
             this.button_Save_Setting.ForeColor = System.Drawing.Color.White;
-            this.button_Save_Setting.Location = new System.Drawing.Point(418, 588);
+            this.button_Save_Setting.Location = new System.Drawing.Point(854, 496);
             this.button_Save_Setting.Name = "button_Save_Setting";
-            this.button_Save_Setting.Size = new System.Drawing.Size(400, 41);
+            this.button_Save_Setting.Size = new System.Drawing.Size(150, 41);
             this.button_Save_Setting.TabIndex = 16;
             this.button_Save_Setting.Text = "SAVE";
             this.button_Save_Setting.UseVisualStyleBackColor = false;
@@ -246,7 +252,7 @@ namespace TRUCKSCALE_TVO
             this.gbSystem.Controls.Add(this.label4);
             this.gbSystem.Controls.Add(this.label5);
             this.gbSystem.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(222)));
-            this.gbSystem.Location = new System.Drawing.Point(418, 12);
+            this.gbSystem.Location = new System.Drawing.Point(12, 254);
             this.gbSystem.Name = "gbSystem";
             this.gbSystem.Size = new System.Drawing.Size(400, 236);
             this.gbSystem.TabIndex = 16;
@@ -317,14 +323,18 @@ namespace TRUCKSCALE_TVO
             // groupBox1
             // 
             this.groupBox1.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.groupBox1.Controls.Add(this.txtSapPass);
+            this.groupBox1.Controls.Add(this.txtSapUser);
+            this.groupBox1.Controls.Add(this.label15);
+            this.groupBox1.Controls.Add(this.label16);
             this.groupBox1.Controls.Add(this.rdbSAPProduction);
             this.groupBox1.Controls.Add(this.rdbSAPUat);
             this.groupBox1.Controls.Add(this.txtProductionEndpoint);
             this.groupBox1.Controls.Add(this.txtUatEndpoint);
             this.groupBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(222)));
-            this.groupBox1.Location = new System.Drawing.Point(12, 254);
+            this.groupBox1.Location = new System.Drawing.Point(418, 12);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(806, 156);
+            this.groupBox1.Size = new System.Drawing.Size(605, 236);
             this.groupBox1.TabIndex = 19;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "SAP Setting";
@@ -332,7 +342,7 @@ namespace TRUCKSCALE_TVO
             // rdbSAPProduction
             // 
             this.rdbSAPProduction.AutoSize = true;
-            this.rdbSAPProduction.Location = new System.Drawing.Point(16, 91);
+            this.rdbSAPProduction.Location = new System.Drawing.Point(17, 130);
             this.rdbSAPProduction.Name = "rdbSAPProduction";
             this.rdbSAPProduction.Size = new System.Drawing.Size(201, 22);
             this.rdbSAPProduction.TabIndex = 27;
@@ -358,17 +368,21 @@ namespace TRUCKSCALE_TVO
             // txtProductionEndpoint
             // 
             this.txtProductionEndpoint.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F);
-            this.txtProductionEndpoint.Location = new System.Drawing.Point(12, 117);
+            this.txtProductionEndpoint.Location = new System.Drawing.Point(13, 156);
+            this.txtProductionEndpoint.Multiline = true;
             this.txtProductionEndpoint.Name = "txtProductionEndpoint";
-            this.txtProductionEndpoint.Size = new System.Drawing.Size(784, 24);
+            this.txtProductionEndpoint.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.txtProductionEndpoint.Size = new System.Drawing.Size(392, 69);
             this.txtProductionEndpoint.TabIndex = 25;
             // 
             // txtUatEndpoint
             // 
             this.txtUatEndpoint.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F);
             this.txtUatEndpoint.Location = new System.Drawing.Point(12, 53);
+            this.txtUatEndpoint.Multiline = true;
             this.txtUatEndpoint.Name = "txtUatEndpoint";
-            this.txtUatEndpoint.Size = new System.Drawing.Size(784, 24);
+            this.txtUatEndpoint.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.txtUatEndpoint.Size = new System.Drawing.Size(393, 71);
             this.txtUatEndpoint.TabIndex = 24;
             // 
             // groupBox2
@@ -379,22 +393,24 @@ namespace TRUCKSCALE_TVO
             this.groupBox2.Controls.Add(this.label11);
             this.groupBox2.Controls.Add(this.txtCarQEndpoint);
             this.groupBox2.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(222)));
-            this.groupBox2.Location = new System.Drawing.Point(12, 416);
+            this.groupBox2.Location = new System.Drawing.Point(418, 254);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(806, 166);
+            this.groupBox2.Size = new System.Drawing.Size(605, 236);
             this.groupBox2.TabIndex = 28;
             this.groupBox2.TabStop = false;
-            this.groupBox2.Text = "Car Q Setting";
+            this.groupBox2.Text = "CarQ and Eticket Setting";
             // 
             // groupBox4
             // 
             this.groupBox4.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.groupBox4.Controls.Add(this.label17);
+            this.groupBox4.Controls.Add(this.txtEticketWeightMethod);
             this.groupBox4.Controls.Add(this.label10);
             this.groupBox4.Controls.Add(this.txtCarQWeightMethod);
             this.groupBox4.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(222)));
-            this.groupBox4.Location = new System.Drawing.Point(408, 70);
+            this.groupBox4.Location = new System.Drawing.Point(6, 158);
             this.groupBox4.Name = "groupBox4";
-            this.groupBox4.Size = new System.Drawing.Size(388, 90);
+            this.groupBox4.Size = new System.Drawing.Size(588, 72);
             this.groupBox4.TabIndex = 33;
             this.groupBox4.TabStop = false;
             this.groupBox4.Text = "ดึงข้อมูลชั่ง";
@@ -403,17 +419,17 @@ namespace TRUCKSCALE_TVO
             // 
             this.label10.AutoSize = true;
             this.label10.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(222)));
-            this.label10.Location = new System.Drawing.Point(50, 41);
+            this.label10.Location = new System.Drawing.Point(112, 20);
             this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(62, 18);
+            this.label10.Size = new System.Drawing.Size(95, 18);
             this.label10.TabIndex = 29;
-            this.label10.Text = "Method ";
+            this.label10.Text = "Method  carq";
             this.label10.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // txtCarQWeightMethod
             // 
             this.txtCarQWeightMethod.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F);
-            this.txtCarQWeightMethod.Location = new System.Drawing.Point(118, 39);
+            this.txtCarQWeightMethod.Location = new System.Drawing.Point(114, 41);
             this.txtCarQWeightMethod.Name = "txtCarQWeightMethod";
             this.txtCarQWeightMethod.Size = new System.Drawing.Size(230, 24);
             this.txtCarQWeightMethod.TabIndex = 28;
@@ -428,9 +444,9 @@ namespace TRUCKSCALE_TVO
             this.groupBox3.Controls.Add(this.label13);
             this.groupBox3.Controls.Add(this.txtCarQLoginMethod);
             this.groupBox3.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(222)));
-            this.groupBox3.Location = new System.Drawing.Point(6, 70);
+            this.groupBox3.Location = new System.Drawing.Point(6, 62);
             this.groupBox3.Name = "groupBox3";
-            this.groupBox3.Size = new System.Drawing.Size(388, 90);
+            this.groupBox3.Size = new System.Drawing.Size(588, 90);
             this.groupBox3.TabIndex = 32;
             this.groupBox3.TabStop = false;
             this.groupBox3.Text = "เข้าสู่ระบบ";
@@ -438,16 +454,16 @@ namespace TRUCKSCALE_TVO
             // txtCarQPass
             // 
             this.txtCarQPass.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F);
-            this.txtCarQPass.Location = new System.Drawing.Point(217, 54);
+            this.txtCarQPass.Location = new System.Drawing.Point(394, 53);
             this.txtCarQPass.Name = "txtCarQPass";
-            this.txtCarQPass.Size = new System.Drawing.Size(165, 24);
+            this.txtCarQPass.Size = new System.Drawing.Size(177, 24);
             this.txtCarQPass.TabIndex = 33;
             // 
             // label14
             // 
             this.label14.AutoSize = true;
             this.label14.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(222)));
-            this.label14.Location = new System.Drawing.Point(168, 57);
+            this.label14.Location = new System.Drawing.Point(391, 27);
             this.label14.Name = "label14";
             this.label14.Size = new System.Drawing.Size(42, 18);
             this.label14.TabIndex = 32;
@@ -457,7 +473,7 @@ namespace TRUCKSCALE_TVO
             // txtCarQUser
             // 
             this.txtCarQUser.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F);
-            this.txtCarQUser.Location = new System.Drawing.Point(217, 24);
+            this.txtCarQUser.Location = new System.Drawing.Point(223, 53);
             this.txtCarQUser.Name = "txtCarQUser";
             this.txtCarQUser.Size = new System.Drawing.Size(165, 24);
             this.txtCarQUser.TabIndex = 31;
@@ -466,7 +482,7 @@ namespace TRUCKSCALE_TVO
             // 
             this.label12.AutoSize = true;
             this.label12.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(222)));
-            this.label12.Location = new System.Drawing.Point(168, 27);
+            this.label12.Location = new System.Drawing.Point(220, 27);
             this.label12.Name = "label12";
             this.label12.Size = new System.Drawing.Size(40, 18);
             this.label12.TabIndex = 30;
@@ -489,14 +505,14 @@ namespace TRUCKSCALE_TVO
             this.txtCarQLoginMethod.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F);
             this.txtCarQLoginMethod.Location = new System.Drawing.Point(11, 53);
             this.txtCarQLoginMethod.Name = "txtCarQLoginMethod";
-            this.txtCarQLoginMethod.Size = new System.Drawing.Size(124, 24);
+            this.txtCarQLoginMethod.Size = new System.Drawing.Size(200, 24);
             this.txtCarQLoginMethod.TabIndex = 28;
             // 
             // label11
             // 
             this.label11.AutoSize = true;
             this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(222)));
-            this.label11.Location = new System.Drawing.Point(10, 34);
+            this.label11.Location = new System.Drawing.Point(10, 26);
             this.label11.Name = "label11";
             this.label11.Size = new System.Drawing.Size(66, 18);
             this.label11.TabIndex = 31;
@@ -506,17 +522,72 @@ namespace TRUCKSCALE_TVO
             // txtCarQEndpoint
             // 
             this.txtCarQEndpoint.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F);
-            this.txtCarQEndpoint.Location = new System.Drawing.Point(82, 31);
+            this.txtCarQEndpoint.Location = new System.Drawing.Point(82, 23);
             this.txtCarQEndpoint.Name = "txtCarQEndpoint";
-            this.txtCarQEndpoint.Size = new System.Drawing.Size(714, 24);
+            this.txtCarQEndpoint.Size = new System.Drawing.Size(512, 24);
             this.txtCarQEndpoint.TabIndex = 30;
+            // 
+            // txtSapPass
+            // 
+            this.txtSapPass.Location = new System.Drawing.Point(414, 102);
+            this.txtSapPass.Name = "txtSapPass";
+            this.txtSapPass.Size = new System.Drawing.Size(180, 24);
+            this.txtSapPass.TabIndex = 31;
+            // 
+            // txtSapUser
+            // 
+            this.txtSapUser.Location = new System.Drawing.Point(414, 53);
+            this.txtSapUser.Name = "txtSapUser";
+            this.txtSapUser.Size = new System.Drawing.Size(180, 24);
+            this.txtSapUser.TabIndex = 30;
+            // 
+            // label15
+            // 
+            this.label15.AutoSize = true;
+            this.label15.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(222)));
+            this.label15.Location = new System.Drawing.Point(411, 83);
+            this.label15.Name = "label15";
+            this.label15.Size = new System.Drawing.Size(42, 18);
+            this.label15.TabIndex = 29;
+            this.label15.Text = "Pass";
+            this.label15.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
+            // label16
+            // 
+            this.label16.AutoSize = true;
+            this.label16.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(222)));
+            this.label16.Location = new System.Drawing.Point(408, 28);
+            this.label16.Name = "label16";
+            this.label16.Size = new System.Drawing.Size(40, 18);
+            this.label16.TabIndex = 28;
+            this.label16.Text = "User";
+            this.label16.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
+            // label17
+            // 
+            this.label17.AutoSize = true;
+            this.label17.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(222)));
+            this.label17.Location = new System.Drawing.Point(348, 21);
+            this.label17.Name = "label17";
+            this.label17.Size = new System.Drawing.Size(107, 18);
+            this.label17.TabIndex = 31;
+            this.label17.Text = "Method Eticket";
+            this.label17.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
+            // txtEticketWeightMethod
+            // 
+            this.txtEticketWeightMethod.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F);
+            this.txtEticketWeightMethod.Location = new System.Drawing.Point(350, 42);
+            this.txtEticketWeightMethod.Name = "txtEticketWeightMethod";
+            this.txtEticketWeightMethod.Size = new System.Drawing.Size(230, 24);
+            this.txtEticketWeightMethod.TabIndex = 30;
             // 
             // frm_setting
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(828, 634);
+            this.ClientSize = new System.Drawing.Size(1030, 545);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.gbSystem);
@@ -584,5 +655,11 @@ namespace TRUCKSCALE_TVO
         private System.Windows.Forms.Label label14;
         private System.Windows.Forms.TextBox txtCarQUser;
         private System.Windows.Forms.Label label12;
+        private System.Windows.Forms.TextBox txtSapPass;
+        private System.Windows.Forms.TextBox txtSapUser;
+        private System.Windows.Forms.Label label15;
+        private System.Windows.Forms.Label label16;
+        private System.Windows.Forms.Label label17;
+        private System.Windows.Forms.TextBox txtEticketWeightMethod;
     }
 }

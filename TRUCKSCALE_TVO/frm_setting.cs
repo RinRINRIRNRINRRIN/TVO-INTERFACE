@@ -56,12 +56,16 @@ namespace TRUCKSCALE_TVO
                     rdbSAPUat.Checked = true;
                     break;
             }
+            txtSapUser.Text = ConfigurationManager.AppSettings["SAP_USER"];
+            txtSapPass.Text = ConfigurationManager.AppSettings["SAP_PASS"];
             // ดึงค่า CARQ STATE
             txtCarQEndpoint.Text = ConfigurationManager.AppSettings["CARQ_URL"];
             txtCarQWeightMethod.Text = ConfigurationManager.AppSettings["CARQ_METHOD_WEIGHT"];
             txtCarQLoginMethod.Text = ConfigurationManager.AppSettings["CARQ_METHOD_LOGIN"];
            txtCarQUser.Text = ConfigurationManager.AppSettings["CARQ_USER"];
             txtCarQPass.Text = ConfigurationManager.AppSettings["CARQ_PASS"];
+            // ดึงค่า Eticket
+           txtEticketWeightMethod.Text = ConfigurationManager.AppSettings["ETICKET_METHOD_WEIGHT"];
         }
 
         private void button_Cancel_Setting_Click(object sender, EventArgs e)
@@ -218,14 +222,14 @@ namespace TRUCKSCALE_TVO
             }
 
             // check carq url and method
-            if (txtCarQEndpoint.Text == "" || txtCarQLoginMethod.Text == "" || txtCarQWeightMethod.Text == "" || txtCarQPass.Text == "" || txtCarQUser.Text == "")
+            if (txtCarQEndpoint.Text == "" || txtCarQLoginMethod.Text == "" || txtCarQWeightMethod.Text == "" || txtEticketWeightMethod.Text == "" || txtCarQPass.Text == "" || txtCarQUser.Text == "")
             {
                 MessageBox.Show("กรุณากรอกข้อมูล CARQ URL และ Method ให้ครบก่อนการบันทึก", "ข้อมูล CARQ ว่าง", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             // เช็คค่าว่างของ SAP Endpoint
-            if (txtProductionEndpoint.Text == "" || txtUatEndpoint.Text == "")
+            if (txtProductionEndpoint.Text == "" || txtUatEndpoint.Text == "" || txtSapUser.Text == "" || txtSapPass.Text == "")
             {
                 MessageBox.Show("กรุณากรอกข้อมูล SAP Endpoint ให้ครบก่อนการบันทึก","ข้อมูล SAP ว่าง",MessageBoxButtons.OK,MessageBoxIcon.Warning);
                 return;
@@ -241,15 +245,20 @@ namespace TRUCKSCALE_TVO
             Config1.AppSettings.Settings["WEB_VIEW_SHOW"].Value = cbUseWeb.Checked.ToString().ToLower();
 
 
-            //------------ Save Endpoint  -------------
+            //------------ Save SAP  -------------
             Config1.AppSettings.Settings["SAP_PRD_URL"].Value = txtProductionEndpoint.Text;
             Config1.AppSettings.Settings["SAP_UAT_URL"].Value = txtUatEndpoint.Text;
+            Config1.AppSettings.Settings["SAP_USER"].Value = txtSapUser.Text;
+            Config1.AppSettings.Settings["SAP_PASS"].Value = txtSapPass.Text;
+            Config1.AppSettings.Settings["SAP_STATE"].Value = sap_state;
+
+            // ----------- Save CARQ and Eticket  -------------
             Config1.AppSettings.Settings["CARQ_URL"].Value = txtCarQEndpoint.Text;
             Config1.AppSettings.Settings["CARQ_METHOD_WEIGHT"].Value = txtCarQWeightMethod.Text;
+            Config1.AppSettings.Settings["ETICKET_METHOD_WEIGHT"].Value = txtEticketWeightMethod.Text;
             Config1.AppSettings.Settings["CARQ_METHOD_LOGIN"].Value = txtCarQLoginMethod.Text;
             Config1.AppSettings.Settings["CARQ_USER"].Value = txtCarQUser.Text;
             Config1.AppSettings.Settings["CARQ_PASS"].Value = txtCarQPass.Text;
-            Config1.AppSettings.Settings["SAP_STATE"].Value = sap_state;
             Config1.Save(ConfigurationSaveMode.Modified);
             MessageBox.Show("บันทึกการตั้งค่าสำเร็จ โปรแกรมจะกรุณาเปิดใหม่อีกครั้ง", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
             Application.Exit();
