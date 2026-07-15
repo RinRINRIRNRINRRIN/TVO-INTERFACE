@@ -11,10 +11,36 @@ namespace TRUCKSCALE_TVO.Service
 {
     public class ETicket
     {
-        public string ERR { get; set; }
+        // สร้าง Property สำหรับเก็บค่า Endpoint ของ API และ Method ของ API
+        private string Address { get; set; }
+        private string MethodLogin { get; set; }
+        private string MethodWeight { get; set; }
+        private string Username { get; set; }
+        private string Password { get; set; }
+
+        // สร้าง Property สำหรับเก็บ Token Key
         private string Token { get; set; }
 
-        public string ETicketState { get { return ConfigurationManager.AppSettings["ETICKET_STATE"]; } }
+
+        public  string ERR { get; set; }
+
+
+        /// <summary>
+        /// method สำหรับตั้งค่า RestClient และ RestRequest สำหรับการเรียกใช้งาน API ของ CARQ
+        /// </summary>
+        /// <returns></returns>
+        private RestClient RestClientSetup()
+        {
+            // กำหนดค่าเริ่มต้นของ RestClient และ RestRequest
+            var options = new RestClientOptions(Address)
+            {
+                MaxTimeout = -1,
+            };
+            var client = new RestClient(options);
+            return client;
+        }
+
+
         /// <summary>
         /// สำหรัีบขอคีย์
         /// </summary>
@@ -24,17 +50,13 @@ namespace TRUCKSCALE_TVO.Service
             try
             {
                 Log.Information("=========================================================================== GET TOKEN");
-                var options = new RestClientOptions("https://api.tvothai.com")
-                {
-                    MaxTimeout = -1,
-                };
-                var client = new RestClient(options);
-                var request = new RestRequest("/apicarq", Method.Post);
+                var client = RestClientSetup();
+                var request = new RestRequest("", Method.Post);
                 request.AddHeader("Accept", "application/json");
                 request.AlwaysMultipartFormData = true;
-                request.AddParameter("method", "login");
-                request.AddParameter("user", "thaiscal");
-                request.AddParameter("password", "T@votha!");
+                request.AddParameter("method", MethodLogin);
+                request.AddParameter("user", Username);
+                request.AddParameter("password", Password);
                 RestResponse response = await client.ExecuteAsync(request);
                 Log.Information("Response : " + response.Content);
 
@@ -84,24 +106,13 @@ namespace TRUCKSCALE_TVO.Service
 
                 Log.Information("=========================================================================== Get E-ticket");
 
-                var options = new RestClientOptions("https://api.tvothai.com")
-                {
-                    MaxTimeout = -1
-                };
-                var client = new RestClient(options);
-                var request = new RestRequest("/apicarq", Method.Post);
+
+                var client = RestClientSetup();
+                var request = new RestRequest("", Method.Post);
                 request.AddHeader("Accept", "application/json");
                 request.AddHeader("Authorization", Token);
                 request.AlwaysMultipartFormData = true;
-                switch (ETicketState)
-                {
-                    case "UAT":
-                        request.AddParameter("method", "get_Queue_Info");
-                        break;
-                    case "PRD":
-                        request.AddParameter("method", "get_Queue_Info_Orther");
-                        break;
-                }
+                request.AddParameter("method", MethodWeight);
                 request.AddParameter("QPL_QR_ID", qr_code);
                 RestResponse response = await client.ExecuteAsync(request);
                 JObject key = new JObject();
@@ -182,17 +193,12 @@ namespace TRUCKSCALE_TVO.Service
                 }
 
                 Log.Information("=========================================================================== Get E-ticket");
-
-                var options = new RestClientOptions("https://api.tvothai.com")
-                {
-                    MaxTimeout = -1
-                };
-                var client = new RestClient(options);
-                var request = new RestRequest("/apicarq", Method.Post);
+                var client = RestClientSetup();
+                var request = new RestRequest("", Method.Post);
                 request.AddHeader("Accept", "application/json");
                 request.AddHeader("Authorization", Token);
                 request.AlwaysMultipartFormData = true;
-                request.AddParameter("method", "get_Queue_Info_Orther");
+                request.AddParameter("method", MethodWeight);
                 request.AddParameter("TRUCK1", truck1);
                 request.AddParameter("CITY1", city1);
                 request.AddParameter("TRUCK2", truck2);
