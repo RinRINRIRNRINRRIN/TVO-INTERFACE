@@ -14,59 +14,15 @@ namespace TRUCKSCALE_TVO.Service
 
         public string Exmessage { get; set; }
 
-        /// <summary>
-        /// ส่งข้อมลเข้า SAP
-        /// </summary>
-        /// <param name="queue_no">เลขที่การชั่งที่ได้จากสถานีชั่ง</param>
-        /// <param name="qa_no">เลขที่คิว รปภ</param>
-        /// <param name="qa_date">วันที่ชั่ง กรณี CARQ ดึงมาได้เลย  หากเป็น E-Ticket or Manual ให้ใข้วันที่ปัจจุบัน</param>
-        /// <param name="weight_station_id_in">สถานีชั่งเข้า</param>
-        /// <param name="weight_station_id_out">สถานีชั่งเข้า</param>
-        /// <param name="car_type_id">ประเภทรถ</param>
-        /// <param name="tare_date">วันที่ชั่งเข้า (yyyy-MM-dd) ค.ศ.</param>
-        /// <param name="tare_time">เวลาชั่งเข้า (HH:mm:ss) ค.ศ.</param>
-        /// <param name="weight_in">น้ำหนักชั่งเข้า</param>
-        /// <param name="total_date">เวลาชั่งออก (yyyy-MM-dd) ค.ศ.</param>
-        /// <param name="total_time">เวลาชั่งออก (HH:mm:ss) ค.ศ.</param>
-        /// <param name="weight_out">น้ำหนักชั่งออก</param>
-        /// <param name="uom_w">หน่วย</param>
-        /// <param name="note">หมายเหตุ</param>
-        /// <param name="remark1">หมายเหตุ</param>
-        /// <param name="remark2">หมายเหตุ</param>
-        /// <param name="bagqty">หน่วยกระสอบที่ดึงจาก API (กรณีชั่งกระสอบ)</param>
-        /// <param name="baguom">Unit of BAGQTY (กรณ๊ชั่งกระสอบ)</param>
-        /// <param name="vender_id">รหัสคู่ค้า</param>
-        /// <param name="customer_id">รหัสลูกค้า</param>
-        /// <param name="truck1">ทะเชียนรถหัว</param>
-        /// <param name="city1">จังหวัดหัว</param>
-        /// <param name="truck2">ทะเบียนหาง</param>
-        /// <param name="city2">จังหวัดหหาง</param>
-        /// <param name="queue_id">เลขที่ q</param>
-        /// <param name="zgroup">ชื่อกลุ่มสินค้่า</param>
-        /// <param name="tranfer_no">เลขที่ใบสั่งจ่าย</param>
-        /// <returns></returns>
-        public bool POST(WeightModel weightModel)
+        public string Username { get; set; }
+        public string Password  { get; set; }   
+
+
+        public SAP()
         {
-            // Check UAT or PRO
-            bool isSuccess = false;
-            Log.Information("SELECT SAP : " + config.SAP);
-            switch (config.SAP)
-            {
-                case "UAT":
-                    if (Hana_Dev(weightModel))
-                    {
-                        isSuccess = true;
+            Username = ConfigurationManager.AppSettings["SAP_USER"];
+            Password = ConfigurationManager.AppSettings["SAP_PASS"];
                     }
-                    break;
-                case "PRD":
-                    if (PRO(weightModel))
-                    {
-                        isSuccess = true;
-                    }
-                    break;
-            }
-            return isSuccess;
-        }
 
         /// <summary>
         /// สำหรับส่งข้อมูลไปหา SAP ระบบจะเช็คจาก class ZWSSP_WEIGHT_TRIGGER เองว่าควรจะไป UAT or PRO
