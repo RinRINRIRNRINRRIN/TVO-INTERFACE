@@ -39,8 +39,8 @@ namespace TRUCKSCALE_TVO.Service
 
                 // กำหนด username pasword
                 var _cred = new NetworkCredential();
-                _cred.UserName = "RFCUSER";
-                _cred.Password = "TVOThailand@2025";
+                _cred.UserName = Username;
+                _cred.Password = Password;
                 zWSSP_WEIGHT_TRIGGER.PreAuthenticate = true;
                 zWSSP_WEIGHT_TRIGGER.Credentials = _cred;
 
