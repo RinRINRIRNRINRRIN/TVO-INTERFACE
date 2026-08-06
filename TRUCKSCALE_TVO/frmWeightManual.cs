@@ -1,4 +1,6 @@
 ﻿using DocumentFormat.OpenXml.EMMA;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using Serilog;
 using System;
 using System.Collections.Generic;
@@ -9,6 +11,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
+using ThaiScaleTools;
 using TRUCKSCALE_TVO.functions;
 using TRUCKSCALE_TVO.Models;
 using TRUCKSCALE_TVO.Service;
@@ -24,6 +27,11 @@ namespace TRUCKSCALE_TVO
             _weightModel = weightModel;
             _weightModel.StationName = config._station;
             QrPatch = qrPatch;
+
+            // กำหนดค่า SAP 4 Hana 
+            this.SapUser = ConfigurationManager.AppSettings["SAP_USER"];
+            this.SapPass = ConfigurationManager.AppSettings["SAP_PASS"];
+            this.SapUrl = ConfigurationManager.AppSettings["SAP_PRD_URL"];
         }
 
         /// <summary>
@@ -39,6 +47,11 @@ namespace TRUCKSCALE_TVO
 
         List<byte> buffer = new List<byte>();
 
+        private string SapUser { get; set; } = "";
+        private string SapPass { get; set; } = "";
+        private string SapUrl { get; set; } = "";
+
+        private Sap4Hana sap4Hana;
 
         private void SaveEncryptedQr(object payload, string filePrefix)
         {
@@ -80,49 +93,48 @@ namespace TRUCKSCALE_TVO
 
             _weightModel.DateOut = DateTime.Now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.CreateSpecificCulture("en-EN"));
             _weightModel.TimeOut = DateTime.Now.ToString("HH:mm:ss", System.Globalization.CultureInfo.CreateSpecificCulture("en-EN"));
-            SAP sAP = new SAP();
+            //SAP sAP = new SAP();
+            JObject jsonObject;
             switch (_weightModel.WeightState)
             {
                 case "FIRST":
-
-                    // ส่งข้อมูล First weigh
-                    if (sAP.PostToSap(_weightModel))
+                     jsonObject = JObject.FromObject(_weightModel);
+                    // ส่งข้อมูลไปที่ SAP
+                    if (sap4Hana.PostToSap(jsonObject))
                     {
-                        // หากส่งข้อมูลสำเร็จไปปรับสุถานะเป็นสำเร้๗
-                        _frist_Weight.UPDATE_STATUS_SAP(_weightModel.queue_no);
+                      _frist_Weight.UPDATE_STATUS_SAP(_weightModel.queue_no);
+                        MessageBox.Show($"ส่งข้อมูลสำเเร็จ \nReponse Exmessage: {sap4Hana.Response}", "ส่งข้อมูล SAP สำเร็จ", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     }
                     else
-                    {
-                        MessageBox.Show($"ไม่สามารถส่งข้อมูล First weight ไปที่ SAP ได้กรุณาลองใหม่อีกครั้งที่หน้าเมนูส่งข้อมูล SAP\nQueue No {_weightModel.queue_id}\nQueue Id {_weightModel.queue_no} \n \nResponse : {sAP.ERR}\nResponse Exmessage : {sAP.Exmessage}", "Faild post to sap", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        return;
-                    }
+                        MessageBox.Show($"ส่งข้อมูลไม่สำเเร็จ กรุณาลองใหม่อีกครั้งที่หน้าเมนูส่งข้อมูล SAP \nReponse Exmessage: {sap4Hana.Response}", "ส่งข้อมูล SAP สำเร็จ", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
                     break;
                 case "SECOND":
-                    // ส่งข้อมูลไป SAP
-                    if (sAP.PostToSap(_weightModel))
+                     jsonObject = JObject.FromObject(_weightModel);
+                    // ส่งข้อมูลไปที่ SAP
+                    if (sap4Hana.PostToSap(jsonObject))
                     {
-                        // หากส่งข้อมูลสำเร็จไปปรับสุถานะเป็นสำเร้๗
                         _finish_Weight.UPDATE_STATUS_SEND_SAP(_weightModel.queue_no);
+                        MessageBox.Show($"ส่งข้อมูลสำเเร็จ \nReponse Exmessage: {sap4Hana.Response}", "ส่งข้อมูล SAP สำเร็จ", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     }
                     else
-                    {
-                        MessageBox.Show($"ไม่สามารถส่งข้อมูล Second weight ไปที่ SAP ได้กรุณาลองใหม่อีกครั้งที่หน้าเมนูส่งข้อมูล SAP\nQueue No {_weightModel.queue_id}\nQueue Id {_weightModel.queue_no} \nResponse : {sAP.ERR}\nResponse Exmessage : {sAP.Exmessage}", "Faild post to sap", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        return;
-                    }
+                        MessageBox.Show($"ส่งข้อมูลไม่สำเเร็จ กรุณาลองใหม่อีกครั้งที่หน้าเมนูส่งข้อมูล SAP \nReponse Exmessage: {sap4Hana.Response}", "ส่งข้อมูล SAP สำเร็จ", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
                     break;
             }
-            MessageBox.Show($"ส่งข้อมูลสำเเร็จ \nReponse Exmessage: {sAP.Exmessage}", "ส่งข้อมูล SAP สำเร็จ", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void frmWeightManual_Load(object sender, EventArgs e)
         {
             // เช็คว่า Endpoint มีการกำหนดค่ามาแล้วหรือยัง
-            if (ConfigurationManager.AppSettings["SAP_UAT_URL"] == "" || ConfigurationManager.AppSettings["SAP_PRD_URL"] == "")
+            if (SapUrl == "" || SapUser == "" || SapPass == "")
             {
                 MessageBox.Show("กรุณากำหนดค่า SAP Endpoint ให้เรียบร้อยก่อนใช้งาน", "SAP Endpoint not found", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 this.Close();
                 return;
             }
+            // สร้าง Instance SAP Class
+            sap4Hana = new Sap4Hana(SapUrl, SapUser, SapPass);
             // เชื่อมต่อเครื่องชั่งก่อน
             if (!scale.Connect(scalePort))
             {
@@ -205,6 +217,16 @@ namespace TRUCKSCALE_TVO
                     txtTranfer_no.Text = _weightModel.tranfer_no;
                     break;
             }
+        }
+
+        private void Sap4Hana_OnError(string obj)
+        {
+            throw new NotImplementedException();
+        }
+
+        private void Sap4Hana_OnSuccess(string obj)
+        {
+            throw new NotImplementedException();
         }
 
         private void frmWeightManual_FormClosing(object sender, FormClosingEventArgs e)
