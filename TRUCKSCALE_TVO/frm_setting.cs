@@ -62,7 +62,7 @@ namespace TRUCKSCALE_TVO
             txtCarQEndpoint.Text = ConfigurationManager.AppSettings["CARQ_URL"];
             txtCarQWeightMethod.Text = ConfigurationManager.AppSettings["CARQ_METHOD_WEIGHT"];
             txtCarQLoginMethod.Text = ConfigurationManager.AppSettings["CARQ_METHOD_LOGIN"];
-           txtCarQUser.Text = ConfigurationManager.AppSettings["CARQ_USER"];
+            txtCarQUser.Text = ConfigurationManager.AppSettings["CARQ_USER"];
             txtCarQPass.Text = ConfigurationManager.AppSettings["CARQ_PASS"];
             // ดึงค่า Eticket
            txtEticketWeightMethod.Text = ConfigurationManager.AppSettings["ETICKET_METHOD_WEIGHT"];
