@@ -1,8 +1,11 @@
-﻿using Serilog;
+﻿using Newtonsoft.Json.Linq;
+using Serilog;
 using System;
+using System.Configuration;
 using System.Data;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using ThaiScaleTools;
 using TRUCKSCALE_TVO.Models;
 using TRUCKSCALE_TVO.Service;
 using TRUCKSCALE_TVO.SQL;
@@ -20,7 +23,6 @@ namespace TRUCKSCALE_TVO
         /// สำหรับบอกว่าเลือกบางรายการออกจาก dgv เพื่อไม่ให้ cbCheckAll ไป checkout ออก
         /// </summary>
         bool checkOutFromDgv = false;
-
 
         void getData()
         {
@@ -90,19 +92,12 @@ namespace TRUCKSCALE_TVO
                             model.WeightState = "FIRST";
                             if (model != null)
                             {
-                                SAP sAP = new SAP();
-                                if (sAP.PostToSap(model))
+                                if(!firstWeightDb1.UPDATE_STATUS_SERVER(model.queue_no))
                                 {
-                                    frist_weight firstWeightDb = new frist_weight();
-                                    firstWeightDb.UPDATE_STATUS_SAP(model.queue_no);
-                                    MessageBox.Show("ส่งข้อมูลสำเร็จ", "Sap", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                                    MessageBox.Show($"เกิดข้อผิดผลาดในการอัพเดทสถานะรายการ QueueNo : {queue_no} \nError : {firstWeightDb1.ERR}", "อัพเดทสถานะรายการ", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                    return;
                                 }
-                                else
-                                {
-                                    DialogResult dr = MessageBox.Show($"ไม่สามารถส่งรายการ QueueNo : {queue_no} ไปหา SAP ได้\nResponse : {sAP.ERR} \n\n คุณต้องการดำเนินการต่อหรือไม่", "Sap", MessageBoxButtons.YesNo, MessageBoxIcon.Error);
-                                    if (dr == DialogResult.No)
-                                        return;
-                                }
+                            
                                 await Task.Delay(100);
                             }
                             break;
@@ -112,16 +107,9 @@ namespace TRUCKSCALE_TVO
                             model.WeightState = "SECOND";
                             if (model != null)
                             {
-                                SAP sAP = new SAP();
-                                if (sAP.PostToSap(model))
+                                if (!finishWeightDb.UPDATE_STATUS_SEND_SERVER(model.queue_no))
                                 {
-                                    finish_weight firstWeightDb = new finish_weight();
-                                    firstWeightDb.UPDATE_STATUS_SEND_SAP(model.queue_no);
-                                    MessageBox.Show("ส่งข้อมูลสำเร็จ", "Sap", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                                }
-                                else
-                                {
-                                    DialogResult dr = MessageBox.Show($"ไม่สามารถส่งรายการ QueueNo : {queue_no} ไปหา SAP ได้\nResponse : {sAP.ERR} \n\n คุณต้องการดำเนินการต่อหรือไม่", "Sap", MessageBoxButtons.YesNo, MessageBoxIcon.Error);
+                                    DialogResult dr = MessageBox.Show($"ไม่สามารถส่งรายการ QueueNo : {queue_no} ไปหา Data center ได้\nResponse : {finishWeightDb.ERR} \n\n คุณต้องการดำเนินการต่อหรือไม่", "Sap", MessageBoxButtons.YesNo, MessageBoxIcon.Error);
                                     if (dr == DialogResult.No)
                                         return;
                                 }
@@ -135,7 +123,6 @@ namespace TRUCKSCALE_TVO
 
         private void frmReSend_Load(object sender, EventArgs e)
         {
-
         }
 
 
