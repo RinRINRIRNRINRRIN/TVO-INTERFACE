@@ -1,7 +1,11 @@
-﻿using System;
+﻿using Newtonsoft.Json.Linq;
+using System;
+using System.Configuration;
 using System.Data;
+using System.Text.Json.Nodes;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using ThaiScaleTools;
 using TRUCKSCALE_TVO.Models;
 using TRUCKSCALE_TVO.Service;
 using TRUCKSCALE_TVO.SQL;
@@ -13,12 +17,22 @@ namespace TRUCKSCALE_TVO
         public frmReSendSAP()
         {
             InitializeComponent();
+            // กำหนดค่า SAP 4 Hana 
+            this.SapUser = ConfigurationManager.AppSettings["SAP_USER"];
+            this.SapPass = ConfigurationManager.AppSettings["SAP_PASS"];
+            this.SapUrl = ConfigurationManager.AppSettings["SAP_PRD_URL"];
         }
 
         /// <summary>
         /// สำหรับบอกว่าเลือกบางรายการออกจาก dgv เพื่อไม่ให้ cbCheckAll ไป checkout ออก
         /// </summary>
         bool checkOutFromDgv = false;
+
+
+        private Sap4Hana sap4Hana;
+        private string SapUser { get; set; } = "";
+        private string SapPass { get; set; } = "";
+        private string SapUrl { get; set; } = "";
 
         void getData()
         {
@@ -84,6 +98,7 @@ namespace TRUCKSCALE_TVO
                 {
                     string queue_no = rw.Cells["cl_queueno"].Value.ToString();
                     WeightModel model = new WeightModel();
+                    JObject jsonObject;
                     switch (type)
                     {
                         case "FIRST":
@@ -95,19 +110,16 @@ namespace TRUCKSCALE_TVO
                             model.WeightState = "FIRST";
                             if (model != null)
                             {
-                                SAP sAP = new SAP();
-                                if (sAP.PostToSap(model))
+                                jsonObject = JObject.FromObject(model);
+                                // ส่งข้อมูลไปที่ SAP
+                                if (!sap4Hana.PostToSap(jsonObject))
                                 {
-                                    frist_weight firstWeightDb = new frist_weight();
-                                    firstWeightDb.UPDATE_STATUS_SAP(model.queue_no);
-                                    MessageBox.Show("ส่งข้อมูลสำเร็จ", "Sap", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                                }
-                                else
-                                {
-                                    DialogResult dr = MessageBox.Show($"ไม่สามารถส่งรายการ QueueNo : {queue_no} ไปหา SAP ได้\nResponse : {sAP.ERR} \n\n คุณต้องการดำเนินการต่อหรือไม่", "Sap", MessageBoxButtons.YesNo, MessageBoxIcon.Error);
+                                    DialogResult dr = MessageBox.Show($"ไม่สามารถส่งรายการ QueueNo : {queue_no} ไปหา SAP ได้\nResponse : {sap4Hana.Response} \n\n คุณต้องการดำเนินการต่อหรือไม่", "Sap", MessageBoxButtons.YesNo, MessageBoxIcon.Error);
                                     if (dr == DialogResult.No)
                                         return;
                                 }
+                                else
+                                    firstWeightDb1.UPDATE_STATUS_SAP(model.queue_no); // update status when post to sap success
                                 await Task.Delay(100);
                             }
                             break;
@@ -117,19 +129,17 @@ namespace TRUCKSCALE_TVO
                             model.WeightState = "SECOND";
                             if (model != null)
                             {
-                                SAP sAP = new SAP();
-                                if (sAP.PostToSap(model))
+                                jsonObject = JObject.FromObject(model);
+                                // ส่งข้อมูลไปที่ SAP
+                                if (!sap4Hana.PostToSap(jsonObject))
                                 {
-                                    finish_weight firstWeightDb = new finish_weight();
-                                    firstWeightDb.UPDATE_STATUS_SEND_SAP(model.queue_no);
-                                    MessageBox.Show("ส่งข้อมูลสำเร็จ", "Sap", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                                }
-                                else
-                                {
-                                    DialogResult dr = MessageBox.Show($"ไม่สามารถส่งรายการ QueueNo : {queue_no} ไปหา SAP ได้\nResponse : {sAP.ERR} \n\n คุณต้องการดำเนินการต่อหรือไม่", "Sap", MessageBoxButtons.YesNo, MessageBoxIcon.Error);
+                                    DialogResult dr = MessageBox.Show($"ไม่สามารถส่งรายการ QueueNo : {queue_no} ไปหา SAP ได้\nResponse : {sap4Hana.Response} \n\n คุณต้องการดำเนินการต่อหรือไม่", "Sap", MessageBoxButtons.YesNo, MessageBoxIcon.Error);
                                     if (dr == DialogResult.No)
                                         return;
                                 }
+                                else
+                                    finishWeightDb.UPDATE_STATUS_SEND_SAP(model.queue_no); // update status when post to sap success
+                               
                                 await Task.Delay(100);
                             }
                             break;
@@ -140,7 +150,15 @@ namespace TRUCKSCALE_TVO
 
         private void frmReSendSAP_Load(object sender, EventArgs e)
         {
-
+            // เช็คว่า Endpoint มีการกำหนดค่ามาแล้วหรือยัง
+            if (SapUrl == "" || SapUser == "" || SapPass == "")
+            {
+                MessageBox.Show("กรุณากำหนดค่า SAP Endpoint ให้เรียบร้อยก่อนใช้งาน", "SAP Endpoint not found", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                this.Close();
+                return;
+            }
+            // สร้าง Instance SAP Class
+            sap4Hana = new Sap4Hana(SapUrl, SapUser, SapPass);
 
         }
 
