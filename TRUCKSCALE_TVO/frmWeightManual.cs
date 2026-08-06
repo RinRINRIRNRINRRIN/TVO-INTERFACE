@@ -348,7 +348,6 @@ namespace TRUCKSCALE_TVO
                     this.Close();
                     return;
                 }
-                // * หน้าเป็น No Reject 
             }
 
             // เช็คว่าจะต้องบันทึกแบบไหน
