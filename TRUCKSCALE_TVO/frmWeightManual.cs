@@ -93,34 +93,44 @@ namespace TRUCKSCALE_TVO
 
             _weightModel.DateOut = DateTime.Now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.CreateSpecificCulture("en-EN"));
             _weightModel.TimeOut = DateTime.Now.ToString("HH:mm:ss", System.Globalization.CultureInfo.CreateSpecificCulture("en-EN"));
-            //SAP sAP = new SAP();
-            JObject jsonObject;
-            switch (_weightModel.WeightState)
+
+            // เช็คก่อนว่าจะต้องส่งข้อมูลไปที่ SAP ไหม 
+            CarTypeSql carTypeSql = new CarTypeSql();
+            CarTypeModel carTypeModel = carTypeSql.getTypeByCarTypeId(_weightModel.CAR_TYPE_ID);
+            if(carTypeModel != null && carTypeModel.SendSap == 1)
             {
-                case "FIRST":
-                     jsonObject = JObject.FromObject(_weightModel);
-                    // ส่งข้อมูลไปที่ SAP
-                    if (sap4Hana.PostToSap(jsonObject))
-                    {
-                      _frist_Weight.UPDATE_STATUS_SAP(_weightModel.queue_no);
-                        MessageBox.Show($"ส่งข้อมูลสำเเร็จ \nReponse Exmessage: {sap4Hana.Response}", "ส่งข้อมูล SAP สำเร็จ", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    }
-                    else
-                        MessageBox.Show($"ส่งข้อมูลไม่สำเเร็จ กรุณาลองใหม่อีกครั้งที่หน้าเมนูส่งข้อมูล SAP \nReponse Exmessage: {sap4Hana.Response}", "ส่งข้อมูล SAP สำเร็จ", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                JObject jsonObject;
+                switch (_weightModel.WeightState)
+                {
+                    case "FIRST":
+                        jsonObject = JObject.FromObject(_weightModel);
+                        // ส่งข้อมูลไปที่ SAP
+                        if (sap4Hana.PostToSap(jsonObject))
+                        {
+                            _frist_Weight.UPDATE_STATUS_SAP(_weightModel.queue_no);
+                            MessageBox.Show($"ส่งข้อมูลสำเเร็จ \nReponse Exmessage: {sap4Hana.Response}", "ส่งข้อมูล SAP สำเร็จ", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        }
+                        else
+                            MessageBox.Show($"ส่งข้อมูลไม่สำเเร็จ กรุณาลองใหม่อีกครั้งที่หน้าเมนูส่งข้อมูล SAP \nReponse Exmessage: {sap4Hana.Response}", "ส่งข้อมูล SAP สำเร็จ", MessageBoxButtons.OK, MessageBoxIcon.Warning);
 
-                    break;
-                case "SECOND":
-                     jsonObject = JObject.FromObject(_weightModel);
-                    // ส่งข้อมูลไปที่ SAP
-                    if (sap4Hana.PostToSap(jsonObject))
-                    {
-                        _finish_Weight.UPDATE_STATUS_SEND_SAP(_weightModel.queue_no);
-                        MessageBox.Show($"ส่งข้อมูลสำเเร็จ \nReponse Exmessage: {sap4Hana.Response}", "ส่งข้อมูล SAP สำเร็จ", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    }
-                    else
-                        MessageBox.Show($"ส่งข้อมูลไม่สำเเร็จ กรุณาลองใหม่อีกครั้งที่หน้าเมนูส่งข้อมูล SAP \nReponse Exmessage: {sap4Hana.Response}", "ส่งข้อมูล SAP สำเร็จ", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        break;
+                    case "SECOND":
+                        jsonObject = JObject.FromObject(_weightModel);
+                        // ส่งข้อมูลไปที่ SAP
+                        if (sap4Hana.PostToSap(jsonObject))
+                        {
+                            _finish_Weight.UPDATE_STATUS_SEND_SAP(_weightModel.queue_no);
+                            MessageBox.Show($"ส่งข้อมูลสำเเร็จ \nReponse Exmessage: {sap4Hana.Response}", "ส่งข้อมูล SAP สำเร็จ", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        }
+                        else
+                            MessageBox.Show($"ส่งข้อมูลไม่สำเเร็จ กรุณาลองใหม่อีกครั้งที่หน้าเมนูส่งข้อมูล SAP \nReponse Exmessage: {sap4Hana.Response}", "ส่งข้อมูล SAP สำเร็จ", MessageBoxButtons.OK, MessageBoxIcon.Warning);
 
-                    break;
+                        break;
+                }
+            }
+            else
+            {
+                MessageBox.Show($"ไม่สามารถส่งข้อมูลไปที่ SAP ได้เนื่องจากประเภทของรถ {carTypeSql.Err} ไม่ได้กำหนดให้ส่งข้อมูลไปที่ SAP", "ไม่สามารถส่งข้อมูลไปที่ SAP", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
