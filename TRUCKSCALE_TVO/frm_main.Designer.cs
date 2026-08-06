@@ -97,8 +97,8 @@ namespace TRUCKSCALE_TVO
             this.คยขอมลManualToolStripMenuItem,
             this.toolStripMenuItem1});
             this.Weigh_ToolStripMenuItem.Name = "Weigh_ToolStripMenuItem";
-            this.Weigh_ToolStripMenuItem.Size = new System.Drawing.Size(95, 29);
-            this.Weigh_ToolStripMenuItem.Text = "ชั่งน้ำหนัก";
+            this.Weigh_ToolStripMenuItem.Size = new System.Drawing.Size(131, 29);
+            this.Weigh_ToolStripMenuItem.Text = "(F1) ชั่งน้ำหนัก";
             // 
             // ดงขอมลจากCarQToolStripMenuItem
             // 
@@ -143,20 +143,20 @@ namespace TRUCKSCALE_TVO
             this.บรษทลกคาToolStripMenuItem,
             this.สนคาToolStripMenuItem});
             this.Add_Cut_Pro_ToolStripMenuItem.Name = "Add_Cut_Pro_ToolStripMenuItem";
-            this.Add_Cut_Pro_ToolStripMenuItem.Size = new System.Drawing.Size(95, 29);
-            this.Add_Cut_Pro_ToolStripMenuItem.Text = "เพิ่มข้อมูล";
+            this.Add_Cut_Pro_ToolStripMenuItem.Size = new System.Drawing.Size(131, 29);
+            this.Add_Cut_Pro_ToolStripMenuItem.Text = "(F2) เพิ่มข้อมูล";
             // 
             // บรษทลกคาToolStripMenuItem
             // 
             this.บรษทลกคาToolStripMenuItem.Name = "บรษทลกคาToolStripMenuItem";
-            this.บรษทลกคาToolStripMenuItem.Size = new System.Drawing.Size(173, 30);
+            this.บรษทลกคาToolStripMenuItem.Size = new System.Drawing.Size(180, 30);
             this.บรษทลกคาToolStripMenuItem.Text = "บริษัท/ลูกค้า";
             this.บรษทลกคาToolStripMenuItem.Click += new System.EventHandler(this.บรษทลกคาToolStripMenuItem_Click);
             // 
             // สนคาToolStripMenuItem
             // 
             this.สนคาToolStripMenuItem.Name = "สนคาToolStripMenuItem";
-            this.สนคาToolStripMenuItem.Size = new System.Drawing.Size(173, 30);
+            this.สนคาToolStripMenuItem.Size = new System.Drawing.Size(180, 30);
             this.สนคาToolStripMenuItem.Text = "สินค้า";
             this.สนคาToolStripMenuItem.Click += new System.EventHandler(this.สนคาToolStripMenuItem_Click);
             // 
@@ -168,8 +168,8 @@ namespace TRUCKSCALE_TVO
             this.ขอมลคางชงToolStripMenuItem1,
             this.ขอมลชงสำเรจToolStripMenuItem});
             this.Report_DateNow_ToolStripMenuItem.Name = "Report_DateNow_ToolStripMenuItem";
-            this.Report_DateNow_ToolStripMenuItem.Size = new System.Drawing.Size(112, 29);
-            this.Report_DateNow_ToolStripMenuItem.Text = "ข้อมูลการชั่ง";
+            this.Report_DateNow_ToolStripMenuItem.Size = new System.Drawing.Size(148, 29);
+            this.Report_DateNow_ToolStripMenuItem.Text = "(F3) ข้อมูลการชั่ง";
             // 
             // ขอมลคางสงSAPToolStripMenuItem
             // 
@@ -202,15 +202,15 @@ namespace TRUCKSCALE_TVO
             // Account_ToolStripMenuItem
             // 
             this.Account_ToolStripMenuItem.Name = "Account_ToolStripMenuItem";
-            this.Account_ToolStripMenuItem.Size = new System.Drawing.Size(118, 29);
-            this.Account_ToolStripMenuItem.Text = "บัญชีผู้ใช้งาน";
+            this.Account_ToolStripMenuItem.Size = new System.Drawing.Size(154, 29);
+            this.Account_ToolStripMenuItem.Text = "(F5) บัญชีผู้ใช้งาน";
             this.Account_ToolStripMenuItem.Click += new System.EventHandler(this.บญชผใชงานToolStripMenuItem_Click);
             // 
             // Setting_ToolStripMenuItem
             // 
             this.Setting_ToolStripMenuItem.Name = "Setting_ToolStripMenuItem";
-            this.Setting_ToolStripMenuItem.Size = new System.Drawing.Size(62, 29);
-            this.Setting_ToolStripMenuItem.Text = "ตั้งค่า";
+            this.Setting_ToolStripMenuItem.Size = new System.Drawing.Size(98, 29);
+            this.Setting_ToolStripMenuItem.Text = "(F6) ตั้งค่า";
             this.Setting_ToolStripMenuItem.Click += new System.EventHandler(this.Setting_ToolStripMenuItem_Click);
             // 
             // lblLevel

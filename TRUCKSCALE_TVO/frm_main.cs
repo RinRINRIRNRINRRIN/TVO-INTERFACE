@@ -88,6 +88,26 @@ namespace TRUCKSCALE_TVO
                     $"เวอร์ชั่นโปรแกรม : {versionF.GetMajor()}.{versionF.GetMinor()}.{versionF.GetBuild()}\n" +
                     $"บิวต์เวอร์ชั่น : {versionF.GetFullVersion()}", "About", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
+            if(e.KeyCode == Keys.F1)
+            {
+                Weigh_ToolStripMenuItem.ShowDropDown();
+            }
+            if (e.KeyCode == Keys.F2)
+            {
+                Add_Cut_Pro_ToolStripMenuItem.ShowDropDown();
+            }
+            if (e.KeyCode == Keys.F3)
+            {
+                Report_DateNow_ToolStripMenuItem.ShowDropDown();
+            }
+            if (e.KeyCode == Keys.F5)
+            {
+                Account_ToolStripMenuItem.PerformClick();
+            }
+            if (e.KeyCode == Keys.F6)
+            {
+                Setting_ToolStripMenuItem.PerformClick();
+            }
         }
 
         private void บรษทลกคาToolStripMenuItem_Click(object sender, EventArgs e)
