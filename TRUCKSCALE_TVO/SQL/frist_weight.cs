@@ -365,7 +365,7 @@ namespace TRUCKSCALE_TVO.SQL
         #region UPDATE
 
 
-        public void UPDATE_STATUS_SERVER(string queue_no)
+        public bool UPDATE_STATUS_SERVER(string queue_no)
         {
             try
             {
@@ -389,9 +389,10 @@ namespace TRUCKSCALE_TVO.SQL
             {
                 ERR = ex.Message;
                 Log.Error(ERR);
-
+                return false;
             }
             Log.Information("UPDATE STATUS SAP SUCCESS");
+            return true;
         }
 
         public void UPDATE_STATUS_SAP(string queue_no)
