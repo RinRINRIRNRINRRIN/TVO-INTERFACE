@@ -23,13 +23,28 @@ namespace TRUCKSCALE_TVO
             Log.Information($"=========================================================================== Print ");
             Log.Information($"queue no  : {_weightModel.queue_no}");
             Log.Information($"carType  : {_weightModel.CAR_TYPE_ID}");
-            if (_weightModel.CAR_TYPE_ID <= 4)
+            // ดึงข้อมูล car type จากฐานข้อมูลมาเช็คว่าควรจะพิมพ์ใบอะไร
+            CarTypeSql carTypeSql = new CarTypeSql();
+            CarTypeModel carTypeModel=carTypeSql.getTypeByCarTypeId(_weightModel.CAR_TYPE_ID);
+            if(carTypeSql.Err != null)
             {
-                reportViewer1.LocalReport.ReportEmbeddedResource = "TRUCKSCALE_TVO.TickPeyment.rdlc";
+                MessageBox.Show($"เกิดข้อผิดพลาดในการดึงข้อมูลประเภทรถ กรุณาลองใหม่อีกครั้ง \n Error : {carTypeSql.Err}", "แจ้งเตือน", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                this.Close();
+                return;
             }
-            else
+            // เช็คว่าจะต้องพิมพ์ใบอะไร
+            switch (carTypeModel.PrintType)
             {
-                reportViewer1.LocalReport.ReportEmbeddedResource = "TRUCKSCALE_TVO.TickReceive.rdlc";
+                case "จ่าย":
+                    reportViewer1.LocalReport.ReportEmbeddedResource = "TRUCKSCALE_TVO.TickPeyment.rdlc";
+                    break;
+                case "รับ":
+                    reportViewer1.LocalReport.ReportEmbeddedResource = "TRUCKSCALE_TVO.TickReceive.rdlc";
+                    break;
+                default:
+                    MessageBox.Show($"ไม่พบประเภทใบปริ้นที่ต้องการ \n Print type : {carTypeModel.PrintType}", "แจ้งเตือน", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    this.Close();
+                    break;
             }
 
             finish_weight finish_Weight = new finish_weight();
