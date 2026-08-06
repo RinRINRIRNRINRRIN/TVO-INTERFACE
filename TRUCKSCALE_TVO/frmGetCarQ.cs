@@ -1,10 +1,13 @@
 ﻿using DocumentFormat.OpenXml.Wordprocessing;
+using Newtonsoft.Json.Linq;
 using Serilog;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using ThaiScaleTools;
 using TRUCKSCALE_TVO.functions;
 using TRUCKSCALE_TVO.Models;
 using TRUCKSCALE_TVO.Service;
@@ -22,6 +25,15 @@ namespace TRUCKSCALE_TVO
 
         finish_weight finish_Weight = new finish_weight();
         frist_weight frist_Weight = new frist_weight();
+
+        // สร้าง Property สำหรับเก็บค่า Endpoint ของ API และ Method ของ API
+        private string Address { get; set; }
+        private string MethodLogin { get; set; }
+        private string MethodWeight { get; set; }
+        private string Username { get; set; }
+        private string Password { get; set; }
+
+        CarQ carQ;
 
         /// <summary>
         /// สำหรับดึงข้อมูลจาก E-ticket ไปแสดงที่หน้าชั่ง
@@ -190,7 +202,7 @@ namespace TRUCKSCALE_TVO
         {
             try
             {
-                CARQ cARQ = new CARQ();
+               // CARQ cARQ = new CARQ();
 
                 // เช็คว่าเป็น First second
                 //CheckFristOrSecond(id);
@@ -203,7 +215,46 @@ namespace TRUCKSCALE_TVO
                             return;
                         }
 
-                        CarQModel carQModel = await cARQ.GetByQueueId(id);
+                        //CarQModel carQModel = await cARQ.GetByQueueId(id);
+                        CarQModel carQModel = new CarQModel();
+                        if (await carQ.GetByQueueId(id))
+                        {
+                            // ดึงค่า ResponseParameter มาเก็บที่ string
+                            // กำหนดค่า CarQModel 
+                            JObject item = JObject.Parse(carQ.ResponseParameter);
+                            carQModel = new CarQModel
+                            {
+                                // define parameter
+                                QUEUE_ID = item["QUEUE_ID"].ToString(),
+                                QA_DATE = item["QA_DATE"].ToString(),
+                                QA_NO = item["QA_NO"].ToString(),
+                                TRUCK1 = item["TRUCK1"].ToString(),
+                                CITY1 = item["CITY1"].ToString(),
+                                TRUCK2 = item["TRUCK2"].ToString(),
+                                CITY2 = item["CITY2"].ToString(),
+                                CUST_NO = int.Parse(item["CUST_NO"].ToString()),
+                                NAME1 = item["NAME1"].ToString(),
+                                ZGROUP = item["ZGROUP"].ToString(),
+                                ZGROUP_NAME = item["ZGROUP_NAME"].ToString(),
+                                QTY = int.Parse(item["QTY"].ToString()),
+                                UOM = item["UOM"].ToString(),
+                                ZSIZE = item["ZSIZE"].ToString(),
+                                REMARK = item["REMARK"].ToString(),
+                                REMARK1 = item["REMARK1"].ToString(),
+                                REMARK2 = item["REMARK2"].ToString(),
+                                QPLANNING = item["QPLANNING"].ToString(),
+                                TRUCK_TYPE = item["TRUCK_TYPE"].ToString(),
+                                TRUCK_MAX_LOAD = int.Parse(item["TRUCK_MAX_LOAD"].ToString()),
+                                SO_NO = item["SO_NO"].ToString(),
+                                DO_NO = item["DO_NO"].ToString(),
+                                CAR_TYPE_ID = int.Parse(item["CAR_TYPE_ID"].ToString())
+                            };
+                        }
+                        else
+                        {
+                            MessageBox.Show(carQ.Response, "Error Get", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+                        }
                         if (carQModel != null)
                         {
                             // ดึงข้อมูลไปแสดงงที่หน้าชั่ง
@@ -211,35 +262,49 @@ namespace TRUCKSCALE_TVO
                         }
                         else
                         {
-                            MessageBox.Show(CARQ.ERR, "Error Get", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                            MessageBox.Show(carQ.Response, "Error Get", MessageBoxButtons.OK, MessageBoxIcon.Error);
                         }
                         break;
                     case "LICENSE_HEAD":
-                        List<CarQModel> carQModels = new List<CarQModel>();
-                        carQModels = await cARQ.GetByCityTruck(txtLicenseHead.Text, cbbLicenseHead.Text, txtLicenseTail.Text, cbbLicenseTail.Text);
-                        if (carQModels != null)
-                        {
-                            dgvTruck1.Rows.Clear();
-                            for (int i = 0; i < carQModels.Count; i++)
-                            {
-                                object[] objects =
-                               {
-                                    "",
-                                    carQModels[i].QUEUE_ID,
-                                    carQModels[i].TRUCK1,
-                                    carQModels[i].CITY1,
-                                    carQModels[i].TRUCK2,
-                                    carQModels[i].CITY2,
-                                    carQModels[i].GROUP_NAME,
-                                    carQModels[i].CUST_NAME
+                        //List<CarQModel> carQModels = new List<CarQModel>();
+                        //carQModels = await cARQ.GetByCityTruck(txtLicenseHead.Text, cbbLicenseHead.Text, txtLicenseTail.Text, cbbLicenseTail.Text);
+                        //if (carQModels != null)
+                        //{
+                        //    dgvTruck1.Rows.Clear();
+                        //    for (int i = 0; i < carQModels.Count; i++)
+                        //    {
+                        //        object[] objects =
+                        //       {
+                        //            "",
+                        //            carQModels[i].QUEUE_ID,
+                        //            carQModels[i].TRUCK1,
+                        //            carQModels[i].CITY1,
+                        //            carQModels[i].TRUCK2,
+                        //            carQModels[i].CITY2,
+                        //            carQModels[i].GROUP_NAME,
+                        //            carQModels[i].CUST_NAME
 
-                                };
-                                dgvTruck1.Rows.Add(objects);
-                            }
-                        }
-                        else
+                        //        };
+                        //        dgvTruck1.Rows.Add(objects);
+                        //    }
+                        //}
+                        //else
+                        //{
+                        //    MessageBox.Show(CARQ.ERR, "Error Get", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        //}
+                        if(await carQ.GetByCityTruck(txtLicenseHead.Text, cbbLicenseHead.Text, txtLicenseTail.Text, cbbLicenseTail.Text))
                         {
-                            MessageBox.Show(CARQ.ERR, "Error Get", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                            if(carQ.ResponseParameterList != null && carQ.ResponseParameterList.Count > 0)
+                            {
+                                // เครียค่า datagrid
+                                dgvTruck1.Rows.Clear();
+                                foreach (var item in carQ.ResponseParameterList)
+                                {
+                                    JObject key = JObject.Parse(item);
+                                    // กำหนดค่าไปที่ datagridview
+                                    dgvTruck1.Rows.Add("", key["QUEUE_ID"].ToString(), key["TRUCK1"].ToString(), key["CITY1"].ToString(), key["TRUCK2"].ToString(), key["CITY2"].ToString(), key["GROUP_NAME"].ToString(), key["CUST_NAME"].ToString());
+                                }
+                            }
                         }
                         break;
                 }
@@ -340,7 +405,21 @@ namespace TRUCKSCALE_TVO
 
         private void frmGetCarQ_Load(object sender, EventArgs e)
         {
-
+            // กำหนดค่าให้กับ Property
+            Address = ConfigurationManager.AppSettings["CARQ_URL"];
+            MethodLogin = ConfigurationManager.AppSettings["CARQ_METHOD_LOGIN"];
+            MethodWeight = ConfigurationManager.AppSettings["CARQ_METHOD_WEIGHT"];
+            Username = ConfigurationManager.AppSettings["CARQ_USER"];
+            Password = ConfigurationManager.AppSettings["CARQ_PASS"];
+            // เช็คว่ามีข้อมูลหรือไม่
+            if(Address == "" || MethodLogin == "" || MethodWeight == "" || Username == "" || Password == "")
+            {
+                MessageBox.Show("CarQ ยังไม่ได้กำหนดค่า โปรดตรวจสอบข้อมูลที่หน้าตั้งค่าก่อนใช้งาน CarQ", "พบค่าว่าง", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                this.Close();
+                return;
+            }
+            // สร้าง Instance
+            carQ = new CarQ(Address,MethodLogin, MethodWeight, Username, Password); 
         }
 
         private void SelectSearch(object sender, EventArgs e)
