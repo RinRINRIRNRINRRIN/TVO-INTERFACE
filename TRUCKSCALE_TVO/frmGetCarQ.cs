@@ -266,32 +266,6 @@ namespace TRUCKSCALE_TVO
                         }
                         break;
                     case "LICENSE_HEAD":
-                        //List<CarQModel> carQModels = new List<CarQModel>();
-                        //carQModels = await cARQ.GetByCityTruck(txtLicenseHead.Text, cbbLicenseHead.Text, txtLicenseTail.Text, cbbLicenseTail.Text);
-                        //if (carQModels != null)
-                        //{
-                        //    dgvTruck1.Rows.Clear();
-                        //    for (int i = 0; i < carQModels.Count; i++)
-                        //    {
-                        //        object[] objects =
-                        //       {
-                        //            "",
-                        //            carQModels[i].QUEUE_ID,
-                        //            carQModels[i].TRUCK1,
-                        //            carQModels[i].CITY1,
-                        //            carQModels[i].TRUCK2,
-                        //            carQModels[i].CITY2,
-                        //            carQModels[i].GROUP_NAME,
-                        //            carQModels[i].CUST_NAME
-
-                        //        };
-                        //        dgvTruck1.Rows.Add(objects);
-                        //    }
-                        //}
-                        //else
-                        //{
-                        //    MessageBox.Show(CARQ.ERR, "Error Get", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        //}
                         if(await carQ.GetByCityTruck(txtLicenseHead.Text, cbbLicenseHead.Text, txtLicenseTail.Text, cbbLicenseTail.Text))
                         {
                             if(carQ.ResponseParameterList != null && carQ.ResponseParameterList.Count > 0)
