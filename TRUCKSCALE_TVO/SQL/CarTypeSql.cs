@@ -21,6 +21,7 @@ namespace TRUCKSCALE_TVO.SQL
                     string query = "SELECT * FROM ConfType";
                     using (SqlCommand cmd = new SqlCommand(query, con))
                     {
+                        con.Open();
                         using (SqlDataReader reader = cmd.ExecuteReader())
                         {
                             List<CarTypeModel> carTypes = new List<CarTypeModel>();
@@ -58,6 +59,7 @@ namespace TRUCKSCALE_TVO.SQL
                     string query = $"SELECT * FROM ConfType WHERE car_type_id = {carTypeId}";
                     using (SqlCommand cmd = new SqlCommand(query, con))
                     {
+                        con.Open();
                         using (SqlDataReader reader = cmd.ExecuteReader())
                         {
                             if (reader.Read())
@@ -97,7 +99,7 @@ namespace TRUCKSCALE_TVO.SQL
             {
                 using (SqlConnection con = new SqlConnection(server.connectionStringLocal))
                 {
-
+                    con.Open();
                     string query = "INSERT INTO ConfType (car_type_id, send_sap, send_car_q, print_type) VALUES (@car_type_id,@send_sap,@send_car_q,@print_type)";
                     using (SqlCommand cmd = new SqlCommand(query, con))
                     {
@@ -124,6 +126,7 @@ namespace TRUCKSCALE_TVO.SQL
             {
                 using (SqlConnection con = new SqlConnection(server.connectionStringLocal))
                 {
+                    con.Open();
                     string query = $"DELETE FROM ConfType WHERE id = {id}";
                     using (SqlCommand cmd = new SqlCommand(query, con))
                     {
@@ -147,6 +150,7 @@ namespace TRUCKSCALE_TVO.SQL
             {
                 using (SqlConnection con = new SqlConnection(server.connectionStringLocal))
                 {
+                    con.Open();
                     string query = "UPDATE ConfType SET car_type_id = @car_type_id, send_sap = @send_sap, send_car_q = @send_car_q, print_type = @print_type WHERE id = @id";
                     using (SqlCommand cmd = new SqlCommand(query, con))
                     {
