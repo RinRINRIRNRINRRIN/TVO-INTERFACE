@@ -253,7 +253,7 @@ namespace TRUCKSCALE_TVO
                         else
                         {
                             MessageBox.Show(carQ.Response, "Error Get", MessageBoxButtons.OK, MessageBoxIcon.Error);
-
+                            return;
                         }
                         if (carQModel != null)
                         {
