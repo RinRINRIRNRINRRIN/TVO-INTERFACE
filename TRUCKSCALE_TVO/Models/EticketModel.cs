@@ -47,7 +47,7 @@
         /// <summary>
         /// รหัสลูกค้า
         /// </summary>
-        public int CUST_NO { get; set; }
+        public string CUST_NO { get; set; }
         /// <summary>
         /// ชื่อลูกค้า
         /// </summary>

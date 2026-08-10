@@ -41,7 +41,7 @@ namespace TRUCKSCALE_TVO
             weightModel.ZGROUP = zgroup;
             weightModel.GROUP_NAME = group_name;
             weightModel.CUST_NAME = cust_name;
-            weightModel.CUST_NO = int.Parse(cust_no);
+            weightModel.CUST_NO = cust_no;
             weightModel.SO_NO = so;
             weightModel.DO_NO = _do;
             weightModel.UOM = uom;

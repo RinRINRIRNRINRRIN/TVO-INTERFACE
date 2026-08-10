@@ -156,7 +156,7 @@ namespace TRUCKSCALE_TVO
                         TRUCK2 = item["TRUCK2"].ToString(),
                         CITY2 = item["CITY2"].ToString(),
                         qa_date = DateTime.Parse(item["DateTime_IN"].ToString()).ToString("yyyy-MM-dd", System.Globalization.CultureInfo.CreateSpecificCulture("en-EN")),
-                        CUST_NO = int.Parse(item["CUST_NO"].ToString()),
+                        CUST_NO = item["CUST_NO"].ToString(),
                         VENDOR_ID = item["VENDOR_ID"].ToString(),
                         CUST_NAME = item["NAME1"].ToString(),
                         ZGROUP = item["ZGROUP"].ToString(),
@@ -232,7 +232,7 @@ namespace TRUCKSCALE_TVO
                                 CITY1 = item["CITY1"].ToString(),
                                 TRUCK2 = item["TRUCK2"].ToString(),
                                 CITY2 = item["CITY2"].ToString(),
-                                CUST_NO = int.Parse(item["CUST_NO"].ToString()),
+                                CUST_NO = item["CUST_NO"].ToString(),
                                 NAME1 = item["NAME1"].ToString(),
                                 ZGROUP = item["ZGROUP"].ToString(),
                                 ZGROUP_NAME = item["ZGROUP_NAME"].ToString(),
@@ -328,16 +328,42 @@ namespace TRUCKSCALE_TVO
                 }
                 else
                 {
-                    CARQ cARQ = new CARQ();
-                    CarQModel carQModel = await cARQ.GetByQueueId(ordernumber);
-                    if (carQModel != null)
+                    if (await carQ.GetByQueueId(ordernumber))
                     {
+                        JObject item = JObject.Parse(carQ.ResponseParameter);
+                        CarQModel carQModel = new CarQModel
+                        {
+                            // define parameter
+                            QUEUE_ID = item["QUEUE_ID"].ToString(),
+                            QA_DATE = item["QA_DATE"].ToString(),
+                            QA_NO = item["QA_NO"].ToString(),
+                            TRUCK1 = item["TRUCK1"].ToString(),
+                            CITY1 = item["CITY1"].ToString(),
+                            TRUCK2 = item["TRUCK2"].ToString(),
+                            CITY2 = item["CITY2"].ToString(),
+                            CUST_NO = item["CUST_NO"].ToString(),
+                            NAME1 = item["NAME1"].ToString(),
+                            ZGROUP = item["ZGROUP"].ToString(),
+                            ZGROUP_NAME = item["ZGROUP_NAME"].ToString(),
+                            QTY = int.Parse(item["QTY"].ToString()),
+                            UOM = item["UOM"].ToString(),
+                            ZSIZE = item["ZSIZE"].ToString(),
+                            REMARK = item["REMARK"].ToString(),
+                            REMARK1 = item["REMARK1"].ToString(),
+                            REMARK2 = item["REMARK2"].ToString(),
+                            QPLANNING = item["QPLANNING"].ToString(),
+                            TRUCK_TYPE = item["TRUCK_TYPE"].ToString(),
+                            TRUCK_MAX_LOAD = int.Parse(item["TRUCK_MAX_LOAD"].ToString()),
+                            SO_NO = item["SO_NO"].ToString(),
+                            DO_NO = item["DO_NO"].ToString(),
+                            CAR_TYPE_ID = int.Parse(item["CAR_TYPE_ID"].ToString())
+                        };
                         // ดึงข้อมูลไปแสดงงที่หน้าชั่ง
                         GetParameter(carQModel);
                     }
                     else
                     {
-                        MessageBox.Show(CARQ.ERR, "Error Get", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show(carQ.Response, "Error Get", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
                 }
                 this.Enabled = true;

@@ -149,7 +149,7 @@ namespace TRUCKSCALE_TVO.Service
                     eticketModel.TRUCK_MAX_LOAD = int.Parse(item["TRUCK_MAX_LOAD"].ToString());
                     eticketModel.CarType = int.Parse(item["CarType"].ToString());
                     eticketModel.FLOW_TYPE_ID = int.Parse(item["FLOW_TYPE_ID"].ToString());
-                    eticketModel.CUST_NO = int.Parse(item["CUST_NO"].ToString());
+                    eticketModel.CUST_NO = item["CUST_NO"].ToString();
                     eticketModel.CUST_NAME = item["CUST_NAME"].ToString();
                     eticketModel.UOM = item["UOM"].ToString();
                     eticketModel.REMARK = item["REMARK"].ToString();

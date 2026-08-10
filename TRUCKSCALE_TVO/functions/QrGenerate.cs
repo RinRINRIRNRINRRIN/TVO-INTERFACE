@@ -155,7 +155,7 @@ namespace TRUCKSCALE_TVO.functions
                     model.WeightStationOut = json["WeightStationOut"].ToString();
                     model.ZGROUP = json["ZGROUP"].ToString();
                     model.GROUP_NAME = json["GROUP_NAME"].ToString();
-                    model.CUST_NO = int.Parse(json["CUST_NO"].ToString());
+                    model.CUST_NO = json["CUST_NO"].ToString();
                     model.CUST_NAME = json["CUST_NAME"].ToString();
                     model.SO_NO = json["SO_NO"].ToString();
                     model.DO_NO = json["DO_NO"].ToString();

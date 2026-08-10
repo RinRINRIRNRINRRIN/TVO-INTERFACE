@@ -78,7 +78,7 @@ namespace TRUCKSCALE_TVO
                         TRUCK2 = item["TRUCK2"].ToString(),
                         CITY2 = item["CITY2"].ToString(),
                         qa_date = DateTime.Parse(item["DateTime_IN"].ToString()).ToString("yyyy-MM-dd", System.Globalization.CultureInfo.CreateSpecificCulture("en-EN")),
-                        CUST_NO = int.Parse(item["CUST_NO"].ToString()),
+                        CUST_NO = item["CUST_NO"].ToString(),
                         VENDOR_ID = item["VENDOR_ID"].ToString(),
                         CUST_NAME = item["NAME1"].ToString(),
                         ZGROUP = item["ZGROUP"].ToString(),

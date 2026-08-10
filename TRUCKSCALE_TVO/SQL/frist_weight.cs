@@ -478,7 +478,7 @@ namespace TRUCKSCALE_TVO.SQL
                             TRUCK2 = rw["TRUCK2"].ToString(),
                             CITY2 = rw["CITY2"].ToString(),
                             qa_date = DateTime.Parse(rw["QA_DATE"].ToString()).ToString("yyy-MM-dd", System.Globalization.CultureInfo.CreateSpecificCulture("en-EN")),
-                            CUST_NO = int.Parse(rw["CUST_NO"].ToString()),
+                            CUST_NO = rw["CUST_NO"].ToString(),
                             VENDOR_ID = rw["VENDOR_ID"].ToString(),
                             ZGROUP = rw["ZGROUP"].ToString(),
                             UOM = rw["UOM"].ToString(),
