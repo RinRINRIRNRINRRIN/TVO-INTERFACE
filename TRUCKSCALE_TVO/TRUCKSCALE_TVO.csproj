@@ -427,7 +427,6 @@
     <Compile Include="Models\WeightModel.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Service\CARQ.cs" />
     <Compile Include="Service\ETicket.cs" />
     <Compile Include="SqlServerTypes\Loader.cs" />
     <Compile Include="SQL\account.cs" />
