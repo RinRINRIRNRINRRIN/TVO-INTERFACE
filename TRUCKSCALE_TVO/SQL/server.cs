@@ -8,6 +8,8 @@ namespace TRUCKSCALE_TVO.SQL
 
         public static SqlConnection conLocal = new SqlConnection();
         public static SqlConnection conServer = new SqlConnection();
+
+        public static  string connectionStringLocal;
         public static string ERR { get; set; }
 
         #region Setting Local
@@ -70,7 +72,9 @@ namespace TRUCKSCALE_TVO.SQL
             {
                 Serilog.Log.Information($"Connecting to hostlocal : {_serverLocal} DATABASE : {_databaseLocal}");
                 conLocal = new SqlConnection($"Server={_serverLocal};Database={_databaseLocal};User Id={_userLocal};Password={_passLocal};Encrypt=False;TrustServerCertificate=False;");
+                connectionStringLocal = conLocal.ConnectionString;
                 conLocal.Open();
+                conLocal.Close();
                 Serilog.Log.Information("Connect database local success");
                 await Task.Delay(1000);
             }
