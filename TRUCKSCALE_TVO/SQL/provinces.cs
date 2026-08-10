@@ -1,32 +1,18 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace TRUCKSCALE_TVO.SQL
 {
     internal class provinces
     {
-
-
-         static SqlConnection con = server.conLocal;
-        static SqlDataAdapter da = new SqlDataAdapter();
-        static SqlCommand cmd = new SqlCommand();
-        static DataTable tb = new DataTable();
-        static string sql;
-
-
         /// <summary>
-        /// Keep error any
+        /// Keep error message
         /// </summary>
         public static string ERR { get; set; }
 
-
         /// <summary>
-        /// ดึงข้อมตัวอักษรย่อ
+        /// ดึงข้อมูลตัวอักษรย่อจังหวัด
         /// </summary>
         /// <param name="province">ชื่อจังหวัดเต็ม</param>
         /// <returns></returns>
@@ -35,25 +21,28 @@ namespace TRUCKSCALE_TVO.SQL
             string provinceShort = "";
             try
             {
-
-                sql = $"SELECT * FROM TSC_Province WHERE province_full = '{province}'";
-                da = new SqlDataAdapter(sql, con);
-                tb = new DataTable();
-                da.Fill(tb);
-                foreach (DataRow item in tb.Rows)
+                using (SqlConnection con = new SqlConnection(server.connectionStringLocal))
                 {
-                    provinceShort = item["province_short"].ToString();
-                    break;
+                    string sql = "SELECT TOP 1 province_short FROM TSC_Province WHERE province_full = @province";
+                    using (SqlCommand cmd = new SqlCommand(sql, con))
+                    {
+                        cmd.Parameters.Add(new SqlParameter("@province", (object)province?.Trim() ?? DBNull.Value));
+
+                        con.Open();
+                        object result = cmd.ExecuteScalar();
+                        if (result != null && result != DBNull.Value)
+                        {
+                            provinceShort = result.ToString();
+                        }
+                    }
                 }
             }
             catch (Exception ex)
             {
                 ERR = ex.Message;
-
                 return "";
             }
             return provinceShort;
         }
-
     }
 }

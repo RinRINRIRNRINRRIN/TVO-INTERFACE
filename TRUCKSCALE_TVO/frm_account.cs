@@ -13,7 +13,7 @@ namespace TRUCKSCALE_TVO
             InitializeComponent();
 
             #region CheckLevel
-            if (account.position == "GOD")
+            if (_account.position == "GOD")
             {
                 foreach (var LevelAccount in LevelAccountstr)
                 {
@@ -21,7 +21,7 @@ namespace TRUCKSCALE_TVO
                 }
                 cbbLevel.SelectedIndex = -1;
             }
-            else if (account.position == "SuperAdmin")
+            else if (_account.position == "SuperAdmin")
             {
                 foreach (var LevelAccount in LevelAccountstr1)
                 {
@@ -30,7 +30,7 @@ namespace TRUCKSCALE_TVO
                 cbbLevel.SelectedIndex = -1;
 
             }
-            else if (account.position == "Admin")
+            else if (_account.position == "Admin")
             {
                 foreach (var LevelAccount in LevelAccountstr2)
                 {
@@ -53,6 +53,8 @@ namespace TRUCKSCALE_TVO
 
         }
 
+
+        account _account = new account();
 
         private string[] LevelAccountstr = new[] { "SuperAdmin", "Admin", "Operator", "User" };
         private string[] LevelAccountstr1 = new[] { "Admin", "Operator", "User" };
@@ -90,7 +92,7 @@ namespace TRUCKSCALE_TVO
                 cbb_plant.Items.Add(i);
             }
 
-            dataGridView1.DataSource = account.SELECT();
+            dataGridView1.DataSource = _account.SELECT();
         }
 
         private void textBox_Password_KeyDown(object sender, KeyEventArgs e)
@@ -162,15 +164,15 @@ namespace TRUCKSCALE_TVO
                     }
                 }
 
-                if (account.INSERT(textBox_Username.Text, passhex, cbbLevel.Text, cbb_plant.Text, tb_station_id.Text))
+                if (_account.INSERT(textBox_Username.Text, passhex, cbbLevel.Text, cbb_plant.Text, tb_station_id.Text))
                 {
                     ClearFrom();
                     MessageBox.Show("เพิ่มข้อมูลผู้ใช้สำเร็จ");
-                    dataGridView1.DataSource = account.SELECT();
+                    dataGridView1.DataSource = _account.SELECT();
                 }
                 else
                 {
-                    MessageBox.Show($"เกิดข้อผิดผลาด {account.ERR}");
+                    MessageBox.Show($"เกิดข้อผิดผลาด {_account.ERR}");
                     return;
                 }
             }
@@ -193,15 +195,15 @@ namespace TRUCKSCALE_TVO
                 }
 
                 // อัพเดทข้อมูล
-                if (account.UPDATE(textBox_Username.Text, passhex, cbbLevel.Text, cbb_plant.Text, tb_station_id.Text, _usernameDGV))
+                if (_account.UPDATE(textBox_Username.Text, passhex, cbbLevel.Text, cbb_plant.Text, tb_station_id.Text, _usernameDGV))
                 {
                     ClearFrom();
                     MessageBox.Show("แก้ไขข้อมูลสำเร็จ");
-                    dataGridView1.DataSource = account.SELECT();
+                    dataGridView1.DataSource = _account.SELECT();
                 }
                 else
                 {
-                    MessageBox.Show($"เกิดข้อผิดผลาด {account.ERR}");
+                    MessageBox.Show($"เกิดข้อผิดผลาด {_account.ERR}");
                     return;
                 }
             }
@@ -225,10 +227,10 @@ namespace TRUCKSCALE_TVO
                         DialogResult dialog = MessageBox.Show("คุณต้องการลบข้อมูลผู้ใช้ออกจากระบบหรือไม่", "Question", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
                         if (dialog == DialogResult.Yes)
                         {
-                            if (account.DELETE(_user))
+                            if (_account.DELETE(_user))
                             {
                                 MessageBox.Show("ลบข้อมูลผู้ใช้สำเร็จ", "Success");
-                                dataGridView1.DataSource = account.SELECT();
+                                dataGridView1.DataSource = _account.SELECT();
                             }
                         }
                         break;
@@ -236,7 +238,7 @@ namespace TRUCKSCALE_TVO
 
                         _usernameDGV = dataGridView1.Rows[e.RowIndex].Cells["cl_name"].Value.ToString();
                         textBox_Username.Text = _usernameDGV;
-                        byte[] a = account.fromhex(dataGridView1.Rows[e.RowIndex].Cells["cl_password"].Value.ToString());
+                        byte[] a = _account.fromhex(dataGridView1.Rows[e.RowIndex].Cells["cl_password"].Value.ToString());
                         textBox_Password.Text = Encoding.ASCII.GetString(a);
                         cbb_plant.Text = dataGridView1.Rows[e.RowIndex].Cells["cl_plant"].Value.ToString();
                         cbbLevel.Text = dataGridView1.Rows[e.RowIndex].Cells["cl_level"].Value.ToString();

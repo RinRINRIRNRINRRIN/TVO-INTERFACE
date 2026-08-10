@@ -20,8 +20,6 @@ namespace TRUCKSCALE_TVO
 
         private async void frm_main_Load(object sender, EventArgs e)
         {
-            lblFullName.Text = account.fullname;
-            lblLevel.Text = account.position;
             lbl_Plant.Text = config._plant;
             lbl_staion.Text = config._station;
 
@@ -225,6 +223,12 @@ namespace TRUCKSCALE_TVO
         private void label1_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void ขอมลCARTYPEToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmCarType frmCarType = new frmCarType();
+            frmCarType.ShowDialog();
         }
     }
 }

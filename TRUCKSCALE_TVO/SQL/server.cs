@@ -10,6 +10,7 @@ namespace TRUCKSCALE_TVO.SQL
         public static SqlConnection conServer = new SqlConnection();
 
         public static  string connectionStringLocal;
+        public static  string connectionStringCenter;
         public static string ERR { get; set; }
 
         #region Setting Local
@@ -93,7 +94,9 @@ namespace TRUCKSCALE_TVO.SQL
             {
                 Serilog.Log.Information($"Connecting to hostserver : {_serverServer} DATABASE : {_databaseServer}");
                 conServer = new SqlConnection($"Server={_serverServer};Database={_databaseServer};User Id={_userServer};Password={_passServer};Encrypt=False;TrustServerCertificate=False;Connect Timeout=5;Command Timeout=10;");
+                connectionStringCenter = conServer.ConnectionString;
                 await conServer.OpenAsync();
+                conServer.Close();
                 Serilog.Log.Information("Connect database server success");
             }
             catch (System.Exception ex)

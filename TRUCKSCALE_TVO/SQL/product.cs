@@ -1,31 +1,35 @@
-﻿using System.Data;
+﻿using System;
+using System.Data;
 using System.Data.SqlClient;
 
 namespace TRUCKSCALE_TVO.SQL
 {
     internal class product
     {
-        static SqlConnection con = server.conLocal;
-        static SqlDataAdapter da = new SqlDataAdapter();
-        static SqlCommand cmd = new SqlCommand();
-        static DataTable tb = new DataTable();
-        static string sql;
-
         public static string ERR { get; set; }
 
-
         #region SELECT
+
         public static DataTable SELECT()
         {
+            DataTable tb = new DataTable();
             try
             {
-                sql = "SELECT ZGROUP,GROUP_NAME FROM TSC_Product_Group";
-                da = new SqlDataAdapter(sql, con);
-                tb = new DataTable();
-                da.Fill(tb);
+                using (SqlConnection con = new SqlConnection(server.connectionStringLocal))
+                {
+                    string sql = "SELECT ZGROUP, GROUP_NAME FROM TSC_Product_Group";
+                    using (SqlCommand cmd = new SqlCommand(sql, con))
+                    {
+                        using (SqlDataAdapter da = new SqlDataAdapter(cmd))
+                        {
+                            da.Fill(tb);
+                        }
+                    }
+                }
             }
-            catch (System.Exception)
+            catch (Exception ex)
             {
+                ERR = ex.Message;
                 return tb;
             }
             return tb;
@@ -33,131 +37,177 @@ namespace TRUCKSCALE_TVO.SQL
 
         public static string SearchProductNameByProductId(string productId)
         {
-            string ProductName = "";
+            string productName = "";
             try
             {
-                sql = $"SELECT * FROM TSC_Product_Group WHERE ZGROUP = '{productId}'";
-                da = new SqlDataAdapter(sql, con);
-                tb = new DataTable();
-                da.Fill(tb);
-                if (tb.Rows.Count == 0)
-                    return "";
-
-                foreach (DataRow rw in tb.Rows)
-                    ProductName = rw["GROUP_NAME"].ToString();
-
+                using (SqlConnection con = new SqlConnection(server.connectionStringLocal))
+                {
+                    string sql = "SELECT TOP 1 GROUP_NAME FROM TSC_Product_Group WHERE ZGROUP = @ZGROUP";
+                    using (SqlCommand cmd = new SqlCommand(sql, con))
+                    {
+                        cmd.Parameters.Add(new SqlParameter("@ZGROUP", (object)productId ?? DBNull.Value));
+                        con.Open();
+                        object result = cmd.ExecuteScalar();
+                        if (result != null && result != DBNull.Value)
+                        {
+                            productName = result.ToString();
+                        }
+                    }
+                }
             }
-            catch (System.Exception ex)
+            catch (Exception ex)
             {
                 ERR = ex.Message;
                 return "";
             }
-            return ProductName;
+            return productName;
         }
 
         public static string SearchProductIdByProductName(string productName)
         {
-            string Productid = "";
+            string productId = "";
             try
             {
-                sql = $"SELECT * FROM TSC_Product_Group WHERE GROUP_NAME = '{productName.Trim()}'";
-                da = new SqlDataAdapter(sql, con);
-                tb = new DataTable();
-                da.Fill(tb);
-                if (tb.Rows.Count == 0)
-                    return "";
-
-                foreach (DataRow rw in tb.Rows)
-                    Productid = rw["ZGROUP"].ToString();
+                using (SqlConnection con = new SqlConnection(server.connectionStringLocal))
+                {
+                    string sql = "SELECT TOP 1 ZGROUP FROM TSC_Product_Group WHERE GROUP_NAME = @GROUP_NAME";
+                    using (SqlCommand cmd = new SqlCommand(sql, con))
+                    {
+                        cmd.Parameters.Add(new SqlParameter("@GROUP_NAME", (object)productName?.Trim() ?? DBNull.Value));
+                        con.Open();
+                        object result = cmd.ExecuteScalar();
+                        if (result != null && result != DBNull.Value)
+                        {
+                            productId = result.ToString();
+                        }
+                    }
+                }
             }
-            catch (System.Exception ex)
+            catch (Exception ex)
             {
                 ERR = ex.Message;
                 return "";
             }
-            return Productid;
+            return productId;
         }
 
         public static DataTable SELECT_SEARCH(string zgroup)
         {
+            DataTable tb = new DataTable();
             try
             {
-                sql = $"SELECT ZGROUP,GROUP_NAME FROM TSC_Product_Group WHERE GROUP_NAME = '{zgroup.Trim()}'";
-                da = new SqlDataAdapter(sql, con);
-                tb = new DataTable();
-                da.Fill(tb);
+                using (SqlConnection con = new SqlConnection(server.connectionStringLocal))
+                {
+                    string sql = "SELECT ZGROUP, GROUP_NAME FROM TSC_Product_Group WHERE GROUP_NAME = @GROUP_NAME";
+                    using (SqlCommand cmd = new SqlCommand(sql, con))
+                    {
+                        cmd.Parameters.Add(new SqlParameter("@GROUP_NAME", (object)zgroup?.Trim() ?? DBNull.Value));
+                        using (SqlDataAdapter da = new SqlDataAdapter(cmd))
+                        {
+                            da.Fill(tb);
+                        }
+                    }
+                }
             }
-            catch (System.Exception)
+            catch (Exception ex)
             {
+                ERR = ex.Message;
                 return tb;
             }
             return tb;
         }
+
         #endregion
 
         #region INSERT
+
         public static bool INSERT(string ZGROUP, string GROUP_NAME)
         {
             try
             {
-                sql = "INSERT INTO TSC_Product_Group (ZGROUP,GROUP_NAME)VALUES(@ZGROUP,@GROUP_NAME)";
-                cmd = new SqlCommand(sql, con);
-                cmd.Parameters.Add(new SqlParameter("@ZGROUP", ZGROUP));
-                cmd.Parameters.Add(new SqlParameter("@GROUP_NAME", GROUP_NAME));
-                cmd.ExecuteNonQuery();
+                using (SqlConnection con = new SqlConnection(server.connectionStringLocal))
+                {
+                    string sql = "INSERT INTO TSC_Product_Group (ZGROUP, GROUP_NAME) VALUES (@ZGROUP, @GROUP_NAME)";
+                    using (SqlCommand cmd = new SqlCommand(sql, con))
+                    {
+                        cmd.Parameters.Add(new SqlParameter("@ZGROUP", (object)ZGROUP ?? DBNull.Value));
+                        cmd.Parameters.Add(new SqlParameter("@GROUP_NAME", (object)GROUP_NAME ?? DBNull.Value));
+
+                        con.Open();
+                        cmd.ExecuteNonQuery();
+                    }
+                }
             }
-            catch (System.Exception ex)
+            catch (Exception ex)
             {
                 ERR = ex.Message;
                 return false;
             }
             return true;
         }
+
         #endregion
 
         #region UPDATE
+
         public static bool UPDATE(string NEW_ZGROUP, string GROUP_NAME, string OLD_ZGROUP)
         {
             try
             {
-                sql = "UPDATE TSC_Product_Group" +
-                    " SET ZGROUP = @NEW_ZGROUP," +
-                    " GROUP_NAME = @GROUP_NAME" +
-                    " WHERE ZGROUP = @OLD_ZGROUP";
-                cmd = new SqlCommand(sql, con);
-                cmd.Parameters.Add(new SqlParameter("@NEW_ZGROUP", NEW_ZGROUP));
-                cmd.Parameters.Add(new SqlParameter("@GROUP_NAME", GROUP_NAME));
-                cmd.Parameters.Add(new SqlParameter("@OLD_ZGROUP", OLD_ZGROUP));
-                cmd.ExecuteNonQuery();
+                using (SqlConnection con = new SqlConnection(server.connectionStringLocal))
+                {
+                    string sql = @"UPDATE TSC_Product_Group 
+                                   SET ZGROUP = @NEW_ZGROUP, 
+                                       GROUP_NAME = @GROUP_NAME 
+                                   WHERE ZGROUP = @OLD_ZGROUP";
+
+                    using (SqlCommand cmd = new SqlCommand(sql, con))
+                    {
+                        cmd.Parameters.Add(new SqlParameter("@NEW_ZGROUP", (object)NEW_ZGROUP ?? DBNull.Value));
+                        cmd.Parameters.Add(new SqlParameter("@GROUP_NAME", (object)GROUP_NAME ?? DBNull.Value));
+                        cmd.Parameters.Add(new SqlParameter("@OLD_ZGROUP", (object)OLD_ZGROUP ?? DBNull.Value));
+
+                        con.Open();
+                        cmd.ExecuteNonQuery();
+                    }
+                }
             }
-            catch (System.Exception ex)
+            catch (Exception ex)
             {
                 ERR = ex.Message;
                 return false;
             }
             return true;
         }
+
         #endregion
 
         #region DELETE
+
         public static bool DELETE(string ZGROUP)
         {
             try
             {
-                sql = "DELETE FROM TSC_Product_Group WHERE ZGROUP = @ZGROUP";
-                cmd = new SqlCommand(sql, con);
-                cmd.Parameters.Add(new SqlParameter("@ZGROUP", ZGROUP));
-                cmd.ExecuteNonQuery();
+                using (SqlConnection con = new SqlConnection(server.connectionStringLocal))
+                {
+                    string sql = "DELETE FROM TSC_Product_Group WHERE ZGROUP = @ZGROUP";
+                    using (SqlCommand cmd = new SqlCommand(sql, con))
+                    {
+                        cmd.Parameters.Add(new SqlParameter("@ZGROUP", (object)ZGROUP ?? DBNull.Value));
+
+                        con.Open();
+                        cmd.ExecuteNonQuery();
+                    }
+                }
             }
-            catch (System.Exception ex)
+            catch (Exception ex)
             {
                 ERR = ex.Message;
                 return false;
             }
             return true;
         }
+
         #endregion
-
-
     }
 }

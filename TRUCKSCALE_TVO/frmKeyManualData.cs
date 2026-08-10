@@ -17,7 +17,7 @@ namespace TRUCKSCALE_TVO
 
         finish_weight finish_Weight = new finish_weight();
         frist_weight frist_Weight = new frist_weight();
-
+        customer_master customermaster = new customer_master();
 
         void DefineParameterWeight(string _queue_id, string _qa_no, string _qa_date, string _qplanning, string _licentHead, string _licenTail, string city1, string city2, string moveMentType, string carType, string _zsize, string note, string remard1, string remark2, int _qty, int flowTypeid, string zgroup, string group_name, string cust_name, string cust_no, string so, string _do, string uom, string vendor_id, string weightState, string _truck_type, string weightIn, string tranfer_no, string queue_no, string dateIn, string timeIn)
         {
@@ -269,7 +269,7 @@ namespace TRUCKSCALE_TVO
 
         private void cbbMoveMentType_DropDown(object sender, EventArgs e)
         {
-            DataTable tb = customer_master.SELECT();
+            DataTable tb = customermaster.SELECT();
             cbbIdCustomer.Items.Clear();
             foreach (DataRow rw in tb.Rows)
             {
@@ -279,7 +279,7 @@ namespace TRUCKSCALE_TVO
 
         private void cbbNameCustomer_DropDown(object sender, EventArgs e)
         {
-            DataTable tb = customer_master.SELECT();
+            DataTable tb = customermaster.SELECT();
             cbbNameCustomer.Items.Clear();
             foreach (DataRow rw in tb.Rows)
             {
@@ -309,12 +309,12 @@ namespace TRUCKSCALE_TVO
 
         private void cbbIdCustomer_SelectedIndexChanged(object sender, EventArgs e)
         {
-            cbbNameCustomer.Text = customer_master.SearchCustomerNameByCustomerId(cbbIdCustomer.Text);
+            cbbNameCustomer.Text = customermaster.SearchCustomerNameByCustomerId(cbbIdCustomer.Text);
         }
 
         private void cbbNameCustomer_SelectedIndexChanged(object sender, EventArgs e)
         {
-            cbbIdCustomer.Text = customer_master.SearchCustomerIdByCustomerName(cbbNameCustomer.Text);
+            cbbIdCustomer.Text = customermaster.SearchCustomerIdByCustomerName(cbbNameCustomer.Text);
         }
 
         private void cbbIdProduct_SelectedIndexChanged(object sender, EventArgs e)

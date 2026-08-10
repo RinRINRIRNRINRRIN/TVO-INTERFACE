@@ -12,31 +12,31 @@ namespace TRUCKSCALE_TVO
         }
 
         string customerNumber = null; // สำหรับเก็บค่าเมื่อต้องการแก้ไข
-
+        customer_master customermaster;
         void ClearFrom()
         {
             txtCustomerName.Clear();
             txtCustomerNumber.Clear();
             customerNumber = null;
-            dgvCustomer.DataSource = customer_master.SELECT();
+            dgvCustomer.DataSource = customermaster.SELECT();
         }
         private void frm_AddCut_Pro_Load(object sender, EventArgs e)
         {
             MaximizeBox = false;
             MinimizeBox = false;
-
-            dgvCustomer.DataSource = customer_master.SELECT();
+            customermaster = new customer_master();
+            dgvCustomer.DataSource = customermaster.SELECT();
         }
 
         private void tb_search_cus_TextChanged(object sender, EventArgs e)
         {
             if (txtSearch.Text != "")
             {
-                dgvCustomer.DataSource = customer_master.SELECT_SEARCH(txtSearch.Text);
+                dgvCustomer.DataSource = customermaster.SELECT_SEARCH(txtSearch.Text);
             }
             else
             {
-                dgvCustomer.DataSource = customer_master.SELECT();
+                dgvCustomer.DataSource = customermaster.SELECT();
             }
         }
 
@@ -64,9 +64,9 @@ namespace TRUCKSCALE_TVO
                     }
                 }
 
-                if (customer_master.INSERT(txtCustomerNumber.Text, txtCustomerName.Text))
+                if (customermaster.INSERT(txtCustomerNumber.Text, txtCustomerName.Text))
                 {
-                    dgvCustomer.DataSource = customer_master.SELECT();
+                    dgvCustomer.DataSource = customermaster.SELECT();
                     ClearFrom();
                     MessageBox.Show("บันทึกรายการสำเร็จ", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     return;
@@ -88,9 +88,9 @@ namespace TRUCKSCALE_TVO
                         }
                     }
                 }
-                if (customer_master.UPDATE(txtCustomerNumber.Text, txtCustomerName.Text, customerNumber))
+                if (customermaster.UPDATE(txtCustomerNumber.Text, txtCustomerName.Text, customerNumber))
                 {
-                    dgvCustomer.DataSource = customer_master.SELECT();
+                    dgvCustomer.DataSource = customermaster.SELECT();
                     ClearFrom();
                     MessageBox.Show("แก้ไขรายการสำเร็จ", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     return;
@@ -115,9 +115,9 @@ namespace TRUCKSCALE_TVO
                         DialogResult dialog = MessageBox.Show("คุณต้องการลบรายการออกหรือไม่", "Question", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
                         if (dialog == DialogResult.Yes)
                         {
-                            if (customer_master.DELETE(_cusNumber))
+                            if (customermaster.DELETE(_cusNumber))
                             {
-                                dgvCustomer.DataSource = customer_master.SELECT();
+                                dgvCustomer.DataSource = customermaster.SELECT();
                                 MessageBox.Show("ลบรายการสำเร็จ", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
                                 return;
                             }

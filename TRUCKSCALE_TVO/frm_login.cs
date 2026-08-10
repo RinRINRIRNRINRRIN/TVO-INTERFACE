@@ -18,6 +18,7 @@ namespace TRUCKSCALE_TVO
 
         }
 
+        account _account = new account();
 
         public async void Form_Login_Load(object sender, EventArgs e) // โชว์หน้าโปรแกรม
         {
@@ -81,12 +82,12 @@ namespace TRUCKSCALE_TVO
         {
             if (tb_id.Text != "" && tb_pass.Text != "")
             {
-                if (account.LOGIN(tb_id.Text, tb_pass.Text))
+                if (_account.LOGIN(tb_id.Text, tb_pass.Text))
                 {
                     frm_main Mainform = new frm_main();
 
                     // Check position
-                    switch (account.position)
+                    switch (_account.position)
                     {
                         case "User":
                             Mainform.Add_Cut_Pro_ToolStripMenuItem.Visible = false;
@@ -113,8 +114,8 @@ namespace TRUCKSCALE_TVO
                     }
 
                     // Define name,position,plant,station ID
-                    Mainform.lblLevel.Text = account.position;
-                    Mainform.lblFullName.Text = account.fullname;
+                    Mainform.lblLevel.Text = _account.position;
+                    Mainform.lblFullName.Text = _account.fullname;
                     Mainform.lbl_Plant.Text = config._plant;
                     Mainform.lbl_staion.Text = config._station;
 
@@ -141,8 +142,8 @@ namespace TRUCKSCALE_TVO
         {
             if (e.KeyCode == Keys.F9)
             {
-                account.fullname = "UserTest";
-                account.position = "SuperAdmin";
+                _account.fullname = "UserTest";
+                _account.position = "SuperAdmin";
 
                 frm_main frm_Main = new frm_main();
                 this.Hide();

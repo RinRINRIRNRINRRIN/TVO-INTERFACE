@@ -5,22 +5,24 @@ namespace TRUCKSCALE_TVO.SQL
 {
     internal class customer_master
     {
-        static SqlConnection con = server.conLocal;
-        static SqlDataAdapter da = new SqlDataAdapter();
-        static SqlCommand cmd = new SqlCommand();
-        static DataTable tb = new DataTable();
-        static string sql;
-        public static string ERR { get; set; }
+        public string ERR { get; set; }
 
         #region SELECT
-        public static DataTable SELECT()
+        public DataTable SELECT()
         {
+            DataTable tb = new DataTable();
             try
             {
-                sql = "SELECT CUSTOMER_NUMBER,NAME1 FROM TSC_Customer_Master";
-                da = new SqlDataAdapter(sql, con);
-                tb = new DataTable();
-                da.Fill(tb);
+                using (SqlConnection con = new SqlConnection(server.connectionStringLocal))
+                {
+                    string sql = "SELECT CUSTOMER_NUMBER,NAME1 FROM TSC_Customer_Master";
+                    using (SqlDataAdapter da = new SqlDataAdapter(sql, con))
+                    {
+                         tb = new DataTable();
+                        da.Fill(tb);
+                    }
+
+                }
             }
             catch (System.Exception)
             {
@@ -28,14 +30,22 @@ namespace TRUCKSCALE_TVO.SQL
             }
             return tb;
         }
-        public static DataTable SELECT_SEARCH(string customername)
+        public DataTable SELECT_SEARCH(string customername)
         {
+            DataTable tb = new DataTable();
             try
             {
-                sql = $"SELECT CUSTOMER_NUMBER,NAME1 FROM TSC_Customer_Master WHERE NAME1 = '{customername}'";
-                da = new SqlDataAdapter(sql, con);
-                tb = new DataTable();
-                da.Fill(tb);
+                using (SqlConnection con = new SqlConnection(server.connectionStringLocal))
+                {
+                    string sql = $"SELECT CUSTOMER_NUMBER,NAME1 FROM TSC_Customer_Master WHERE NAME1 = '{customername}'";
+                    using (SqlDataAdapter da = new SqlDataAdapter(sql, con))
+                    {
+
+                         tb = new DataTable();
+                        da.Fill(tb);
+                    }
+
+                }
             }
             catch (System.Exception)
             {
@@ -45,20 +55,26 @@ namespace TRUCKSCALE_TVO.SQL
         }
 
 
-        public static string SearchCustomerNameByCustomerId(string CustomerId)
+        public string SearchCustomerNameByCustomerId(string CustomerId)
         {
             string Customername = "";
             try
             {
-                sql = $"SELECT * FROM TSC_Customer_Master WHERE CUSTOMER_NUMBER = '{CustomerId}'";
-                da = new SqlDataAdapter(sql, con);
-                tb = new DataTable();
-                da.Fill(tb);
-                if (tb.Rows.Count == 0)
-                    return "";
+                using (SqlConnection con = new SqlConnection(server.connectionStringLocal))
+                {
 
-                foreach (DataRow rw in tb.Rows)
-                    Customername = rw["NAME1"].ToString();
+                    string sql = $"SELECT * FROM TSC_Customer_Master WHERE CUSTOMER_NUMBER = '{CustomerId}'";
+                    using (SqlDataAdapter da = new SqlDataAdapter(sql, con))
+                    {
+                        DataTable tb = new DataTable();
+                        da.Fill(tb);
+                        if (tb.Rows.Count == 0)
+                            return "";
+
+                        foreach (DataRow rw in tb.Rows)
+                            Customername = rw["NAME1"].ToString();
+                    }
+                }
 
             }
             catch (System.Exception ex)
@@ -69,20 +85,25 @@ namespace TRUCKSCALE_TVO.SQL
             return Customername;
         }
 
-        public static string SearchCustomerIdByCustomerName(string CustomerName)
+        public string SearchCustomerIdByCustomerName(string CustomerName)
         {
             string CustomerId = "";
             try
             {
-                sql = $"SELECT * FROM TSC_Customer_Master WHERE NAME1 = '{CustomerName}'";
-                da = new SqlDataAdapter(sql, con);
-                tb = new DataTable();
-                da.Fill(tb);
-                if (tb.Rows.Count == 0)
-                    return "";
+                using (SqlConnection con = new SqlConnection(server.connectionStringLocal))
+                {
+                    string sql = $"SELECT * FROM TSC_Customer_Master WHERE NAME1 = '{CustomerName}'";
+                    using (SqlDataAdapter da = new SqlDataAdapter(sql, con))
+                    {
+                        DataTable tb = new DataTable();
+                        da.Fill(tb);
+                        if (tb.Rows.Count == 0)
+                            return "";
 
-                foreach (DataRow rw in tb.Rows)
-                    CustomerId = rw["CUSTOMER_NUMBER"].ToString();
+                        foreach (DataRow rw in tb.Rows)
+                            CustomerId = rw["CUSTOMER_NUMBER"].ToString();
+                    }
+                }
             }
             catch (System.Exception ex)
             {
@@ -95,15 +116,22 @@ namespace TRUCKSCALE_TVO.SQL
         #endregion
 
         #region INSERT
-        public static bool INSERT(string CUSTOMER_NUMBER, string NAME1)
+        public bool INSERT(string CUSTOMER_NUMBER, string NAME1)
         {
             try
             {
-                sql = "INSERT INTO TSC_Customer_Master (CUSTOMER_NUMBER,NAME1)VALUES(@CUSTOMER_NUMBER,@NAME1)";
-                cmd = new SqlCommand(sql, con);
-                cmd.Parameters.Add(new SqlParameter("@CUSTOMER_NUMBER", CUSTOMER_NUMBER));
-                cmd.Parameters.Add(new SqlParameter("@NAME1", NAME1));
-                cmd.ExecuteNonQuery();
+                using (SqlConnection con = new SqlConnection(server.connectionStringLocal))
+                {
+                    con.Open();
+
+                    string sql = "INSERT INTO TSC_Customer_Master (CUSTOMER_NUMBER,NAME1)VALUES(@CUSTOMER_NUMBER,@NAME1)";
+                    using (SqlCommand cmd = new SqlCommand(sql, con))
+                    {
+                        cmd.Parameters.Add(new SqlParameter("@CUSTOMER_NUMBER", CUSTOMER_NUMBER));
+                        cmd.Parameters.Add(new SqlParameter("@NAME1", NAME1));
+                        cmd.ExecuteNonQuery();
+                    }
+                }
             }
             catch (System.Exception ex)
             {
@@ -116,19 +144,26 @@ namespace TRUCKSCALE_TVO.SQL
 
 
         #region UPDATE
-        public static bool UPDATE(string NEW_CUSTOMER_NUMBER, string NAME1, string OLD_CUSTOMER_NUMBER)
+        public bool UPDATE(string NEW_CUSTOMER_NUMBER, string NAME1, string OLD_CUSTOMER_NUMBER)
         {
             try
             {
-                sql = "UPDATE TSC_Customer_Master " +
-                    " SET CUSTOMER_NUMBER = @NEW_CUSTOMER_NUMBER," +
-                    " NAME1 = @NAME1" +
-                    " WHERE CUSTOMER_NUMBER = @OLD_CUSTOMER_NUMBER";
-                cmd = new SqlCommand(sql, con);
-                cmd.Parameters.Add(new SqlParameter("@NEW_CUSTOMER_NUMBER", NEW_CUSTOMER_NUMBER));
-                cmd.Parameters.Add(new SqlParameter("@NAME1", NAME1));
-                cmd.Parameters.Add(new SqlParameter("@OLD_CUSTOMER_NUMBER", OLD_CUSTOMER_NUMBER));
-                cmd.ExecuteNonQuery();
+                using (SqlConnection con = new SqlConnection(server.connectionStringLocal))
+                {
+                    con.Open();
+
+                    string sql = "UPDATE TSC_Customer_Master " +
+                       " SET CUSTOMER_NUMBER = @NEW_CUSTOMER_NUMBER," +
+                       " NAME1 = @NAME1" +
+                       " WHERE CUSTOMER_NUMBER = @OLD_CUSTOMER_NUMBER";
+                    using (SqlCommand cmd = new SqlCommand(sql, con))
+                    {
+                        cmd.Parameters.Add(new SqlParameter("@NEW_CUSTOMER_NUMBER", NEW_CUSTOMER_NUMBER));
+                        cmd.Parameters.Add(new SqlParameter("@NAME1", NAME1));
+                        cmd.Parameters.Add(new SqlParameter("@OLD_CUSTOMER_NUMBER", OLD_CUSTOMER_NUMBER));
+                        cmd.ExecuteNonQuery();
+                    }
+                }
             }
             catch (System.Exception ex)
             {
@@ -141,14 +176,21 @@ namespace TRUCKSCALE_TVO.SQL
 
 
         #region DELETE
-        public static bool DELETE(string CUSTOMER_NUMBER)
+        public bool DELETE(string CUSTOMER_NUMBER)
         {
             try
             {
-                sql = "DELETE FROM TSC_Customer_Master WHERE CUSTOMER_NUMBER = @CUSTOMER_NUMBER";
-                cmd = new SqlCommand(sql, con);
-                cmd.Parameters.Add(new SqlParameter("@CUSTOMER_NUMBER", CUSTOMER_NUMBER));
-                cmd.ExecuteNonQuery();
+                using (SqlConnection con = new SqlConnection(server.connectionStringLocal))
+                {
+                    con.Open();
+
+                    string sql = "DELETE FROM TSC_Customer_Master WHERE CUSTOMER_NUMBER = @CUSTOMER_NUMBER";
+                    using (SqlCommand cmd = new SqlCommand(sql, con))
+                    {
+                        cmd.Parameters.Add(new SqlParameter("@CUSTOMER_NUMBER", CUSTOMER_NUMBER));
+                        cmd.ExecuteNonQuery();
+                    }
+                }
             }
             catch (System.Exception ex)
             {

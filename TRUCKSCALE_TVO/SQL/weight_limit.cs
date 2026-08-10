@@ -1,16 +1,11 @@
-﻿using System.Data;
+﻿using System;
+using System.Data;
 using System.Data.SqlClient;
 
 namespace TRUCKSCALE_TVO.SQL
 {
     internal class weight_limit
     {
-        static SqlConnection con = server.conLocal;
-        static SqlDataAdapter da = new SqlDataAdapter();
-        static SqlCommand cmd = new SqlCommand();
-        static DataTable tb = new DataTable();
-        static string sql;
-
         public static string ERR { get; set; }
 
         #region SELECT
@@ -21,31 +16,28 @@ namespace TRUCKSCALE_TVO.SQL
         /// <returns></returns>
         public static DataTable SELECT()
         {
+            DataTable tb = new DataTable();
             try
             {
-                sql = "SELECT * FROM TSC_Weight_Limit";
-                da = new SqlDataAdapter(sql, con);
-                tb = new DataTable();
-                da.Fill(tb);
+                using (SqlConnection con = new SqlConnection(server.connectionStringLocal))
+                {
+                    string sql = "SELECT * FROM TSC_Weight_Limit";
+                    using (SqlCommand cmd = new SqlCommand(sql, con))
+                    {
+                        using (SqlDataAdapter da = new SqlDataAdapter(cmd))
+                        {
+                            da.Fill(tb);
+                        }
+                    }
+                }
             }
-            catch (System.Exception)
+            catch (Exception ex)
             {
+                ERR = ex.Message;
                 return tb;
             }
             return tb;
         }
-        #endregion
-
-        #region INSERT
-
-        #endregion
-
-
-        #region UPDATE
-
-        #endregion
-
-        #region DELETE
 
         #endregion
     }
