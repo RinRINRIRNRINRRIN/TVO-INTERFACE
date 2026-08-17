@@ -1,4 +1,5 @@
 ﻿using DocumentFormat.OpenXml.EMMA;
+using Microsoft.Reporting.Map.WebForms.BingMaps;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using Serilog;
@@ -31,7 +32,12 @@ namespace TRUCKSCALE_TVO
             // กำหนดค่า SAP 4 Hana 
             this.SapUser = ConfigurationManager.AppSettings["SAP_USER"];
             this.SapPass = ConfigurationManager.AppSettings["SAP_PASS"];
-            this.SapUrl = ConfigurationManager.AppSettings["SAP_PRD_URL"];
+
+            // 1. ดึงสถานะ SAP_STATE มาก่อน (ถ้าไม่มีค่า ให้ default เป็น "UAT")
+            this.SapState = ConfigurationManager.AppSettings["SAP_STATE"] ?? "UAT";
+
+            // 2. เลือกดึง URL ตามค่า SapState โดยใช้ Ternary Operator
+            this.SapUrl = ConfigurationManager.AppSettings[this.SapState == "PRD" ? "SAP_PRD_URL" : "SAP_UAT_URL"];
         }
 
         /// <summary>
@@ -50,6 +56,7 @@ namespace TRUCKSCALE_TVO
         private string SapUser { get; set; } = "";
         private string SapPass { get; set; } = "";
         private string SapUrl { get; set; } = "";
+        private string SapState { get; set; } = "";
 
         private Sap4Hana sap4Hana;
 
@@ -82,7 +89,9 @@ namespace TRUCKSCALE_TVO
         /// <param name="state">Frist,Second</param>
         void SendDataToSap()
         {
-
+            Log.Information("======================================== Send data to sap");
+            Log.Information($"State : {SapState}");
+            Log.Information($"URL : {SapUrl}");
             string BAGUOM = "";
             decimal BAGQTY = 0;
             if (_weightModel.UOM == "BAG")
@@ -97,13 +106,21 @@ namespace TRUCKSCALE_TVO
             // เช็คก่อนว่าจะต้องส่งข้อมูลไปที่ SAP ไหม 
             CarTypeSql carTypeSql = new CarTypeSql();
             CarTypeModel carTypeModel = carTypeSql.getTypeByCarTypeId(_weightModel.CAR_TYPE_ID);
-            if(carTypeModel != null && carTypeModel.SendSap == 1)
+            if(carTypeModel != null && carTypeModel.SendSap == 1) // ส่ง sap
             {
                 JObject jsonObject;
+                jsonObject = JObject.FromObject(_weightModel);  // log ข้อมูลดู
+                Log.Information("After convert : " + jsonObject); 
+
+                if (jsonObject == null) // เช็คว่าหลังจาก convert ค่าแล้วข้อมูลมีหรือไม่
+                {
+                    MessageBox.Show($"เกิดข้อผิดผลาดในการ convert ข้อมูลก่อนส่งไปหา SAP", "ส่งข้อมูล SAP ไม่สำเร็จ", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return ;
+                }
+
                 switch (_weightModel.WeightState)
                 {
                     case "FIRST":
-                        jsonObject = JObject.FromObject(_weightModel);
                         // ส่งข้อมูลไปที่ SAP
                         if (sap4Hana.PostToSap(jsonObject))
                         {
@@ -111,7 +128,7 @@ namespace TRUCKSCALE_TVO
                             MessageBox.Show($"ส่งข้อมูลสำเเร็จ \nReponse Exmessage: {sap4Hana.Response}", "ส่งข้อมูล SAP สำเร็จ", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         }
                         else
-                            MessageBox.Show($"ส่งข้อมูลไม่สำเเร็จ กรุณาลองใหม่อีกครั้งที่หน้าเมนูส่งข้อมูล SAP \nReponse Exmessage: {sap4Hana.Response}", "ส่งข้อมูล SAP สำเร็จ", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            MessageBox.Show($"ส่งข้อมูลไม่สำเเร็จ กรุณาลองใหม่อีกครั้งที่หน้าเมนูส่งข้อมูล SAP \nReponse Exmessage: {sap4Hana.Response}", "ส่งข้อมูล SAP ไม่สำเร็จ", MessageBoxButtons.OK, MessageBoxIcon.Warning);
 
                         break;
                     case "SECOND":
@@ -123,7 +140,7 @@ namespace TRUCKSCALE_TVO
                             MessageBox.Show($"ส่งข้อมูลสำเเร็จ \nReponse Exmessage: {sap4Hana.Response}", "ส่งข้อมูล SAP สำเร็จ", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         }
                         else
-                            MessageBox.Show($"ส่งข้อมูลไม่สำเเร็จ กรุณาลองใหม่อีกครั้งที่หน้าเมนูส่งข้อมูล SAP \nReponse Exmessage: {sap4Hana.Response}", "ส่งข้อมูล SAP สำเร็จ", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            MessageBox.Show($"ส่งข้อมูลไม่สำเเร็จ กรุณาลองใหม่อีกครั้งที่หน้าเมนูส่งข้อมูล SAP \nReponse Exmessage: {sap4Hana.Response}", "ส่งข้อมูล SAP ไม่สำเร็จ", MessageBoxButtons.OK, MessageBoxIcon.Warning);
 
                         break;
                 }
