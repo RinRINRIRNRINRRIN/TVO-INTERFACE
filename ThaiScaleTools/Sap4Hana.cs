@@ -35,12 +35,7 @@ namespace ThaiScaleTools
         {
             bool isSuccess = false;
             try
-            {
-                if(objectModel != null)
-                {
-                    Response = "ไม่พบข้อมูลที่ต้องการส่งไปที่ SAP";
-                    return false;
-                }
+            {  
                 // 2. กำหนด Web Reference ของ SAP เหมือนเดิม
                 var client = new TRUCKSCALE.ZWSSP_WEIGHT_TRIGGER();
                 client.Url = this.Url;
