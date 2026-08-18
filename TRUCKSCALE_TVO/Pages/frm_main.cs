@@ -1,10 +1,12 @@
-﻿using Serilog;
+﻿using DocumentFormat.OpenXml.Office.PowerPoint.Y2021.M06.Main;
+using Serilog;
 using System;
 using System.Configuration;
 using System.Net.NetworkInformation;
 using System.Windows.Forms;
 using TRUCKSCALE_TVO.functions;
 using TRUCKSCALE_TVO.Models;
+using TRUCKSCALE_TVO.Page.K72;
 using TRUCKSCALE_TVO.SQL;
 
 namespace TRUCKSCALE_TVO
@@ -16,7 +18,12 @@ namespace TRUCKSCALE_TVO
             InitializeComponent();
             panel1.Location = new System.Drawing.Point(7, 38);
             webView21.Location = new System.Drawing.Point(7, 38);
+
+            PROGRAM_TYPE = ConfigurationManager.AppSettings["PROGRAM_TYPE"];
+
+            this.Text ="โปรแกรมเครื่องชั่งรถบรรทุก " + PROGRAM_TYPE;
         }
+        private string PROGRAM_TYPE { get; set; }
 
         private async void frm_main_Load(object sender, EventArgs e)
         {
@@ -69,8 +76,7 @@ namespace TRUCKSCALE_TVO
 
         private void Setting_ToolStripMenuItem_Click(object sender, EventArgs e) // ปุ่ม Menu ตั้งค่า Setting
         {
-            frm_setting SettingForm = new frm_setting();
-            SettingForm.ShowDialog();
+          
         }
 
 
@@ -229,6 +235,30 @@ namespace TRUCKSCALE_TVO
         {
             frmCarType frmCarType = new frmCarType();
             frmCarType.ShowDialog();
+        }
+
+        private void ระบบToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frm_setting SettingForm = new frm_setting();
+            this.Hide();
+            SettingForm.ShowDialog();
+            this.Show();
+        }
+
+        private void pLCToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            // เช็คว่าโปรแกรมที่ผู้ใช้ ใช้งานอยู่มีสิทธิเข้าถึง PLC หรือไม่
+            if(PROGRAM_TYPE == "FIREBANK")
+            {
+                MessageBox.Show("ฟังชั่นนี้รองรับเฉพาะประเภทโปรแกรม K72 หรือ W4 เท่านั้น \n\n" +
+                    $"ประเภทโปรแกรมปัจจุบัน : {PROGRAM_TYPE}", "ฟังชั่นไม่รองรับ", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            frmPLC frmPLC = new frmPLC();
+            this.Hide();
+            frmPLC.ShowDialog();
+            this.Show();
         }
     }
 }

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -20,6 +21,9 @@ namespace TRUCKSCALE_TVO
             int y = (this.Height - gbQA_NO.Height) / 2;
             gbQA_NO.Location = new System.Drawing.Point(x, y);
             dateTimePicker1.Value = DateTime.Now;
+
+            sslMethod.Text = ConfigurationManager.AppSettings["ETICKET_METHOD_WEIGHT"];
+            sslEndpoint.Text = ConfigurationManager.AppSettings["CARQ_URL"];
         }
 
         ETicket eTicket = new ETicket();

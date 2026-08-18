@@ -25,6 +25,7 @@ namespace TRUCKSCALE_TVO
         public SerialPort _serialport_PLC;
         private string sap_state = "";
 
+        private string program_type = "";
 
         private void frm_setting_Load(object sender, EventArgs e)
         {
@@ -36,6 +37,14 @@ namespace TRUCKSCALE_TVO
             comboBox_COMSCALE.SelectedIndex = 0;
             comboBox_COMSCALE_BAUDRATE.Items.Add(scale.BAUDRATE_SCALE);
             comboBox_COMSCALE_BAUDRATE.SelectedIndex = 0;
+
+            // ดึงค่า PLC comport มาแสดง
+            cbbPlc.Items.Add(ConfigurationManager.AppSettings["PLC_ComPort"]);
+            cbbPlc.SelectedIndex = 0;
+
+            cbbPlcBaudRate.Items.Add(ConfigurationManager.AppSettings["PLC_BaudRate"]);
+            cbbPlcBaudRate.SelectedIndex = 0;
+
 
 
             // ดึงค่า station ID and plant
@@ -65,7 +74,25 @@ namespace TRUCKSCALE_TVO
             txtCarQUser.Text = ConfigurationManager.AppSettings["CARQ_USER"];
             txtCarQPass.Text = ConfigurationManager.AppSettings["CARQ_PASS"];
             // ดึงค่า Eticket
-           txtEticketWeightMethod.Text = ConfigurationManager.AppSettings["ETICKET_METHOD_WEIGHT"];
+            txtEticketWeightMethod.Text = ConfigurationManager.AppSettings["ETICKET_METHOD_WEIGHT"];
+            // program type
+            program_type = ConfigurationManager.AppSettings["PROGRAM_TYPE"];
+            switch (program_type)
+            {
+                case "W4":
+                    rdbProgramTypeW4.Checked = true;
+                    break;
+                case "K72":
+                    rdbProgramTypeK72.Checked = true;
+                    break;
+                case "FIREBANK":
+                    rdbProgramTypeFireBank.Checked = true;
+                    break;
+            }
+            // เลือกเครื่องชั่ง
+            cbbScaleName.Items.Clear();
+            cbbScaleName.Items.Add(ConfigurationManager.AppSettings["SCALE"]);
+            cbbScaleName.SelectedIndex = 0;
         }
 
         private void button_Cancel_Setting_Click(object sender, EventArgs e)
@@ -123,73 +150,7 @@ namespace TRUCKSCALE_TVO
             }
         }
 
-        private void button1_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                switch (button1.Text)
-                {
-                    case "Test":
-                        serialPort1.PortName = comboBox_COMSCALE.Text;
-                        serialPort1.BaudRate = int.Parse(comboBox_COMSCALE_BAUDRATE.Text);
-                        serialPort1.Open();
-                        button1.Text = "Cancel";
-                        break;
-                    case "Cancel":
-                        serialPort1.Close();
-                        button1.Text = "Test";
-                        break;
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.Message, "Comport", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
-
-        private void serialPort1_DataReceived(object sender, SerialDataReceivedEventArgs e)
-        {
-            try
-            {
-                int a = serialPort1.BytesToRead;
-                byte[] data = new byte[a];
-                serialPort1.Read(data, 0, data.Length);
-                buffer.AddRange(data);
-                while (buffer.Count >= 17)
-                {
-                    if (buffer[0] == 0x02 && buffer[16] == 0x0d)
-                    {
-                        byte[] b = buffer.Take(17).ToArray();
-                        buffer.RemoveRange(0, 17);
-                        string c = Encoding.ASCII.GetString(b);
-                        BeginInvoke(new MethodInvoker(delegate ()
-                        {
-                            label6.Text = c;
-                        }));
-                        string cc = c.Substring(4, 8).Trim();
-                        int bb = 0;
-                        bool cd = int.TryParse(cc, out bb);
-                        if (cd)
-                        {
-                            BeginInvoke(new MethodInvoker(delegate ()
-                            {
-                                label1.Text = bb.ToString();
-                            }));
-                        }
-                    }
-                    else
-                    {
-                        buffer.RemoveAt(0);
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                Log.Error(ex.Message);
-                Console.WriteLine(buffer.Count);
-            }
-        }
-
+    
         private void SelectUseEndpoint(object sender, EventArgs e)
         {
             RadioButton rb = sender as RadioButton;
@@ -238,11 +199,16 @@ namespace TRUCKSCALE_TVO
 
             //------------ Save Comport SCALE  ------------- 
             Configuration Config1 = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
+            Config1.AppSettings.Settings["SCALE"].Value = cbbScaleName.Text;
             Config1.AppSettings.Settings["COM_SCALE"].Value = comboBox_COMSCALE.Text;
             Config1.AppSettings.Settings["BAUDRATE_SCALE"].Value = comboBox_COMSCALE_BAUDRATE.Text;
             Config1.AppSettings.Settings["SYSTEM_STATION"].Value = txtStataionID.Text;
             Config1.AppSettings.Settings["SYSTEM_PLANT"].Value = txtPlantID.Text;
             Config1.AppSettings.Settings["WEB_VIEW_SHOW"].Value = cbUseWeb.Checked.ToString().ToLower();
+
+            //------------ Save Comport PLC  ------------- 
+            Config1.AppSettings.Settings["PLC_ComPort"].Value = cbbPlc.Text;
+            Config1.AppSettings.Settings["PLC_BaudRate"].Value = cbbPlcBaudRate.Text;
 
 
             //------------ Save SAP  -------------
@@ -259,9 +225,35 @@ namespace TRUCKSCALE_TVO
             Config1.AppSettings.Settings["CARQ_METHOD_LOGIN"].Value = txtCarQLoginMethod.Text;
             Config1.AppSettings.Settings["CARQ_USER"].Value = txtCarQUser.Text;
             Config1.AppSettings.Settings["CARQ_PASS"].Value = txtCarQPass.Text;
+
+            // program_type
+            Config1.AppSettings.Settings["PROGRAM_TYPE"].Value = program_type;
+
+
             Config1.Save(ConfigurationSaveMode.Modified);
             MessageBox.Show("บันทึกการตั้งค่าสำเร็จ โปรแกรมจะกรุณาเปิดใหม่อีกครั้ง", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
             Application.Exit();
+        }
+
+        private void cbbScaleName_DropDown(object sender, EventArgs e)
+        {
+            cbbScaleName.Items.Clear();
+            foreach (var item in scale.ScalWgh)
+            {
+                cbbScaleName.Items.Add(item.Trim());
+            }
+        }
+
+        private void SELECT_PROGRAMTYPE(object sender, EventArgs e)
+        {
+            RadioButton rd = sender as RadioButton; 
+            if(rd.Checked)
+                program_type = rd.Text;
+        }
+
+        private void gbSCALE_Enter(object sender, EventArgs e)
+        {
+
         }
     }
 }

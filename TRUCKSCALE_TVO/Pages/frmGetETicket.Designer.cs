@@ -71,12 +71,21 @@
             this.lblQA_NO = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
             this.pgbLoad = new System.Windows.Forms.ProgressBar();
+            this.statusStrip1 = new System.Windows.Forms.StatusStrip();
+            this.toolStripStatusLabel2 = new System.Windows.Forms.ToolStripStatusLabel();
+            this.sslEndpoint = new System.Windows.Forms.ToolStripStatusLabel();
+            this.toolStripStatusLabel1 = new System.Windows.Forms.ToolStripStatusLabel();
+            this.sslMethod = new System.Windows.Forms.ToolStripStatusLabel();
+            this.label43 = new System.Windows.Forms.Label();
+            this.panel2 = new System.Windows.Forms.Panel();
             this.gbQrID.SuspendLayout();
             this.gbLicenseHead.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvTruck1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.gbQA_NO.SuspendLayout();
             this.panel1.SuspendLayout();
+            this.statusStrip1.SuspendLayout();
+            this.panel2.SuspendLayout();
             this.SuspendLayout();
             // 
             // radioButton1
@@ -396,7 +405,7 @@
             // label9
             // 
             this.label9.AutoSize = true;
-            this.label9.Location = new System.Drawing.Point(677, 18);
+            this.label9.Location = new System.Drawing.Point(179, 7);
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(314, 21);
             this.label9.TabIndex = 14;
@@ -405,7 +414,7 @@
             // label8
             // 
             this.label8.AutoSize = true;
-            this.label8.Location = new System.Drawing.Point(517, 46);
+            this.label8.Location = new System.Drawing.Point(19, 35);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(160, 21);
             this.label8.TabIndex = 12;
@@ -416,7 +425,7 @@
             this.cbbWeightProcess.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbbWeightProcess.FormattingEnabled = true;
             this.cbbWeightProcess.ImeMode = System.Windows.Forms.ImeMode.Alpha;
-            this.cbbWeightProcess.Location = new System.Drawing.Point(681, 44);
+            this.cbbWeightProcess.Location = new System.Drawing.Point(183, 33);
             this.cbbWeightProcess.Name = "cbbWeightProcess";
             this.cbbWeightProcess.Size = new System.Drawing.Size(345, 29);
             this.cbbWeightProcess.TabIndex = 13;
@@ -432,7 +441,7 @@
             this.gbQA_NO.Controls.Add(this.dateTimePicker1);
             this.gbQA_NO.Controls.Add(this.lblQA_NO);
             this.gbQA_NO.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.gbQA_NO.Location = new System.Drawing.Point(202, 4);
+            this.gbQA_NO.Location = new System.Drawing.Point(12, 20);
             this.gbQA_NO.Name = "gbQA_NO";
             this.gbQA_NO.Size = new System.Drawing.Size(376, 296);
             this.gbQA_NO.TabIndex = 15;
@@ -530,18 +539,79 @@
             this.pgbLoad.TabIndex = 14;
             this.pgbLoad.Visible = false;
             // 
+            // statusStrip1
+            // 
+            this.statusStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.toolStripStatusLabel2,
+            this.sslEndpoint,
+            this.toolStripStatusLabel1,
+            this.sslMethod});
+            this.statusStrip1.Location = new System.Drawing.Point(0, 594);
+            this.statusStrip1.Name = "statusStrip1";
+            this.statusStrip1.Size = new System.Drawing.Size(1046, 22);
+            this.statusStrip1.TabIndex = 17;
+            this.statusStrip1.Text = "statusStrip1";
+            // 
+            // toolStripStatusLabel2
+            // 
+            this.toolStripStatusLabel2.BackColor = System.Drawing.Color.LightGray;
+            this.toolStripStatusLabel2.Name = "toolStripStatusLabel2";
+            this.toolStripStatusLabel2.Size = new System.Drawing.Size(64, 17);
+            this.toolStripStatusLabel2.Text = "EndPoint : ";
+            // 
+            // sslEndpoint
+            // 
+            this.sslEndpoint.Name = "sslEndpoint";
+            this.sslEndpoint.Size = new System.Drawing.Size(118, 17);
+            this.sslEndpoint.Text = "toolStripStatusLabel3";
+            // 
+            // toolStripStatusLabel1
+            // 
+            this.toolStripStatusLabel1.BackColor = System.Drawing.Color.LightGray;
+            this.toolStripStatusLabel1.Name = "toolStripStatusLabel1";
+            this.toolStripStatusLabel1.Size = new System.Drawing.Size(55, 17);
+            this.toolStripStatusLabel1.Text = "Method :";
+            // 
+            // sslMethod
+            // 
+            this.sslMethod.Name = "sslMethod";
+            this.sslMethod.Size = new System.Drawing.Size(62, 17);
+            this.sslMethod.Text = "sslMethod";
+            // 
+            // label43
+            // 
+            this.label43.AutoSize = true;
+            this.label43.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label43.ForeColor = System.Drawing.Color.Red;
+            this.label43.Location = new System.Drawing.Point(180, 68);
+            this.label43.Name = "label43";
+            this.label43.Size = new System.Drawing.Size(264, 17);
+            this.label43.TabIndex = 40;
+            this.label43.Text = "รายการเหล่านี้จะถูกชั่งโดยไม่ผ่าน PLC เท่านั้น";
+            // 
+            // panel2
+            // 
+            this.panel2.Controls.Add(this.label43);
+            this.panel2.Controls.Add(this.label9);
+            this.panel2.Controls.Add(this.label8);
+            this.panel2.Controls.Add(this.cbbWeightProcess);
+            this.panel2.Location = new System.Drawing.Point(498, 11);
+            this.panel2.Name = "panel2";
+            this.panel2.Size = new System.Drawing.Size(533, 99);
+            this.panel2.TabIndex = 41;
+            this.panel2.Visible = false;
+            // 
             // frmGetETicket
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 21F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.ClientSize = new System.Drawing.Size(1046, 586);
+            this.ClientSize = new System.Drawing.Size(1046, 616);
+            this.Controls.Add(this.panel2);
+            this.Controls.Add(this.statusStrip1);
             this.Controls.Add(this.gbQA_NO);
             this.Controls.Add(this.panel1);
-            this.Controls.Add(this.label9);
-            this.Controls.Add(this.label8);
-            this.Controls.Add(this.cbbWeightProcess);
             this.Controls.Add(this.pictureBox1);
             this.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
@@ -562,6 +632,10 @@
             this.gbQA_NO.PerformLayout();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
+            this.statusStrip1.ResumeLayout(false);
+            this.statusStrip1.PerformLayout();
+            this.panel2.ResumeLayout(false);
+            this.panel2.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -610,5 +684,12 @@
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.ImageList imageList1;
         private System.Windows.Forms.ProgressBar pgbLoad;
+        private System.Windows.Forms.StatusStrip statusStrip1;
+        private System.Windows.Forms.ToolStripStatusLabel toolStripStatusLabel2;
+        private System.Windows.Forms.ToolStripStatusLabel sslEndpoint;
+        private System.Windows.Forms.ToolStripStatusLabel toolStripStatusLabel1;
+        private System.Windows.Forms.ToolStripStatusLabel sslMethod;
+        private System.Windows.Forms.Label label43;
+        private System.Windows.Forms.Panel panel2;
     }
 }

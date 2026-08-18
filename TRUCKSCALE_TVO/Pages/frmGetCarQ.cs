@@ -12,6 +12,7 @@ using TRUCKSCALE_TVO.functions;
 using TRUCKSCALE_TVO.Models;
 using TRUCKSCALE_TVO.Service;
 using TRUCKSCALE_TVO.SQL;
+using TRUCKSCALE_TVO.W4;
 
 namespace TRUCKSCALE_TVO
 {
@@ -21,10 +22,21 @@ namespace TRUCKSCALE_TVO
         {
             InitializeComponent();
             this.ResizeRedraw = false;
+
+            this.ProgramType = ConfigurationManager.AppSettings["PROGRAM_TYPE"];
+
+            int x = (this.Width - gbNextForm.Width) / 2;
+            int y = (this.Height - gbNextForm.Height) / 2;
+            gbNextForm.Location = new System.Drawing.Point(x, y);
+
+            sslMethod.Text = ConfigurationManager.AppSettings["CARQ_METHOD_WEIGHT"];
+            sslEndpoint.Text = ConfigurationManager.AppSettings["CARQ_URL"];
         }
 
-        finish_weight finish_Weight = new finish_weight();
-        frist_weight frist_Weight = new frist_weight();
+        //finish_weight finish_Weight = new finish_weight();
+        //frist_weight frist_Weight = new frist_weight();
+
+        private string ProgramType { get; set; }
 
         // สร้าง Property สำหรับเก็บค่า Endpoint ของ API และ Method ของ API
         private string Address { get; set; }
@@ -33,6 +45,7 @@ namespace TRUCKSCALE_TVO
         private string Username { get; set; }
         private string Password { get; set; }
 
+        private WeightModel WeightModel { get; set; }
         CarQ carQ;
 
         /// <summary>
@@ -40,33 +53,39 @@ namespace TRUCKSCALE_TVO
         /// </summary>
         void GetParameter(CarQModel carQModel)
         {
-            WeightModel weightModel = new WeightModel();
-            weightModel.queue_id = carQModel.QUEUE_ID;
-            weightModel.TRUCK1 = carQModel.TRUCK1;
-            weightModel.TRUCK2 = carQModel.TRUCK2;
-            weightModel.CITY1 = provinces.GetProvinceShort(carQModel.CITY1);
-            weightModel.CITY2 = provinces.GetProvinceShort(carQModel.CITY2);
-            weightModel.QTY = carQModel.QTY;
-            weightModel.NOTE = carQModel.REMARK;
-            weightModel.REMARK1 = carQModel.REMARK1;
-            weightModel.REMARK2 = carQModel.REMARK2;
-            weightModel.CAR_TYPE_ID = carQModel.CAR_TYPE_ID;
-            weightModel.GROUP_NAME = carQModel.ZGROUP_NAME;
-            weightModel.CUST_NO = carQModel.CUST_NO;
-            weightModel.CUST_NAME = carQModel.NAME1;
-            weightModel.SO_NO = carQModel.SO_NO;
-            weightModel.ZSIZE = carQModel.ZSIZE;
-            weightModel.UOM = carQModel.UOM;
-            weightModel.CallType = "CARQ";
-            weightModel.qa_no = carQModel.QA_NO;
-            weightModel.qa_date = carQModel.QA_DATE;
-            weightModel.VENDOR_ID = "";
-            weightModel.QPLANNING = carQModel.QPLANNING;
-            weightModel.ZGROUP = carQModel.ZGROUP;
-            weightModel.SO_NO = carQModel.SO_NO;
-            weightModel.DO_NO = carQModel.DO_NO;
-            weightModel.MOVEMENT_TYPE = "";
-            weightModel.Plant = int.Parse(config._plant);
+            //WeightModel weightModel = new WeightModel();
+            WeightModel = new WeightModel
+            {
+                queue_id = carQModel.QUEUE_ID,
+                TRUCK1 = carQModel.TRUCK1,
+                TRUCK2 = carQModel.TRUCK2,
+                CITY1 = provinces.GetProvinceShort(carQModel.CITY1),
+                CITY2 = provinces.GetProvinceShort(carQModel.CITY2),
+                QTY = carQModel.QTY,
+                NOTE = carQModel.REMARK,
+                REMARK1 = carQModel.REMARK1,
+                REMARK2 = carQModel.REMARK2,
+                CAR_TYPE_ID = carQModel.CAR_TYPE_ID,
+                GROUP_NAME = carQModel.ZGROUP_NAME,
+                CUST_NO = carQModel.CUST_NO,
+                CUST_NAME = carQModel.NAME1,
+                SO_NO = carQModel.SO_NO,
+                ZSIZE = carQModel.ZSIZE,
+                UOM = carQModel.UOM,
+                CallType = "CARQ",
+                qa_no = carQModel.QA_NO,
+                qa_date = carQModel.QA_DATE,
+                VENDOR_ID = "",
+                QPLANNING = carQModel.QPLANNING,
+                ZGROUP = carQModel.ZGROUP,
+                DO_NO = carQModel.DO_NO,
+                MOVEMENT_TYPE = "",
+                Plant = int.Parse(config._plant),
+                StationName = config._station,
+                TRUCK_TYPE = carQModel.TRUCK_TYPE,
+                TRUCK_MAX_LOAD = carQModel.TRUCK_MAX_LOAD,
+                WeightLimit = carQModel.TRUCK_MAX_LOAD,
+            };
 
 
 
@@ -78,48 +97,58 @@ namespace TRUCKSCALE_TVO
             if (tb.Rows.Count == 0)
             {
                 // หากเช็คแล้วพบว่ามี first weigth อยู่แล้วให้ปรับสถานะเป็น SECOND
-                weightModel.WeightState = "FIRST";
-                weightModel.queue_no = frist_Weight.SELECT_GENERATE();
-                weightModel.WeightStationIn = config._station;
-                weightModel.WeightStationOut = "";
-                weightModel.DateIn = DateTime.Now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.CreateSpecificCulture("en-EN"));
-                weightModel.TimeIn = DateTime.Now.ToString("HH:mm:ss", System.Globalization.CultureInfo.CreateSpecificCulture("en-EN"));
+                WeightModel.WeightState = "FIRST";
+                WeightModel.queue_no = frist_Weight.SELECT_GENERATE();
+                WeightModel.WeightStationIn = config._station;
+                WeightModel.WeightStationOut = "";
+                WeightModel.DateIn = DateTime.Now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.CreateSpecificCulture("en-EN"));
+                WeightModel.TimeIn = DateTime.Now.ToString("HH:mm:ss", System.Globalization.CultureInfo.CreateSpecificCulture("en-EN"));
             }
             else
             {
-                weightModel.WeightState = "SECOND";
-                weightModel.WeightStationIn = config._station;
-                weightModel.WeightStationOut = config._station;
+                WeightModel.WeightState = "SECOND";
+                WeightModel.WeightStationIn = config._station;
+                WeightModel.WeightStationOut = config._station;
                 foreach (DataRow item in tb.Rows)
                 {
-                    weightModel.Weight_in = int.Parse(item["WG"].ToString());
-                    weightModel.queue_no = item["QUEUE_NO"].ToString();
+                    WeightModel.Weight_in = int.Parse(item["WG"].ToString());
+                    WeightModel.queue_no = item["QUEUE_NO"].ToString();
                     DateTime date = DateTime.Parse(item["Datetime_IN"].ToString());
                     DateTime times = DateTime.Parse(item["TIME_IN"].ToString());
-                    weightModel.DateIn = date.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.CreateSpecificCulture("en-EN"));
-                    weightModel.TimeIn = times.ToString("HH:mm:ss", System.Globalization.CultureInfo.CreateSpecificCulture("en-EN"));
-                    if (weightModel.REMARK1 == "")
+                    WeightModel.DateIn = date.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.CreateSpecificCulture("en-EN"));
+                    WeightModel.TimeIn = times.ToString("HH:mm:ss", System.Globalization.CultureInfo.CreateSpecificCulture("en-EN"));
+                    if (WeightModel.REMARK1 == "")
                     {
-                        weightModel.REMARK1 = item["REMARK1"].ToString();
+                        WeightModel.REMARK1 = item["REMARK1"].ToString();
                     }
-                    if (weightModel.REMARK2 == "")
+                    if (WeightModel.REMARK2 == "")
                     {
-                        weightModel.REMARK2 = item["REMARK2"].ToString();
+                        WeightModel.REMARK2 = item["REMARK2"].ToString();
                     }
-                    if (weightModel.NOTE == "")
+                    if (WeightModel.NOTE == "")
                     {
-                        weightModel.NOTE = item["Note"].ToString();
+                        WeightModel.NOTE = item["Note"].ToString();
                     }
-                    weightModel.tranfer_no = item["TRANFER_NO"].ToString();
+                    WeightModel.tranfer_no = item["TRANFER_NO"].ToString();
 
                     // กำหนดค่าให้กับ TRUCKTYPE
-                    weightModel.TRUCK_TYPE = item["TRUCK_TYPE"].ToString();
-                    weightModel.NOTE = item["Note"].ToString();
+                    WeightModel.TRUCK_TYPE = item["TRUCK_TYPE"].ToString();
+                    WeightModel.NOTE = item["Note"].ToString();
                     break;
                 }
             }
-            frmWeightManual frm = new frmWeightManual(weightModel, "");
-            frm.ShowDialog();
+            // เช็คว่าจะต้องเปิดหน้าไหน
+            if(ProgramType == "FIREBANK")
+            {
+                frmWeightManual  frm = new frmWeightManual(WeightModel, "");
+                this.Hide();
+                frm.ShowDialog();
+                this.Show();
+                return;
+            }
+            // ซ่อนหน้าข้อมูลแสดงป็อปอัพให้ผู้ใช้เลือก
+            pnInformation.Visible = false;
+            gbNextForm.Visible = true;
         }
 
         WeightModel GetFirstWeight(string q_id)
@@ -127,6 +156,7 @@ namespace TRUCKSCALE_TVO
             WeightModel weightModel = new WeightModel();
             try
             {
+                frist_weight frist_Weight = new frist_weight();
                 DataTable dataTable = frist_Weight.SELECT_IDCarQorQRID(q_id);
 
                 if (dataTable == null)
@@ -217,11 +247,17 @@ namespace TRUCKSCALE_TVO
 
                         //CarQModel carQModel = await cARQ.GetByQueueId(id);
                         CarQModel carQModel = new CarQModel();
+                        Log.Information("======================================================= Get data form CAR Q");
                         if (await carQ.GetByQueueId(id))
                         {
                             // ดึงค่า ResponseParameter มาเก็บที่ string
                             // กำหนดค่า CarQModel 
+                            Log.Information("STATUS CODE : " +carQ.Response);
                             JObject item = JObject.Parse(carQ.ResponseParameter);
+                            foreach (KeyValuePair<string, JToken> _item in item)
+                            {
+                                Log.Information($"{_item.Key,-15}:{_item.Value}");
+                            }
                             carQModel = new CarQModel
                             {
                                 // define parameter
@@ -297,8 +333,23 @@ namespace TRUCKSCALE_TVO
             WeightModel weightModel = GetFirstWeight(txtQrId.Text);
             if (weightModel != null)
             {
-                frmWeightManual frmWeightManual = new frmWeightManual(weightModel, "");
-                frmWeightManual.ShowDialog();
+                if(ProgramType == "FIREBANK")
+                {
+                    frmWeightManual frmWeightManual = new frmWeightManual(weightModel, "");
+                    this.Hide();
+                    frmWeightManual.ShowDialog();
+                    this.Show();
+                    return;
+                }
+
+                // กำหนดค่าไปที่ WeightModel เพื่อให้ W4 and K72 รับค่าได้
+                string[] truckTypeAndLoad = weightModel.TRUCK_TYPE.Split('|');
+                WeightModel = weightModel;
+                WeightModel.TRUCK_TYPE = truckTypeAndLoad[0].Trim();
+                WeightModel.TRUCK_MAX_LOAD = int.Parse(truckTypeAndLoad[1].Trim());
+                // ซ่อนหน้าข้อมูลแสดงป็อปอัพให้ผู้ใช้เลือก
+                pnInformation.Visible = false;
+                gbNextForm.Visible = true;
             }
             else
             {
@@ -443,6 +494,7 @@ namespace TRUCKSCALE_TVO
 
         private void cbbWeightProcess_DropDown(object sender, EventArgs e)
         {
+            frist_weight frist_Weight = new frist_weight();
             DataTable tb = frist_Weight.SELECT_WEIGHT_PROCESS("CARQ");
             cbbWeightProcess.Items.Clear();
             if (tb == null || tb.Rows.Count == 0)
@@ -477,8 +529,15 @@ namespace TRUCKSCALE_TVO
 
                         Log.Information("{Name} : {Value}", name, value);
                     }
-                    frmWeightManual frm = new frmWeightManual(model, "");
+
+                    // กำหนดค่าไปที่ WeightModl
+                    WeightModel = model;
+
+                    frmWeightManual frm = new frmWeightManual(WeightModel, "");
+                    this.Hide();
                     frm.ShowDialog();
+                    this.Show();
+
                 }
             }
             else
@@ -495,8 +554,23 @@ namespace TRUCKSCALE_TVO
                 WeightModel model = GetFirstWeight(txtQrId.Text);
                 if (model != null)
                 {
-                    frmWeightManual frmWeightManual = new frmWeightManual(model, "");
-                    frmWeightManual.ShowDialog();
+                    //frmWeightManual frmWeightManual = new frmWeightManual(model, "");
+                    //frmWeightManual.ShowDialog();
+
+                    // กำหนดค่าไปที่ WeightModl
+                    WeightModel = model;
+
+                    if (ProgramType == "FIREBANK")
+                    {
+                        frmWeightManual frm = new frmWeightManual(WeightModel, "");
+                        this.Hide();
+                        frm.ShowDialog();
+                        this.Show();
+                        return;
+                    }
+
+                    gbNextForm.Visible = true;
+                    pnInformation.Visible = false;
                 }
                 else
                 {
@@ -509,9 +583,47 @@ namespace TRUCKSCALE_TVO
             }
         }
 
-        private void pictureBox1_Click(object sender, EventArgs e)
+        private void btnGenaral_Click(object sender, EventArgs e)
         {
+            frmWeightManual frmWeightManual = new frmWeightManual(WeightModel, "");
+            Log.Information("----------------> Go to page : " + frmWeightManual.Name);
+            this.Hide();
+            frmWeightManual.ShowDialog();
+            this.Show();
 
+            txtQrId.Clear();
+            pnInformation.Visible = true;
+            gbNextForm.Visible = false;
+            WeightModel = null;
+        }
+
+        private void btnCancel_Click(object sender, EventArgs e)
+        {
+            pnInformation.Visible = true;
+            gbNextForm.Visible = false;
+            WeightModel = null;
+        }
+
+        private void btnSoybean_Click(object sender, EventArgs e)
+        {
+            // เช็คว่าจะต้องไป K72 or W4
+            if(ProgramType == "W4")
+            {
+                frmWeightAuto_W4 frm_Wgh = new frmWeightAuto_W4(WeightModel, "");
+                this.Hide();
+                frm_Wgh.ShowDialog();
+                this.Show();
+            }else if (ProgramType == "K72")
+            {
+                frmWeightAuto_K72 frmWeightAuto_K72 = new frmWeightAuto_K72(WeightModel);
+                this.Hide();
+                frmWeightAuto_K72.ShowDialog(); 
+                this.Show();
+            }
+
+                pnInformation.Visible = true;
+            gbNextForm.Visible = false;
+            WeightModel = null;
         }
     }
 }

@@ -38,6 +38,8 @@ namespace TRUCKSCALE_TVO
 
             // 2. เลือกดึง URL ตามค่า SapState โดยใช้ Ternary Operator
             this.SapUrl = ConfigurationManager.AppSettings[this.SapState == "PRD" ? "SAP_PRD_URL" : "SAP_UAT_URL"];
+
+            lblScaleName.Text = "SCALE NAME : " + ConfigurationManager.AppSettings["SCALE"];
         }
 
         /// <summary>
@@ -165,7 +167,7 @@ namespace TRUCKSCALE_TVO
             // เชื่อมต่อเครื่องชั่งก่อน
             if (!scale.Connect(scalePort))
             {
-                MessageBox.Show($"ไม่สามารถเชื่อมต่อ เครื่องชั่ง ได้\nERROR : {scale.ERR}", "Error connect scale", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"ไม่สามารถเชื่อมต่อ เครื่องชั่ง ได้\nERROR : {scale.ERROR}", "Error connect scale", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 weight._status_weight = true; // ต้อง Flag ไว้ เวลาออกจะไม่ถาม
                 this.Close();
             }
@@ -267,34 +269,11 @@ namespace TRUCKSCALE_TVO
             {
                 try
                 {
-                    int a = scalePort.BytesToRead;
-                    byte[] data = new byte[a];
-                    scalePort.Read(data, 0, data.Length);
-                    buffer.AddRange(data);
-
-                    while (buffer.Count >= 17)
+                    string result = scale.GetWeight(scalePort);
+                    BeginInvoke(new MethodInvoker(delegate ()
                     {
-                        if (buffer[0] == 0x02 && buffer[16] == 0x0d)
-                        {
-                            byte[] b = buffer.Take(16).ToArray();
-                            buffer.RemoveRange(0, 16);
-                            string c = Encoding.ASCII.GetString(b);
-                            string cc = c.Substring(4, 8).Trim();
-                            int bb = 0;
-                            bool cd = int.TryParse(cc, out bb);
-                            if (cd)
-                            {
-                                BeginInvoke(new MethodInvoker(delegate ()
-                                {
-                                    lblWeight.Text = bb.ToString();
-                                }));
-                            }
-                        }
-                        else
-                        {
-                            buffer.RemoveAt(0);
-                        }
-                    }
+                        lblWeight.Text = result.ToString();
+                    }));
                 }
                 catch (Exception ex)
                 {
@@ -319,7 +298,10 @@ namespace TRUCKSCALE_TVO
             // เช็คน้ำหนักเกินกว่ากดหมายกำหนดหรือไม่
             if (lblWeight.Text != "ERROR")
             {
-                if (int.Parse(lblWeight.Text) > int.Parse(lblTRUCK_MAX_LOAD.Text))
+            int maxLoad = 0, weightCurrent = 0;
+            int.TryParse(lblWeight.Text, out weightCurrent);
+            int.TryParse(lblTRUCK_MAX_LOAD.Text, out maxLoad);
+                if (weightCurrent > maxLoad)
                 {
                     lblWeight.ForeColor = Color.Red;
                     lblMessage.Visible = true;
@@ -401,13 +383,16 @@ namespace TRUCKSCALE_TVO
                     _weightModel.DateOut = "";
                     _weightModel.TimeOut = "";
 
+                    _frist_Weight.DeleteOrderByQueueNo(_weightModel.queue_no);
                     if (!_frist_Weight.InsertToLocal(_weightModel))
                     {
                         MessageBox.Show($"เกิดข้อผิดผลาดในการบันทึกข้อมูลลงเครื่องกรุณาติดต่อฝ่าย IT \nError \n {_frist_Weight.ERR}", "Localhost insert error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                         return;
                     }
                     bool isSuccessInsertCenter = true;
+
                     // บันทึกข้อมูลชั่งเข้า -- server
+                    _frist_Weight.DeleteOrderByQueueNoCenter(_weightModel.queue_no);
                     if (!_frist_Weight.InsertToCenter(_weightModel))
                     {
                         isSuccessInsertCenter = false;
@@ -464,6 +449,7 @@ namespace TRUCKSCALE_TVO
                     _weightModel.WeightOut = secondWeight;
                     _weightModel.DateOut = DateTime.Now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.CreateSpecificCulture("en-EN"));
                     _weightModel.TimeOut = DateTime.Now.ToString("HH:mm:ss", System.Globalization.CultureInfo.CreateSpecificCulture("en-EN"));
+                    _finish_Weight.DeleteOrderByQueueNo(_weightModel.queue_no); // ลบข้อมูลเก่าก่อนเพื่อความมั่งใจไม่ให้เกิด duplicate
                     if (!_finish_Weight.InsertToLocal(_weightModel))
                     {
                         MessageBox.Show($"Error \n {_finish_Weight.ERR}", "Localhost Insert error", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -479,6 +465,7 @@ namespace TRUCKSCALE_TVO
 
                     bool isSuccesssInsertCenter = true;
                     // insert center
+                    _finish_Weight.DeleteOrderByQueueNoDataCenter(_weightModel.queue_no); // ลบข้อมูลเก่าก่อนเพื่อความมั่งใจไม่ให้เกิด duplicate
                     if (_finish_Weight.InsertToCenter(_weightModel))
                     {
                         // if insert data center success update state at local

@@ -92,12 +92,22 @@ namespace TRUCKSCALE_TVO
                             model.WeightState = "FIRST";
                             if (model != null)
                             {
-                                if(!firstWeightDb1.UPDATE_STATUS_SERVER(model.queue_no))
+                                // send insert into
+                                if (firstWeightDb1.InsertToCenter(model))
                                 {
-                                    MessageBox.Show($"เกิดข้อผิดผลาดในการอัพเดทสถานะรายการ QueueNo : {queue_no} \nError : {firstWeightDb1.ERR}", "อัพเดทสถานะรายการ", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                    if (!firstWeightDb1.UPDATE_STATUS_SERVER(model.queue_no))
+                                    {
+                                        MessageBox.Show($"เกิดข้อผิดผลาดในการอัพเดทสถานะรายการ QueueNo : {queue_no} \nError : {firstWeightDb1.ERR}", "อัพเดทสถานะรายการ", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                        return;
+                                    }
+                                }
+                                else
+                                {
+                                    MessageBox.Show($"เกิดข้อผิดผลาดในการส่งข้อมูลไปที่ Data center \n\nError : {firstWeightDb1.ERR}", "Data Local", MessageBoxButtons.OK, MessageBoxIcon.Error);
                                     return;
                                 }
-                            
+
+
                                 await Task.Delay(100);
                             }
                             break;
@@ -107,13 +117,23 @@ namespace TRUCKSCALE_TVO
                             model.WeightState = "SECOND";
                             if (model != null)
                             {
+                                // send insert into
+                                if (finishWeightDb.InsertToCenter(model))
+                                {
+
                                 if (!finishWeightDb.UPDATE_STATUS_SEND_SERVER(model.queue_no))
                                 {
                                     DialogResult dr = MessageBox.Show($"ไม่สามารถส่งรายการ QueueNo : {queue_no} ไปหา Data center ได้\nResponse : {finishWeightDb.ERR} \n\n คุณต้องการดำเนินการต่อหรือไม่", "Sap", MessageBoxButtons.YesNo, MessageBoxIcon.Error);
                                     if (dr == DialogResult.No)
                                         return;
                                 }
-                                await Task.Delay(100);
+                                }
+                                else
+                                {
+                                    MessageBox.Show($"เกิดข้อผิดผลาดในการส่งข้อมูลไปที่ Data center \n\nError : {finishWeightDb.ERR}", "Data center", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                    return;
+                                }
+                                    await Task.Delay(100);
                             }
                             break;
                     }

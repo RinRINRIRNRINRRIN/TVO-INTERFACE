@@ -1,10 +1,15 @@
-﻿using System;
+﻿
+using Serilog;
+using System;
+using System.Configuration;
 using System.Data;
+using System.Diagnostics;
 using System.Linq;
 using System.Windows.Forms;
 using TRUCKSCALE_TVO.functions;
 using TRUCKSCALE_TVO.Models;
 using TRUCKSCALE_TVO.SQL;
+using TRUCKSCALE_TVO.W4;
 
 namespace TRUCKSCALE_TVO
 {
@@ -13,11 +18,17 @@ namespace TRUCKSCALE_TVO
         public frmKeyManualData()
         {
             InitializeComponent();
+
+            this.ProgramType = ConfigurationManager.AppSettings["PROGRAM_TYPE"];
+
+            int x = (this.Width - gbNextForm.Width) / 2;
+            int y = (this.Height - gbNextForm.Height) / 2;
+            gbNextForm.Location = new System.Drawing.Point(x, y);
         }
 
-        finish_weight finish_Weight = new finish_weight();
-        frist_weight frist_Weight = new frist_weight();
-        customer_master customermaster = new customer_master();
+        WeightModel weightModel;
+
+        public string ProgramType { get; private set; }
 
         void DefineParameterWeight(string _queue_id, string _qa_no, string _qa_date, string _qplanning, string _licentHead, string _licenTail, string city1, string city2, string moveMentType, string carType, string _zsize, string note, string remard1, string remark2, int _qty, int flowTypeid, string zgroup, string group_name, string cust_name, string cust_no, string so, string _do, string uom, string vendor_id, string weightState, string _truck_type, string weightIn, string tranfer_no, string queue_no, string dateIn, string timeIn)
         {
@@ -69,8 +80,11 @@ namespace TRUCKSCALE_TVO
                     weightModel.tranfer_no = tranfer_no;
                     break;
             }
+
             frmWeightManual frm = new frmWeightManual(weightModel, "");
+            this.Hide();
             frm.ShowDialog();
+            this.Show();
             ClearFrom();
         }
 
@@ -134,8 +148,63 @@ namespace TRUCKSCALE_TVO
                 }
 
                 _qa_date = dtpQaDate.Value.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.CreateSpecificCulture("EN-en"));
-                frist_weight weight = new frist_weight();
-                DefineParameterWeight(weight.SELECT_GENERATE(), txtQA_NO.Text, _qa_date, "", txtLicenseHead.Text, txtLicenseTail.Text, cbbProvinceHead.Text, cbbProvinceTail.Text, "", carType[0].Trim(), txtSize.Text, txtNote.Text, txtRemark1.Text, txtRemark2.Text, int.Parse(txtQTY.Text), int.Parse(flow_type_id[0].Trim()), cbbIdProduct.Text, cbbNameProduct.Text, cbbNameCustomer.Text, cbbIdCustomer.Text, txtSO.Text, txtDO.Text, txtUOM.Text, "", "FIRST", "", "0", "", "", "", "");
+                frist_weight firstWeightDb = new frist_weight();
+                provinces provinces = new provinces();
+                weightModel = new WeightModel
+                {
+                    BagQTY = 0,
+                    BagUOM = "0",
+                    CallType = "MANUAL",
+                    CAR_TYPE_ID = int.Parse(carType[0]),
+                    FLOW_TYPE_ID = int.Parse(flow_type_id[0]),
+                    CITY1 = provinces.GetProvinceShort(cbbProvinceHead.Text),
+                    CITY2 = provinces.GetProvinceShort(cbbProvinceTail.Text),
+                    CUST_NAME = cbbNameCustomer.Text,
+                    CUST_NO = cbbIdCustomer.Text,
+                    DateIn = "",
+                    DateOut = "",
+                    TimeIn = "",
+                    DO_NO = txtDO.Text,
+                    SO_NO = txtSO.Text,
+                    GROUP_NAME = cbbNameProduct.Text,
+                    MOVEMENT_TYPE = "",
+                    NOTE = txtNote.Text,
+                    Plant = int.Parse(config._plant),
+                    qa_date = DateTime.Now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.CreateSpecificCulture("en-EN")),
+                    qa_no = txtQA_NO.Text,
+                    QTY = int.Parse(txtQTY.Text),
+                    queue_id = firstWeightDb.SELECT_GENERATE(),
+                    queue_no = firstWeightDb.SELECT_GENERATE(),
+                    QPLANNING = "",
+                    REMARK1 = txtRemark1.Text,
+                    REMARK2 = txtRemark2.Text,
+                    StationName = config._station,
+                    WeightStationIn = config._station,
+                    WeightStationOut = config._station,
+                    TimeOut = "",
+                    TRUCK1 = txtLicenseHead.Text,
+                    TRUCK2 = txtLicenseTail.Text,
+                    tranfer_no = "",
+                    TRUCK_TYPE = "",
+                    UOM = txtUOM.Text,
+                    VENDOR_ID = "",
+                    WeightState = "FIRST",
+                    ZGROUP = cbbIdProduct.Text,
+                    ZSIZE = txtSize.Text
+                };
+                Log.Information("============================================ write to weight model");
+
+                foreach (var prop in weightModel.GetType().GetProperties())
+                {
+                    string name = prop.Name;
+                    object value = prop.GetValue(weightModel, null);
+
+                    Log.Information($"{name}: {value}");
+
+                }
+                groupBox1.Visible = false;
+                gbNextForm.Visible = true;
+                btnSearch.Visible = false;
             }
             catch (Exception ex)
             {
@@ -146,6 +215,7 @@ namespace TRUCKSCALE_TVO
 
         private void cbbWeightProcess_DropDown(object sender, EventArgs e)
         {
+            frist_weight frist_Weight = new frist_weight();
             DataTable tb = frist_Weight.SELECT_WEIGHT_PROCESS("MANUAL");
             cbbWeightProcess.Items.Clear();
 
@@ -169,7 +239,8 @@ namespace TRUCKSCALE_TVO
             {
                 string[] a = cbbWeightProcess.Text.Split('|');
                 this.Enabled = false;
-                DataTable tb = frist_Weight.SELECT_IDCarQorQRID(a[0].Trim());
+                frist_weight frist_Weight = new frist_weight();
+                System.Data.DataTable tb = frist_Weight.SELECT_IDCarQorQRID(a[0].Trim());
                 foreach (DataRow rw in tb.Rows)
                 {
                     string queue_id = rw["QUEUE_ID"].ToString();
@@ -269,7 +340,8 @@ namespace TRUCKSCALE_TVO
 
         private void cbbMoveMentType_DropDown(object sender, EventArgs e)
         {
-            DataTable tb = customermaster.SELECT();
+            customer_master customer_Master = new customer_master();
+            DataTable tb = customer_Master.SELECT();
             cbbIdCustomer.Items.Clear();
             foreach (DataRow rw in tb.Rows)
             {
@@ -279,7 +351,8 @@ namespace TRUCKSCALE_TVO
 
         private void cbbNameCustomer_DropDown(object sender, EventArgs e)
         {
-            DataTable tb = customermaster.SELECT();
+            customer_master customer_Master = new customer_master();
+            DataTable tb = customer_Master.SELECT();
             cbbNameCustomer.Items.Clear();
             foreach (DataRow rw in tb.Rows)
             {
@@ -309,12 +382,14 @@ namespace TRUCKSCALE_TVO
 
         private void cbbIdCustomer_SelectedIndexChanged(object sender, EventArgs e)
         {
-            cbbNameCustomer.Text = customermaster.SearchCustomerNameByCustomerId(cbbIdCustomer.Text);
+            customer_master customer_Master = new customer_master();
+            cbbNameCustomer.Text = customer_Master.SearchCustomerNameByCustomerId(cbbIdCustomer.Text);
         }
 
         private void cbbNameCustomer_SelectedIndexChanged(object sender, EventArgs e)
         {
-            cbbIdCustomer.Text = customermaster.SearchCustomerIdByCustomerName(cbbNameCustomer.Text);
+            customer_master customer_Master = new customer_master();
+            cbbIdCustomer.Text = customer_Master.SearchCustomerIdByCustomerName(cbbNameCustomer.Text);
         }
 
         private void cbbIdProduct_SelectedIndexChanged(object sender, EventArgs e)
@@ -345,6 +420,47 @@ namespace TRUCKSCALE_TVO
             {
                 cbbFlowTypeId.Items.Add(a[i]);
             }
+        }
+
+        private void btnCancel_Click(object sender, EventArgs e)
+        {
+            gbNextForm.Visible = false;
+            groupBox1.Visible = true;
+            btnSearch.Visible = true;
+        }
+
+        private void btnGenaral_Click(object sender, EventArgs e)
+        {
+            frmWeightManual frmWeightAuto = new frmWeightManual(weightModel, "");
+            Log.Information("----------------> Go to page : " + frmWeightAuto.Name);
+            this.Hide();
+            frmWeightAuto.ShowDialog();
+            this.Show();
+            btnSearch.Visible = true;
+        }
+
+        private void btnSoybean_Click(object sender, EventArgs e)
+        {
+            // เช็คว่าจะต้องไป K72 or W4
+            if (ProgramType == "W4")
+            {
+                frmWeightAuto_W4 frm_Wgh = new frmWeightAuto_W4(weightModel, "");
+                this.Hide();
+                frm_Wgh.ShowDialog();
+                this.Show();
+            }
+            else if (ProgramType == "K72")
+            {
+                frmWeightAuto_K72 frmWeightAuto_K72 = new frmWeightAuto_K72(weightModel);
+                this.Hide();
+                frmWeightAuto_K72.ShowDialog();
+                this.Show();
+            }
+
+            btnSearch.Visible = true;
+            groupBox1.Visible = true;
+            gbNextForm.Visible = false;
+            weightModel = null;
         }
     }
 }

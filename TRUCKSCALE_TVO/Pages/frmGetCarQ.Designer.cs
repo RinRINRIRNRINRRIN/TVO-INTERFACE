@@ -62,12 +62,28 @@
             this.cbbWeightProcess = new System.Windows.Forms.ComboBox();
             this.label8 = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
-            this.panel1 = new System.Windows.Forms.Panel();
+            this.pnInformation = new System.Windows.Forms.Panel();
             this.pgbLoad = new System.Windows.Forms.ProgressBar();
+            this.gbNextForm = new System.Windows.Forms.GroupBox();
+            this.btnCancel = new System.Windows.Forms.Button();
+            this.btnGenaral = new System.Windows.Forms.Button();
+            this.btnSoybean = new System.Windows.Forms.Button();
+            this.label11 = new System.Windows.Forms.Label();
+            this.label10 = new System.Windows.Forms.Label();
+            this.statusStrip1 = new System.Windows.Forms.StatusStrip();
+            this.toolStripStatusLabel2 = new System.Windows.Forms.ToolStripStatusLabel();
+            this.sslEndpoint = new System.Windows.Forms.ToolStripStatusLabel();
+            this.toolStripStatusLabel1 = new System.Windows.Forms.ToolStripStatusLabel();
+            this.sslMethod = new System.Windows.Forms.ToolStripStatusLabel();
+            this.label43 = new System.Windows.Forms.Label();
+            this.panel1 = new System.Windows.Forms.Panel();
             this.gbLicenseHead.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvTruck1)).BeginInit();
             this.gbQrID.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            this.pnInformation.SuspendLayout();
+            this.gbNextForm.SuspendLayout();
+            this.statusStrip1.SuspendLayout();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -385,14 +401,13 @@
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pictureBox1.TabIndex = 9;
             this.pictureBox1.TabStop = false;
-            this.pictureBox1.Click += new System.EventHandler(this.pictureBox1_Click);
             // 
             // cbbWeightProcess
             // 
             this.cbbWeightProcess.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbbWeightProcess.FormattingEnabled = true;
             this.cbbWeightProcess.ImeMode = System.Windows.Forms.ImeMode.Alpha;
-            this.cbbWeightProcess.Location = new System.Drawing.Point(694, 48);
+            this.cbbWeightProcess.Location = new System.Drawing.Point(186, 39);
             this.cbbWeightProcess.Name = "cbbWeightProcess";
             this.cbbWeightProcess.Size = new System.Drawing.Size(345, 29);
             this.cbbWeightProcess.TabIndex = 10;
@@ -402,7 +417,7 @@
             // label8
             // 
             this.label8.AutoSize = true;
-            this.label8.Location = new System.Drawing.Point(530, 50);
+            this.label8.Location = new System.Drawing.Point(22, 41);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(160, 21);
             this.label8.TabIndex = 3;
@@ -411,23 +426,23 @@
             // label9
             // 
             this.label9.AutoSize = true;
-            this.label9.Location = new System.Drawing.Point(690, 22);
+            this.label9.Location = new System.Drawing.Point(182, 13);
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(314, 21);
             this.label9.TabIndex = 11;
             this.label9.Text = "เลขที่ออเดอร์      |     ทะเบียนหัว      |      ทะเบียนหาง";
             // 
-            // panel1
+            // pnInformation
             // 
-            this.panel1.Controls.Add(this.pgbLoad);
-            this.panel1.Controls.Add(this.radioButton1);
-            this.panel1.Controls.Add(this.radioButton2);
-            this.panel1.Controls.Add(this.gbQrID);
-            this.panel1.Controls.Add(this.gbLicenseHead);
-            this.panel1.Location = new System.Drawing.Point(10, 100);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1031, 611);
-            this.panel1.TabIndex = 12;
+            this.pnInformation.Controls.Add(this.pgbLoad);
+            this.pnInformation.Controls.Add(this.radioButton1);
+            this.pnInformation.Controls.Add(this.radioButton2);
+            this.pnInformation.Controls.Add(this.gbQrID);
+            this.pnInformation.Controls.Add(this.gbLicenseHead);
+            this.pnInformation.Location = new System.Drawing.Point(10, 100);
+            this.pnInformation.Name = "pnInformation";
+            this.pnInformation.Size = new System.Drawing.Size(1031, 611);
+            this.pnInformation.TabIndex = 12;
             // 
             // pgbLoad
             // 
@@ -439,16 +454,143 @@
             this.pgbLoad.TabIndex = 13;
             this.pgbLoad.Visible = false;
             // 
+            // gbNextForm
+            // 
+            this.gbNextForm.Controls.Add(this.btnCancel);
+            this.gbNextForm.Controls.Add(this.btnGenaral);
+            this.gbNextForm.Controls.Add(this.btnSoybean);
+            this.gbNextForm.Controls.Add(this.label11);
+            this.gbNextForm.Controls.Add(this.label10);
+            this.gbNextForm.Location = new System.Drawing.Point(31, 17);
+            this.gbNextForm.Name = "gbNextForm";
+            this.gbNextForm.Size = new System.Drawing.Size(367, 210);
+            this.gbNextForm.TabIndex = 15;
+            this.gbNextForm.TabStop = false;
+            this.gbNextForm.Text = "ประเภทการชั่ง";
+            this.gbNextForm.Visible = false;
+            // 
+            // btnCancel
+            // 
+            this.btnCancel.Location = new System.Drawing.Point(51, 165);
+            this.btnCancel.Name = "btnCancel";
+            this.btnCancel.Size = new System.Drawing.Size(272, 39);
+            this.btnCancel.TabIndex = 8;
+            this.btnCancel.Text = "ยกเลิก / เลือกรายการใหม่";
+            this.btnCancel.UseVisualStyleBackColor = true;
+            this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
+            // 
+            // btnGenaral
+            // 
+            this.btnGenaral.Location = new System.Drawing.Point(193, 118);
+            this.btnGenaral.Name = "btnGenaral";
+            this.btnGenaral.Size = new System.Drawing.Size(130, 42);
+            this.btnGenaral.TabIndex = 7;
+            this.btnGenaral.Text = "ทั่วไป";
+            this.btnGenaral.UseVisualStyleBackColor = true;
+            this.btnGenaral.Click += new System.EventHandler(this.btnGenaral_Click);
+            // 
+            // btnSoybean
+            // 
+            this.btnSoybean.Location = new System.Drawing.Point(51, 117);
+            this.btnSoybean.Name = "btnSoybean";
+            this.btnSoybean.Size = new System.Drawing.Size(119, 42);
+            this.btnSoybean.TabIndex = 6;
+            this.btnSoybean.Text = "กากถั่ว";
+            this.btnSoybean.UseVisualStyleBackColor = true;
+            this.btnSoybean.Click += new System.EventHandler(this.btnSoybean_Click);
+            // 
+            // label11
+            // 
+            this.label11.AutoSize = true;
+            this.label11.Location = new System.Drawing.Point(61, 58);
+            this.label11.Name = "label11";
+            this.label11.Size = new System.Drawing.Size(266, 42);
+            this.label11.TabIndex = 5;
+            this.label11.Text = "กากถั่ว (การชั่งจะผ่านระบบ PLC เสมอ)\r\nทั่วไป (สินค้าทั่วไป แพ็คเก็จ , ชั่งรถต่างแ" +
+    "ท่น)";
+            // 
+            // label10
+            // 
+            this.label10.AutoSize = true;
+            this.label10.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label10.Location = new System.Drawing.Point(38, 28);
+            this.label10.Name = "label10";
+            this.label10.Size = new System.Drawing.Size(187, 42);
+            this.label10.TabIndex = 4;
+            this.label10.Text = "กรุณาเลือกประเภทการชั่ง \r\n \r\n";
+            // 
+            // statusStrip1
+            // 
+            this.statusStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.toolStripStatusLabel2,
+            this.sslEndpoint,
+            this.toolStripStatusLabel1,
+            this.sslMethod});
+            this.statusStrip1.Location = new System.Drawing.Point(0, 721);
+            this.statusStrip1.Name = "statusStrip1";
+            this.statusStrip1.Size = new System.Drawing.Size(1051, 22);
+            this.statusStrip1.TabIndex = 16;
+            this.statusStrip1.Text = "statusStrip1";
+            // 
+            // toolStripStatusLabel2
+            // 
+            this.toolStripStatusLabel2.BackColor = System.Drawing.Color.LightGray;
+            this.toolStripStatusLabel2.Name = "toolStripStatusLabel2";
+            this.toolStripStatusLabel2.Size = new System.Drawing.Size(64, 17);
+            this.toolStripStatusLabel2.Text = "EndPoint : ";
+            // 
+            // sslEndpoint
+            // 
+            this.sslEndpoint.Name = "sslEndpoint";
+            this.sslEndpoint.Size = new System.Drawing.Size(118, 17);
+            this.sslEndpoint.Text = "toolStripStatusLabel3";
+            // 
+            // toolStripStatusLabel1
+            // 
+            this.toolStripStatusLabel1.BackColor = System.Drawing.Color.LightGray;
+            this.toolStripStatusLabel1.Name = "toolStripStatusLabel1";
+            this.toolStripStatusLabel1.Size = new System.Drawing.Size(55, 17);
+            this.toolStripStatusLabel1.Text = "Method :";
+            // 
+            // sslMethod
+            // 
+            this.sslMethod.Name = "sslMethod";
+            this.sslMethod.Size = new System.Drawing.Size(62, 17);
+            this.sslMethod.Text = "sslMethod";
+            // 
+            // label43
+            // 
+            this.label43.AutoSize = true;
+            this.label43.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label43.ForeColor = System.Drawing.Color.Red;
+            this.label43.Location = new System.Drawing.Point(183, 69);
+            this.label43.Name = "label43";
+            this.label43.Size = new System.Drawing.Size(264, 17);
+            this.label43.TabIndex = 40;
+            this.label43.Text = "รายการเหล่านี้จะถูกชั่งโดยไม่ผ่าน PLC เท่านั้น";
+            // 
+            // panel1
+            // 
+            this.panel1.Controls.Add(this.label43);
+            this.panel1.Controls.Add(this.label9);
+            this.panel1.Controls.Add(this.label8);
+            this.panel1.Controls.Add(this.cbbWeightProcess);
+            this.panel1.Location = new System.Drawing.Point(508, 9);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(532, 91);
+            this.panel1.TabIndex = 41;
+            this.panel1.Visible = false;
+            // 
             // frmGetCarQ
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 21F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(1051, 715);
+            this.ClientSize = new System.Drawing.Size(1051, 743);
             this.Controls.Add(this.panel1);
-            this.Controls.Add(this.label9);
-            this.Controls.Add(this.label8);
-            this.Controls.Add(this.cbbWeightProcess);
+            this.Controls.Add(this.statusStrip1);
+            this.Controls.Add(this.gbNextForm);
+            this.Controls.Add(this.pnInformation);
             this.Controls.Add(this.pictureBox1);
             this.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
@@ -465,6 +607,12 @@
             this.gbQrID.ResumeLayout(false);
             this.gbQrID.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            this.pnInformation.ResumeLayout(false);
+            this.pnInformation.PerformLayout();
+            this.gbNextForm.ResumeLayout(false);
+            this.gbNextForm.PerformLayout();
+            this.statusStrip1.ResumeLayout(false);
+            this.statusStrip1.PerformLayout();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             this.ResumeLayout(false);
@@ -506,7 +654,20 @@
         private System.Windows.Forms.ComboBox cbbWeightProcess;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.Label label9;
-        private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.Panel pnInformation;
         private System.Windows.Forms.ProgressBar pgbLoad;
+        private System.Windows.Forms.GroupBox gbNextForm;
+        private System.Windows.Forms.Button btnCancel;
+        private System.Windows.Forms.Button btnGenaral;
+        private System.Windows.Forms.Button btnSoybean;
+        private System.Windows.Forms.Label label11;
+        private System.Windows.Forms.Label label10;
+        private System.Windows.Forms.StatusStrip statusStrip1;
+        private System.Windows.Forms.ToolStripStatusLabel toolStripStatusLabel1;
+        private System.Windows.Forms.ToolStripStatusLabel sslMethod;
+        private System.Windows.Forms.ToolStripStatusLabel toolStripStatusLabel2;
+        private System.Windows.Forms.ToolStripStatusLabel sslEndpoint;
+        private System.Windows.Forms.Label label43;
+        private System.Windows.Forms.Panel panel1;
     }
 }

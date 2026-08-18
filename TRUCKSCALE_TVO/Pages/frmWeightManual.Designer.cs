@@ -30,7 +30,7 @@
         {
             this.components = new System.ComponentModel.Container();
             this.lblWeight = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
+            this.lblScaleName = new System.Windows.Forms.Label();
             this.lblStationPLANT = new System.Windows.Forms.Label();
             this.txtTRUCK1 = new System.Windows.Forms.TextBox();
             this.label4 = new System.Windows.Forms.Label();
@@ -87,22 +87,22 @@
             this.lblWeight.Text = "ERROR";
             this.lblWeight.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // label2
+            // lblScaleName
             // 
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(8, 12);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(120, 21);
-            this.label2.TabIndex = 2;
-            this.label2.Text = "น้ำหนักเครื่องชั่ง";
+            this.lblScaleName.AutoSize = true;
+            this.lblScaleName.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblScaleName.Location = new System.Drawing.Point(8, 12);
+            this.lblScaleName.Name = "lblScaleName";
+            this.lblScaleName.Size = new System.Drawing.Size(120, 21);
+            this.lblScaleName.TabIndex = 2;
+            this.lblScaleName.Text = "น้ำหนักเครื่องชั่ง";
             // 
             // lblStationPLANT
             // 
             this.lblStationPLANT.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblStationPLANT.Location = new System.Drawing.Point(169, 9);
+            this.lblStationPLANT.Location = new System.Drawing.Point(368, 9);
             this.lblStationPLANT.Name = "lblStationPLANT";
-            this.lblStationPLANT.Size = new System.Drawing.Size(511, 21);
+            this.lblStationPLANT.Size = new System.Drawing.Size(312, 21);
             this.lblStationPLANT.TabIndex = 3;
             this.lblStationPLANT.Text = "STATION : RF1  PLANT : 3";
             this.lblStationPLANT.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -239,7 +239,7 @@
             this.label9.ForeColor = System.Drawing.Color.Black;
             this.label9.Location = new System.Drawing.Point(335, 331);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(125, 21);
+            this.label9.Size = new System.Drawing.Size(124, 21);
             this.label9.TabIndex = 143;
             this.label9.Text = "น้ำหนักรถชั่งเข้า";
             this.label9.TextAlign = System.Drawing.ContentAlignment.TopRight;
@@ -641,7 +641,7 @@
             this.Controls.Add(this.txtTRUCK1);
             this.Controls.Add(this.btnSave);
             this.Controls.Add(this.lblStationPLANT);
-            this.Controls.Add(this.label2);
+            this.Controls.Add(this.lblScaleName);
             this.Controls.Add(this.lblWeight);
             this.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
@@ -662,7 +662,7 @@
 
         #endregion
         private System.Windows.Forms.Label lblWeight;
-        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Label lblScaleName;
         private System.Windows.Forms.Label lblStationPLANT;
         private System.Windows.Forms.TextBox txtTRUCK1;
         private System.Windows.Forms.Label label4;
