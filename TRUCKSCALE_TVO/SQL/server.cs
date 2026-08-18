@@ -77,7 +77,7 @@ namespace TRUCKSCALE_TVO.SQL
                 conLocal.Open();
                 conLocal.Close();
                 Serilog.Log.Information("Connect database local success");
-                await Task.Delay(1000);
+                await Task.Delay(500);
             }
             catch (System.Exception ex)
             {
@@ -93,11 +93,12 @@ namespace TRUCKSCALE_TVO.SQL
             try
             {
                 Serilog.Log.Information($"Connecting to hostserver : {_serverServer} DATABASE : {_databaseServer}");
-                conServer = new SqlConnection($"Server={_serverServer};Database={_databaseServer};User Id={_userServer};Password={_passServer};Encrypt=False;TrustServerCertificate=False;Connect Timeout=5;Command Timeout=10;");
+                conServer = new SqlConnection($"Server={_serverServer};Database={_databaseServer};User Id={_userServer};Password={_passServer};Encrypt=False;TrustServerCertificate=False;Connection Timeout=5");
                 connectionStringCenter = conServer.ConnectionString;
-                await conServer.OpenAsync();
+               await  conServer.OpenAsync();
                 conServer.Close();
                 Serilog.Log.Information("Connect database server success");
+                await Task.Delay(500);
             }
             catch (System.Exception ex)
             {

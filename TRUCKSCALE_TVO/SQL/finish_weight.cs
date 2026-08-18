@@ -296,25 +296,10 @@ namespace TRUCKSCALE_TVO.SQL
             try
             {
                 CreateLog(weightModel);
-
-                string tableName = "";
-                switch (weightModel.WeightState)
-                {
-                    case "FIRST":
-                        tableName = "TSC_FI_WG";
-                        break;
-                    case "SECOND":
-                        tableName = "TSC_Finsh_WG";
-                        break;
-                    default:
-                        tableName = "TSC_Finsh_WG";
-                        break;
-                }
-
-                string sql = $@"INSERT INTO {tableName} 
-                               (QUEUE_NO, STATION_ID, QUEUE_ID, PLANT, QA_NO, TRUCK1, CITY1, TRUCK2, CITY2, QA_DATE, CUST_NO, NAME1, ZGROUP, GROUP_NAME, QTY_AVAIL, UOM, Q_PLANNING, Type_CAR, WEIGHT_LIMIT, DATETIME_IN, TIME_IN, WEIGHT_IN, DATETIME_OUT, TIME_OUT, WEIGHT_OUT, WEIGHT_NET, STATUS_SEND_SERVER, STATUS_SEND_SAP, Size, Note, SO, DO, CallType, STATION_ID_IN, STATION_ID_OUT)
+            string    sql = $@"INSERT INTO TSC_Finsh_WG 
+                               (QUEUE_NO,STATION_ID,QUEUE_ID,PLANT,QA_NO,TRUCK1,CITY1,TRUCK2,CITY2,QA_DATE,CUST_NO,NAME1,ZGROUP,GROUP_NAME,QTY_AVAIL,UOM,Q_PLANNING,Type_CAR,WEIGHT_LIMIT,STATION_ID_IN,DATETIME_IN,TIME_IN,WEIGHT_IN,STATION_ID_OUT,DATETIME_OUT,TIME_OUT,WEIGHT_OUT,WEIGHT_NET,Size,Note,SO,DO,STATUS_SEND_SERVER,STATUS_SEND_SAP,CallType)
                                VALUES
-                               (@QUEUE_NO, @STATION_ID, @QUEUE_ID, @PLANT, @QA_NO, @TRUCK1, @CITY1, @TRUCK2, @CITY2, @QA_DATE, @CUST_NO, @NAME1, @ZGROUP, @GROUP_NAME, @QTY_AVAIL, @UOM, @Q_PLANNING, @Type_CAR, @WEIGHT_LIMIT, @DATETIME_IN, @TIME_IN, @WEIGHT_IN, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, @WEIGHT_OUT, @WEIGHT_NET, @STATUS_SEND_SERVER, @STATUS_SEND_SAP, @Size, @Note, @SO, @DO, @CallType, @STATION_ID_IN, @STATION_ID_OUT)";
+                               (@QUEUE_NO,@STATION_ID,@QUEUE_ID,@PLANT,@QA_NO,@TRUCK1,@CITY1,@TRUCK2,@CITY2,@QA_DATE,@CUST_NO,@NAME1,@ZGROUP,@GROUP_NAME,@QTY_AVAIL,@UOM,@Q_PLANNING,@Type_CAR,@WEIGHT_LIMIT,@STATION_ID_IN,@DATETIME_IN,@TIME_IN,@WEIGHT_IN,@STATION_ID_OUT,@DATETIME_OUT,@TIME_OUT,@WEIGHT_OUT,@WEIGHT_NET,@Size,@Note,@SO,@DO,@STATUS_SEND_SERVER,@STATUS_SEND_SAP,@CallType)";
 
                 using (SqlConnection con = new SqlConnection(server.connectionStringCenter))
                 {
@@ -322,10 +307,11 @@ namespace TRUCKSCALE_TVO.SQL
                     using (SqlCommand cmd = new SqlCommand(sql, con))
                     {
                         cmd.Parameters.Add(new SqlParameter("@QUEUE_NO", (object)weightModel.queue_no ?? DBNull.Value));
-                        cmd.Parameters.Add(new SqlParameter("@QUEUE_ID", (object)weightModel.queue_id ?? DBNull.Value));
                         cmd.Parameters.Add(new SqlParameter("@STATION_ID", (object)weightModel.StationName ?? DBNull.Value));
+                        cmd.Parameters.Add(new SqlParameter("@QUEUE_ID", (object)weightModel.queue_id ?? DBNull.Value));
                         cmd.Parameters.Add(new SqlParameter("@PLANT", weightModel.Plant));
                         cmd.Parameters.Add(new SqlParameter("@QA_NO", (object)weightModel.qa_no ?? DBNull.Value));
+                        cmd.Parameters.Add(new SqlParameter("@Type_CAR", weightModel.CAR_TYPE_ID));
                         cmd.Parameters.Add(new SqlParameter("@TRUCK1", (object)weightModel.TRUCK1 ?? DBNull.Value));
                         cmd.Parameters.Add(new SqlParameter("@CITY1", (object)weightModel.CITY1 ?? DBNull.Value));
                         cmd.Parameters.Add(new SqlParameter("@TRUCK2", (object)weightModel.TRUCK2 ?? DBNull.Value));
@@ -338,23 +324,23 @@ namespace TRUCKSCALE_TVO.SQL
                         cmd.Parameters.Add(new SqlParameter("@QTY_AVAIL", weightModel.QTY));
                         cmd.Parameters.Add(new SqlParameter("@UOM", (object)weightModel.UOM ?? DBNull.Value));
                         cmd.Parameters.Add(new SqlParameter("@Q_PLANNING", (object)weightModel.QPLANNING ?? DBNull.Value));
-                        cmd.Parameters.Add(new SqlParameter("@Type_CAR", weightModel.CAR_TYPE_ID));
-                        cmd.Parameters.Add(new SqlParameter("@WEIGHT_LIMIT", weightModel.WeightLimit));
-                        cmd.Parameters.Add(new SqlParameter("@DATETIME_IN", (object)weightModel.DateIn ?? DBNull.Value));
+                        cmd.Parameters.Add(new SqlParameter("@WEIGHT_LIMIT", (object)weightModel.WeightLimit ?? DBNull.Value));
+                        cmd.Parameters.Add(new SqlParameter("@STATION_ID_IN", (object)weightModel.WeightStationIn ?? DBNull.Value));
+                        cmd.Parameters.Add(new SqlParameter("@DATETIME_IN", (object)weightModel.DateIn?? DBNull.Value));
                         cmd.Parameters.Add(new SqlParameter("@TIME_IN", (object)weightModel.TimeIn ?? DBNull.Value));
-                        cmd.Parameters.Add(new SqlParameter("@WEIGHT_IN", weightModel.Weight_in));
-                        cmd.Parameters.Add(new SqlParameter("@WEIGHT_OUT", weightModel.WeightOut));
-                        cmd.Parameters.Add(new SqlParameter("@WEIGHT_NET", weightModel.Weight_net));
-                        cmd.Parameters.Add(new SqlParameter("@STATUS_SEND_SERVER", "Faild"));
-                        cmd.Parameters.Add(new SqlParameter("@STATUS_SEND_SAP", "Faild"));
+                        cmd.Parameters.Add(new SqlParameter("@WEIGHT_IN", (object)weightModel.Weight_in ?? DBNull.Value));
+                        cmd.Parameters.Add(new SqlParameter("@STATION_ID_OUT", (object)weightModel.WeightStationOut?? DBNull.Value));
+                        cmd.Parameters.Add(new SqlParameter("@DATETIME_OUT", (object)weightModel.DateOut ?? DBNull.Value));
+                        cmd.Parameters.Add(new SqlParameter("@TIME_OUT", (object)weightModel.TimeOut ?? DBNull.Value));
+                        cmd.Parameters.Add(new SqlParameter("@WEIGHT_OUT", (object)weightModel.WeightOut?? DBNull.Value));
+                        cmd.Parameters.Add(new SqlParameter("@WEIGHT_NET", (object)weightModel.Weight_net ?? DBNull.Value));
                         cmd.Parameters.Add(new SqlParameter("@Size", (object)weightModel.ZSIZE ?? DBNull.Value));
                         cmd.Parameters.Add(new SqlParameter("@Note", (object)weightModel.NOTE ?? DBNull.Value));
                         cmd.Parameters.Add(new SqlParameter("@SO", (object)weightModel.SO_NO ?? DBNull.Value));
                         cmd.Parameters.Add(new SqlParameter("@DO", (object)weightModel.DO_NO ?? DBNull.Value));
+                        cmd.Parameters.Add(new SqlParameter("@STATUS_SEND_SERVER", "SEND"));
+                        cmd.Parameters.Add(new SqlParameter("@STATUS_SEND_SAP", "SEND"));
                         cmd.Parameters.Add(new SqlParameter("@CallType", (object)weightModel.CallType ?? DBNull.Value));
-                        cmd.Parameters.Add(new SqlParameter("@STATION_ID_IN", (object)weightModel.WeightStationIn ?? DBNull.Value));
-                        cmd.Parameters.Add(new SqlParameter("@STATION_ID_OUT", (object)weightModel.WeightStationOut ?? DBNull.Value));
-
                         cmd.ExecuteNonQuery();
                     }
                 }
@@ -505,6 +491,54 @@ namespace TRUCKSCALE_TVO.SQL
                 return null;
             }
             return model;
+        }
+
+        public bool DeleteOrderByQueueNo(string queue_no)
+        {
+            try
+            {
+                using (SqlConnection con = new SqlConnection(server.connectionStringLocal))
+                {
+                    string query = "DELETE FROM TSC_Finsh_WG WHERE QUEUE_NO = @QUEUE_NO";
+                    using (SqlCommand cmd = new SqlCommand(query, con))
+                    {
+                        con.Open();
+                        cmd.Parameters.AddWithValue("@QUEUE_NO", queue_no);
+                        int rowAffeted = cmd.ExecuteNonQuery();
+                        return rowAffeted > 0;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ERR = ex.Message;
+                Log.Error(ERR);
+                return false;
+            }
+        }
+
+        public bool DeleteOrderByQueueNoDataCenter(string queue_no)
+        {
+            try
+            {
+                using (SqlConnection con = new SqlConnection(server.connectionStringCenter))
+                {
+                    string query = "DELETE FROM TSC_Finsh_WG WHERE QUEUE_NO = @QUEUE_NO";
+                    using (SqlCommand cmd = new SqlCommand(query, con))
+                    {
+                        con.Open();
+                        cmd.Parameters.AddWithValue("@QUEUE_NO", queue_no);
+                        int rowAffeted = cmd.ExecuteNonQuery();
+                        return rowAffeted > 0;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ERR = ex.Message;
+                Log.Error(ERR);
+                return false;
+            }
         }
     }
 }
