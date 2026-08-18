@@ -1,6 +1,11 @@
 ﻿using Serilog;
+using System;
+using System.Collections.Generic;
 using System.Configuration;
 using System.IO.Ports;
+using System.Linq;
+using System.Text;
+using System.Windows.Forms;
 
 namespace TRUCKSCALE_TVO.functions
 {
@@ -21,13 +26,14 @@ namespace TRUCKSCALE_TVO.functions
         {
             get { return ConfigurationManager.AppSettings["BAUDRATE_SCALE"]; }
         }
-        public static string ERR { get; set; }
+        public static string ERROR { get; set; }
 
         public static bool isStatus { get; set; } = false;
 
         public static int[] portBaudRate = new[] { 1200, 2400, 4800, 9600, 19200, 38400, 57600, 115200 }; //Dont know how to use this
-        public static string[] ScalWgh = new[] { "IQ-355", "IQ-355 2 Point", "Leon Engineer LD5204-06", "DI-30N", "Linear PM02", "Commander cadinal 210", "X3", "3590ET TRUCKSCALE" };
+        public static string[] ScalWgh = new[] { "IQ-355", "IQ-355 2 Point", "Leon Engineer LD5204-06", "DI-30N", "Linear PM02", "Commander cadinal 210", "X3", "3590ET TRUCKSCALE" ,"FIREBANK"};
 
+     private static   List<byte> buffer = new List<byte>();
 
         /// <summary>
         /// สำหรับเชื่อมต่อ comport
@@ -44,7 +50,7 @@ namespace TRUCKSCALE_TVO.functions
                 Log.Information($"BAUDRATE : {BAUDRATE_SCALE}");
                 if (COM_SCALE == null || BAUDRATE_SCALE == null)
                 {
-                    ERR = "Parameter is null";
+                    ERROR = "Parameter is null";
                     return false;
                 }
                 serialPort.PortName = COM_SCALE;
@@ -55,7 +61,7 @@ namespace TRUCKSCALE_TVO.functions
             }
             catch (System.Exception ex)
             {
-                ERR = $"Error connect Scale {serialPort.PortName} : {ex.Message}";
+                ERROR = $"Error connect Scale {serialPort.PortName} : {ex.Message}";
                 string className = ex.TargetSite.DeclaringType.Name;
                 string methodName = ex.TargetSite.Name;
                 Log.Error($"!! CLASS {className} METHOD {methodName} : {ex.Message}");
@@ -80,13 +86,75 @@ namespace TRUCKSCALE_TVO.functions
             }
             catch (System.Exception ex)
             {
-                ERR = ex.Message;
+                ERROR = ex.Message;
                 string className = ex.TargetSite.DeclaringType.Name;
                 string methodName = ex.TargetSite.Name;
                 Log.Error($"!! CLASS {className} METHOD {methodName} : {ex.Message}");
                 return false;
             }
             return true;
+        }
+
+        public static string GetWeight(SerialPort serialPort)
+        {
+            try
+            {
+                string result = "ERROR";
+                string scaleName = ConfigurationManager.AppSettings["SCALE"];
+                switch (scaleName)
+                {
+                    case "FIREBANK":
+                        int a = serialPort.BytesToRead;
+                        byte[] data = new byte[a];
+                        serialPort.Read(data, 0, data.Length);
+                        buffer.AddRange(data);
+
+                        while (buffer.Count >= 17)
+                        {
+                            if (buffer[0] == 0x02 && buffer[16] == 0x0d)
+                            {
+                                byte[] b = buffer.Take(16).ToArray();
+                                buffer.RemoveRange(0, 16);
+                                string c = Encoding.ASCII.GetString(b);
+                                string cc = c.Substring(4, 8).Trim();
+                                int bb = 0;
+                                bool cd = int.TryParse(cc, out bb);
+                                if (cd)
+                                {
+                                    result = cc.Trim() ;
+                                }
+                            }
+                            else
+                            {
+                                buffer.RemoveAt(0);
+                            }
+                        }
+                        break;
+                    case "3590ET TRUCKSCALE":
+                        result = serialPort.ReadLine();
+                        string[] weigh = result.Split(',');
+                        if (weigh.Length != 4)
+                        {
+                            return "ERROR";
+                        }
+                        result = weigh[2].Trim();
+                        break;
+
+                    case "IQ-355":
+                        result = serialPort.ReadLine();
+                        result = result.Substring(4, 5).Trim();
+                        break;
+                }
+               
+
+
+                return result;
+
+            }
+            catch (System.Exception ex)
+            {
+                return "ERROR";
+            }
         }
     }
 }
