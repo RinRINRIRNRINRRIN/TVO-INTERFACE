@@ -249,6 +249,7 @@ namespace TRUCKSCALE_TVO.W4
                     textBox_Weight_Limit.Text = weightLimit[1].Trim();
                     WeightModel.TRUCK_MAX_LOAD = int.Parse(weightLimit[1].Trim().ToString());
                     WeightModel.TRUCK_TYPE = weightLimit[0].Trim();
+                   textBox_Weight_Limit_LOAD_frm_wgh.Text = (WeightModel.TRUCK_MAX_LOAD - WeightModel.QTY).ToString();
                 }
             }
             catch
@@ -593,11 +594,20 @@ namespace TRUCKSCALE_TVO.W4
                 lbl_Note.Text = WeightModel.NOTE;
 
                 textBox_QUEUE_PLANING_frm_wgh.Text = WeightModel.QPLANNING;
-                textBox_Weight_Limit_LOAD_frm_wgh.Text = WeightModel.TRUCK_MAX_LOAD.ToString();
-                if(WeightModel.TRUCK_TYPE != "" && WeightModel.TRUCK_MAX_LOAD > 0)
+                // แสดงน้ำหนักที่ต้องโหลดจริง
+                if(WeightModel.TRUCK_MAX_LOAD == 0)
                 {
-                comboBox_Type_Car.Items.Add($"{WeightModel.TRUCK_TYPE} | {WeightModel.TRUCK_MAX_LOAD}");
-                comboBox_Type_Car.SelectedIndex = 0;
+                    textBox_Weight_Limit_LOAD_frm_wgh.Text = "0";
+                }
+                else
+                {
+                    textBox_Weight_Limit_LOAD_frm_wgh.Text = (WeightModel.TRUCK_MAX_LOAD - WeightModel.QTY).ToString();
+                }
+
+                if (WeightModel.TRUCK_TYPE != "" && WeightModel.TRUCK_MAX_LOAD > 0)
+                {
+                    comboBox_Type_Car.Items.Add($"{WeightModel.TRUCK_TYPE} | {WeightModel.TRUCK_MAX_LOAD}");
+                    comboBox_Type_Car.SelectedIndex = 0;
                 }
 
                 comboBox_ZGROUP_NO_frm_wgh.Items.Add(WeightModel.ZGROUP);
