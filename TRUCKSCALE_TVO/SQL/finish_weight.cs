@@ -295,8 +295,9 @@ namespace TRUCKSCALE_TVO.SQL
         {
             try
             {
+                Log.Information("=========================================================================== INSERT SECOND WEIGHT TO CENTER");
                 CreateLog(weightModel);
-            string    sql = $@"INSERT INTO TSC_Finsh_WG 
+               string    sql = $@"INSERT INTO TSC_Finsh_WG 
                                (QUEUE_NO,STATION_ID,QUEUE_ID,PLANT,QA_NO,TRUCK1,CITY1,TRUCK2,CITY2,QA_DATE,CUST_NO,NAME1,ZGROUP,GROUP_NAME,QTY_AVAIL,UOM,Q_PLANNING,Type_CAR,WEIGHT_LIMIT,STATION_ID_IN,DATETIME_IN,TIME_IN,WEIGHT_IN,STATION_ID_OUT,DATETIME_OUT,TIME_OUT,WEIGHT_OUT,WEIGHT_NET,Size,Note,SO,DO,STATUS_SEND_SERVER,STATUS_SEND_SAP,CallType)
                                VALUES
                                (@QUEUE_NO,@STATION_ID,@QUEUE_ID,@PLANT,@QA_NO,@TRUCK1,@CITY1,@TRUCK2,@CITY2,@QA_DATE,@CUST_NO,@NAME1,@ZGROUP,@GROUP_NAME,@QTY_AVAIL,@UOM,@Q_PLANNING,@Type_CAR,@WEIGHT_LIMIT,@STATION_ID_IN,@DATETIME_IN,@TIME_IN,@WEIGHT_IN,@STATION_ID_OUT,@DATETIME_OUT,@TIME_OUT,@WEIGHT_OUT,@WEIGHT_NET,@Size,@Note,@SO,@DO,@STATUS_SEND_SERVER,@STATUS_SEND_SAP,@CallType)";
