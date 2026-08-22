@@ -2,6 +2,7 @@
 using System.Diagnostics;
 using System.Linq;
 using System.Windows.Forms;
+using TRUCKSCALE_TVO.Pages;
 
 namespace TRUCKSCALE_TVO
 {
@@ -27,7 +28,8 @@ namespace TRUCKSCALE_TVO
             {
                 Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);
-                Application.Run(new frm_Login());
+              Application.Run(new frm_Login());
+               // Application.Run(new frmLoginNew());
             }
         }
 
