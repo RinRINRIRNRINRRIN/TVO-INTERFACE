@@ -1,8 +1,11 @@
 ﻿using DocumentFormat.OpenXml.Office.PowerPoint.Y2021.M06.Main;
+using LibVLCSharp.Shared;
 using Serilog;
 using System;
 using System.Configuration;
+using System.Drawing;
 using System.Net.NetworkInformation;
+using System.Threading;
 using System.Windows.Forms;
 using TRUCKSCALE_TVO.functions;
 using TRUCKSCALE_TVO.Models;
@@ -16,44 +19,49 @@ namespace TRUCKSCALE_TVO
         public frm_main()
         {
             InitializeComponent();
-            panel1.Location = new System.Drawing.Point(7, 38);
-            webView21.Location = new System.Drawing.Point(7, 38);
+          
 
             PROGRAM_TYPE = ConfigurationManager.AppSettings["PROGRAM_TYPE"];
 
             this.Text ="โปรแกรมเครื่องชั่งรถบรรทุก " + PROGRAM_TYPE;
         }
         private string PROGRAM_TYPE { get; set; }
-
-        private async void frm_main_Load(object sender, EventArgs e)
+        private LibVLC _libVLC;
+        private MediaPlayer _mediaPlayer;
+        private  void frm_main_Load(object sender, EventArgs e)
         {
             lbl_Plant.Text = config._plant;
             lbl_staion.Text = config._station;
 
-            bool showWebView = bool.Parse(ConfigurationManager.AppSettings["WEB_VIEW_SHOW"]);
-            if (showWebView)
+            //_libVLC = new LibVLC("--no-osd", "--no-mouse-events");
+            //_mediaPlayer = new MediaPlayer(_libVLC);
+
+            ////videoView1.MediaPlayer = _mediaPlayer;
+            ////videoView1.BackColor = Color.White;
+
+            //// 1. ดักจับ Event เมื่อวิดีโอเล่นจนจบ
+            //_mediaPlayer.EndReached += MediaPlayer_EndReached;
+
+            //PlayVideo();
+        }
+
+        private void PlayVideo()
+        {
+            var media = new Media(_libVLC, @"C:\Users\User\Desktop\cover.mp4", FromType.FromPath);
+            _mediaPlayer.Play(media);
+            // ปรับสัดส่วนให้ยืดเต็มพื้นที่ VideoView
+           // _mediaPlayer.AspectRatio = $"{videoView1.Width}:{videoView1.Height}";
+
+        }
+
+        private void MediaPlayer_EndReached(object sender, EventArgs e)
+        {
+            // 2. ใช้ ThreadPool/Task ในการสั่ง Play ใหม่ เพื่อป้องกัน Deadlock 
+            // เนื่องจาก Event นี้ทำงานอยู่บน Native Thread ของ VLC
+            ThreadPool.QueueUserWorkItem(_ =>
             {
-                panel1.Visible = false;
-                webView21.Visible = true;
-                Ping ping = new Ping();
-                PingReply pingReply = await ping.SendPingAsync("www.thaiscale.co.th", 5000);
-                if (pingReply.Status == IPStatus.Success)
-                {
-                    await webView21.EnsureCoreWebView2Async(null);
-                    webView21.CoreWebView2.Settings.IsScriptEnabled = true;
-                    webView21.Source = new Uri("https://www.thaiscale.co.th/");
-                }
-                else
-                {
-                    webView21.Visible = false;
-                    panel1.Visible = false;
-                }
-            }
-            else
-            {
-                panel1.Visible = true;
-                webView21.Visible = false;
-            }
+                PlayVideo();
+            });
         }
 
         private void บญชผใชงานToolStripMenuItem_Click(object sender, EventArgs e)// ปุ่ม Menu ออกจากระบบ
@@ -205,31 +213,6 @@ namespace TRUCKSCALE_TVO
             }
         }
 
-        private void toolStripMenuItem1_Click(object sender, EventArgs e)
-        {
-            frmTest frmTest = new frmTest();
-            frmTest.ShowDialog();
-        }
-
-        private void webView21_NavigationCompleted(object sender, Microsoft.Web.WebView2.Core.CoreWebView2NavigationCompletedEventArgs e)
-        {
-            if (!e.IsSuccess)
-            {
-                // โหลดไม่สำเร็จ → ซ่อน WebView2
-                webView21.Visible = false;
-                panel1.Visible = true;
-            }
-            else
-            {
-                webView21.Visible = true; // โหลดสำเร็จ
-                panel1.Visible = false;
-            }
-        }
-
-        private void label1_Click(object sender, EventArgs e)
-        {
-
-        }
 
         private void ขอมลCARTYPEToolStripMenuItem_Click(object sender, EventArgs e)
         {
@@ -259,6 +242,14 @@ namespace TRUCKSCALE_TVO
             this.Hide();
             frmPLC.ShowDialog();
             this.Show();
+        }
+
+        private void frm_main_Resize(object sender, EventArgs e)
+        {
+            //if (_mediaPlayer != null && videoView1.Width > 0 && videoView1.Height > 0)
+            //{
+            //    _mediaPlayer.AspectRatio = $"{videoView1.Width}:{videoView1.Height}";
+            //}
         }
     }
 }
