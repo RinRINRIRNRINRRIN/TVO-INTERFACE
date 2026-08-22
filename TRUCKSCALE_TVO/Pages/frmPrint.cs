@@ -46,6 +46,7 @@ namespace TRUCKSCALE_TVO
                     this.Close();
                     break;
             }
+            Log.Information("ประเภทตั๋ว : " + carTypeModel.PrintType);
 
             finish_weight finish_Weight = new finish_weight();
             DataTable tb = finish_Weight.SelectQueue_no(_weightModel.queue_no);
@@ -55,6 +56,8 @@ namespace TRUCKSCALE_TVO
                 this.Close();
                 return;
             }
+
+
             foreach (DataRow rw in tb.Rows)
             {
 
