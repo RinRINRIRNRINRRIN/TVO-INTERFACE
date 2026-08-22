@@ -1,4 +1,5 @@
-﻿using Microsoft.Reporting.WinForms;
+﻿using DocumentFormat.OpenXml.Math;
+using Microsoft.Reporting.WinForms;
 using Microsoft.SqlServer.Management.Smo;
 using Newtonsoft.Json.Linq;
 using Serilog;
@@ -10,6 +11,7 @@ using System.Drawing;
 using System.IO.Ports;
 using System.Net;
 using System.ServiceModel;
+using System.Threading.Tasks;
 using System.Web.Services.Description;
 using System.Windows.Forms;
 using ThaiScaleTools;
@@ -191,25 +193,25 @@ namespace TRUCKSCALE_TVO.W4
 
                 if (result == "02 00 06 0D")
                 {
-                    Log.Information($" PLC Status : {CheckPLC}");
+                    //Log.Information($" PLC Status : {CheckPLC}");
 
-                    if (CheckPLC == "Wait")
-                    {
-                        byte[] connect = new byte[] { 0x02, 0x00, 0x31, 0x0d, 0x0a };
-                        Log.Information($"Send Command in function SerialPortOnDataReceived2 : {BitConverter.ToString(connect)}");
-                        _plcPort.Write(connect, 0, connect.Length);
+                    //if (CheckPLC == "Wait")
+                    //{
+                    //    byte[] connect = new byte[] { 0x02, 0x00, 0x31, 0x0d, 0x0a };
+                    //    Log.Information($"Send Command in function SerialPortOnDataReceived2 : {BitConverter.ToString(connect)}");
+                    //    _plcPort.Write(connect, 0, connect.Length);
 
-                        this.BeginInvoke(new MethodInvoker(delegate () { textBox_STATUS_PLC.Text = "เริ่มการปล่อยสินค้า"; }));
-                        CheckPLC = "Fast";
-                    }
-                    else if (CheckPLC == "Fast")
-                    {
-                        CheckPLC = "Slow";
-                    }
-                    else if (CheckPLC == "Slow")
-                    {
-                        CheckPLC = "Stop";
-                    }
+                    //    this.BeginInvoke(new MethodInvoker(delegate () { textBox_STATUS_PLC.Text = "เริ่มการปล่อยสินค้า"; }));
+                    //    CheckPLC = "Fast";
+                    //}
+                    //else if (CheckPLC == "Fast")
+                    //{
+                    //    CheckPLC = "Slow";
+                    //}
+                    //else if (CheckPLC == "Slow")
+                    //{
+                    //    CheckPLC = "Stop";
+                    //}
 
 
                     //this.BeginInvoke(new MethodInvoker(delegate () { textBox_STATUS_PLC.Text = "เครื่องบรรจุพร้อมใช้งาน"; }));
@@ -384,27 +386,7 @@ namespace TRUCKSCALE_TVO.W4
                     }
 
 
-                    try
-                    {
-                        byte[] connect = new byte[] { 0x02, 0x00, 0x16, 0x0d, 0x0a };
-                        Log.Information($"Send Command in function frm_wgh_FormClosing : {BitConverter.ToString(connect)}");
-                        _plcPort.Write(connect, 0, connect.Length);
-
-                        _plcPort.Close();
-
-                        isRead = false;
-                        _scalePort.Close();
-                        tmProcessWeightWithPLC.Stop();
-                        tmCheckPlcAvailable.Stop();
-
-                        e.Cancel = false;
-                    }
-
-                    catch (Exception ex)
-                    {
-                        Log.Error($"Send Command in function frm_wgh_FormClosing : {ex.Message}");
-                        e.Cancel = false;
-                    }
+                 
 
 
                 }
@@ -413,7 +395,29 @@ namespace TRUCKSCALE_TVO.W4
                     e.Cancel = true;
                 }
             }
-          
+
+            try
+            {
+                byte[] connect = new byte[] { 0x02, 0x00, 0x16, 0x0d, 0x0a };
+                Log.Information($"Send Command in function frm_wgh_FormClosing : {BitConverter.ToString(connect)}");
+                _plcPort.Write(connect, 0, connect.Length);
+
+                _plcPort.Close();
+
+                isRead = false;
+                _scalePort.Close();
+                tmProcessWeightWithPLC.Stop();
+                tmCheckPlcAvailable.Stop();
+
+                e.Cancel = false;
+            }
+
+            catch (Exception ex)
+            {
+                Log.Error($"Send Command in function frm_wgh_FormClosing : {ex.Message}");
+                e.Cancel = false;
+            }
+
         }
 
         private void frm_wgh_Leave(object sender, EventArgs e)
@@ -480,10 +484,10 @@ namespace TRUCKSCALE_TVO.W4
 
                 // บันทึกข้อมูลชั่งเข้าไปที่ Data center
 
-                finish_Weight.DeleteOrderByQueueNo(WeightModel.queue_no);  // ลบข้อมูลเก่าก่อนเพื่อความมั่งใจไม่ให้เกิด duplicate
+                finish_Weight.DeleteOrderByQueueNoDataCenter(WeightModel.queue_no);  // ลบข้อมูลเก่าก่อนเพื่อความมั่งใจไม่ให้เกิด duplicate
                 if (!finish_Weight.InsertToCenter(WeightModel))
                 {
-                    DialogResult results = MessageBox.Show($"เกิดข้อผิดผลาดในการบันทึกข้อมูล \n\nERROR : {finish_Weight.ERR} \n\nคุณต้องการดำเนินการต่อหรือไม่?", "Local server", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    DialogResult results = MessageBox.Show($"เกิดข้อผิดผลาดในการบันทึกข้อมูล \n\nERROR : {finish_Weight.ERR} \n\nคุณต้องการดำเนินการต่อหรือไม่?", "Data server", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     if (results == DialogResult.No)
                     {
                         // ลบข้อมูลที่ Local ที่ได้สร้างไฟ
@@ -494,6 +498,9 @@ namespace TRUCKSCALE_TVO.W4
                         }
                     }
                 }
+
+                tmProcessWeightWithPLC.Stop();
+                tmCheckPlcAvailable.Start();
 
                 // ส่งข้อมูลเข้า SAP
                 SendDataToSap();
@@ -606,6 +613,9 @@ namespace TRUCKSCALE_TVO.W4
                 return;
             }
 
+            byte[] connect = new byte[] { 0x02, 0x00, 0x15, 0x0d, 0x0a };
+            _plcPort.Write(connect, 0, connect.Length);
+
             // เปิด Timer สำหรับเช็ค PLC
             tmCheckPlcAvailable.Start();
             ExitWithQuestion = true; // ตั้งเป็นออกให้ถามก่อน
@@ -674,31 +684,20 @@ namespace TRUCKSCALE_TVO.W4
                             myProgressBar1.Value = Convert.ToInt32(forProgressBarValue);
                         }
 
-
-                        int qty = Convert.ToInt32(textBox_QTY_frm_wgh.Text) - (Convert.ToInt32(lbl_Weighting.Text) - Convert.ToInt32(textBox_Weight_Car.Text));
+                        int weigthCar = Convert.ToInt32(textBox_Weight_Car.Text); // น้ำหนักรถ
+                        int weightCurrent = Convert.ToInt32(lbl_Weighting.Text); // นัำหนักปัจจุบัน
+                        int netCurrent = weightCurrent - weigthCar; // น้ำหนักสุทธิ์ปัจจุบันหลังลบกับน้ำหนักสินค้า
+                        int weightRange = Convert.ToInt32(tb_Net.Text); // ช่วงน้ำหนัก
+                        int mainFeed = Convert.ToInt32(textBox_Percent_Mainfeed_frm_wgh.Text);
+                        int freeFall = Convert.ToInt32(textBox_Percent_Freefail_frm_wgh.Text);
+                        int qty = WeightModel.QTY - netCurrent;
                         textBox_QTY_AVAIL_frm_wgh.Text = qty.ToString();
 
-                        textBox_STATUS_PLC.Text = "ปล่อยสินค้าเร็ว";
+                       
 
 
-                        //------------main feed ---------
-                        if (Convert.ToInt32(tb_Net.Text) >= (Convert.ToInt32(textBox_QTY_frm_wgh.Text) - Convert.ToInt32(textBox_Percent_Mainfeed_frm_wgh.Text)))
-                        {
-                            Log.Information($"Weight main fall");
-                            if (lbl_mainfeed.BackColor == Color.Transparent)
-                            {
-                                byte[] connect = new byte[] { 0x02, 0x00, 0x32, 0x0d, 0x0a };
-                                Log.Information($"Send Command in function timer2_tick : {BitConverter.ToString(connect)}");
-                                _plcPort.Write(connect, 0, connect.Length);
-
-                                lbl_mainfeed.BackColor = Color.Lime;
-                                lbl_freefall.BackColor = Color.Transparent;
-                                textBox_STATUS_PLC.Text = "ปล่อยสินค้าช้าๆ";
-                            }
-                        }
-
-                        //------------freefall-----------
-                        else if (Convert.ToInt32(tb_Net.Text) >= (Convert.ToInt32(textBox_QTY_frm_wgh.Text) - Convert.ToInt32(textBox_Percent_Freefail_frm_wgh.Text)))
+                         //------------freefall-----------
+                        if (Convert.ToInt32(tb_Net.Text) >= (Convert.ToInt32(textBox_QTY_frm_wgh.Text) - Convert.ToInt32(textBox_Percent_Freefail_frm_wgh.Text)))
                         {
                             Log.Information($"Weight free fall");
                             if (lbl_freefall.BackColor == Color.Transparent)
@@ -713,6 +712,24 @@ namespace TRUCKSCALE_TVO.W4
                                 textBox_STATUS_PLC.Text = "รอสินค้าที่เหลือลงมาจนหมด";
                             }
                         }
+
+                        //------------main feed ---------
+                        else if (weightRange >= (WeightModel.QTY - mainFeed))
+                        {
+                            Log.Information($"Weight main fall");
+                            if (lbl_mainfeed.BackColor == Color.Transparent)
+                            {
+                                byte[] connect = new byte[] { 0x02, 0x00, 0x32, 0x0d, 0x0a };
+                                Log.Information($"Send Command in function timer2_tick : {BitConverter.ToString(connect)}");
+                                _plcPort.Write(connect, 0, connect.Length);
+
+                                lbl_mainfeed.BackColor = Color.Lime;
+                                lbl_freefall.BackColor = Color.Transparent;
+                                textBox_STATUS_PLC.Text = "ปล่อยสินค้าช้าๆ";
+                            }
+                        }
+
+                       
 
 
                         if ((Convert.ToInt32(textBox_QTY_AVAIL_frm_wgh.Text) <= 0) || (Convert.ToInt32(textBox_QTY_AVAIL_frm_wgh.Text) <= Convert.ToInt32(tb_maxmin.Text)))
@@ -733,14 +750,13 @@ namespace TRUCKSCALE_TVO.W4
                             button_WG_OUT.Enabled = true;
                             button_WG_OUT.BackColor = Color.Yellow;
                         }
-
                     }
                 }
             }
             catch { }
         }
 
-        private void button_WG_IN_Click(object sender, EventArgs e)
+        private async void button_WG_IN_Click(object sender, EventArgs e)
         {
             // เช็คว่าได้คีย์น้ำหนักที่ต้องการสินค้าหรือไม่
             int qty = 0;
@@ -808,9 +824,15 @@ namespace TRUCKSCALE_TVO.W4
                     // ส่งคำสั่งไปที่ PLC 
                     CheckPLC = "Wait";
                     Log.Information("------------------ ส่งคำสั่ง");
-                    byte[] connect = new byte[] { 0x02, 0x00, 0x15, 0x0d, 0x0a };
-                    _plcPort.Write(connect, 0, connect.Length);
+                    byte[] connect = new byte[] { 0x02, 0x00, 0x35, 0x0d, 0x0a };
                     Log.Information($"TX : {BitConverter.ToString(connect)}");
+                    _plcPort.Write(connect, 0, connect.Length);
+
+                    await Task.Delay(500);
+                     connect = new byte[] { 0x02, 0x00, 0x31, 0x0d, 0x0a };
+                    Log.Information($"TX : {BitConverter.ToString(connect)}");
+                    _plcPort.Write(connect, 0, connect.Length);
+                    textBox_STATUS_PLC.Text = "ปล่อยสินค้าเร็ว";
                 }
                 catch (Exception ex)
                 {
@@ -824,6 +846,10 @@ namespace TRUCKSCALE_TVO.W4
                     }
                     return;
                 }
+
+                WeightModel.QTY = qty; // กำหนดค่าน้ำหนักใหม่อีกครั้ง
+
+                tmCheckPlcAvailable.Stop(); // หยุดการเช็คความพร้อมของ PLC
 
                 // export qr code
                 SaveEncryptedQr(WeightModel, WeightModel.queue_no);

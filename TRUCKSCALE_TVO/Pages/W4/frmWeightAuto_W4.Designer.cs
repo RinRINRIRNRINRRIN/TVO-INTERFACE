@@ -1371,7 +1371,7 @@ namespace TRUCKSCALE_TVO.W4
             this.textBox_Percent_Freefail_frm_wgh.Name = "textBox_Percent_Freefail_frm_wgh";
             this.textBox_Percent_Freefail_frm_wgh.Size = new System.Drawing.Size(131, 31);
             this.textBox_Percent_Freefail_frm_wgh.TabIndex = 76;
-            this.textBox_Percent_Freefail_frm_wgh.Text = "5";
+            this.textBox_Percent_Freefail_frm_wgh.Text = "200";
             this.textBox_Percent_Freefail_frm_wgh.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
             // textBox_Percent_Mainfeed_frm_wgh
@@ -1385,7 +1385,7 @@ namespace TRUCKSCALE_TVO.W4
             this.textBox_Percent_Mainfeed_frm_wgh.Name = "textBox_Percent_Mainfeed_frm_wgh";
             this.textBox_Percent_Mainfeed_frm_wgh.Size = new System.Drawing.Size(132, 31);
             this.textBox_Percent_Mainfeed_frm_wgh.TabIndex = 77;
-            this.textBox_Percent_Mainfeed_frm_wgh.Text = "85";
+            this.textBox_Percent_Mainfeed_frm_wgh.Text = "1000";
             this.textBox_Percent_Mainfeed_frm_wgh.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
             // textBox_STATUS_PLC
