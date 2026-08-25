@@ -18,6 +18,7 @@ using TRUCKSCALE_TVO.Models;
 using TRUCKSCALE_TVO.Service;
 using TRUCKSCALE_TVO.SQL;
 using ZXing;
+using Newtonsoft.Json;
 namespace TRUCKSCALE_TVO
 {
     public partial class frmWeightAuto_K72 : Form
@@ -105,7 +106,8 @@ namespace TRUCKSCALE_TVO
             // เช็คก่อนว่าจะต้องส่งข้อมูลไปที่ SAP ไหม 
             CarTypeSql carTypeSql = new CarTypeSql();
             CarTypeModel carTypeModel = carTypeSql.getTypeByCarTypeId(_weightModel.CAR_TYPE_ID);
-
+            string carTypeModelJson = JsonConvert.SerializeObject(carTypeModel);
+            Log.Information("Car type json : " + carTypeModelJson);
             if (carTypeModel != null && carTypeModel.SendSap == 1) // ส่ง sap
             {
                 JObject jsonObject;
