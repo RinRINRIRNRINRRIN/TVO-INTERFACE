@@ -653,6 +653,7 @@ namespace TRUCKSCALE_TVO.W4
             this.textBox_QTY_frm_wgh.TabIndex = 110;
             this.textBox_QTY_frm_wgh.Text = "1000";
             this.textBox_QTY_frm_wgh.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            this.textBox_QTY_frm_wgh.TextChanged += new System.EventHandler(this.textBox_QTY_frm_wgh_TextChanged);
             // 
             // textBox_QUEUE_NO_frm_wgh
             // 
@@ -1441,9 +1442,9 @@ namespace TRUCKSCALE_TVO.W4
             this.label25.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(222)));
             this.label25.Location = new System.Drawing.Point(1335, 121);
             this.label25.Name = "label25";
-            this.label25.Size = new System.Drawing.Size(31, 25);
+            this.label25.Size = new System.Drawing.Size(38, 25);
             this.label25.TabIndex = 78;
-            this.label25.Text = "%";
+            this.label25.Text = "Kg";
             this.label25.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // label35
@@ -1473,9 +1474,9 @@ namespace TRUCKSCALE_TVO.W4
             this.label26.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(222)));
             this.label26.Location = new System.Drawing.Point(1335, 155);
             this.label26.Name = "label26";
-            this.label26.Size = new System.Drawing.Size(31, 25);
+            this.label26.Size = new System.Drawing.Size(38, 25);
             this.label26.TabIndex = 79;
-            this.label26.Text = "%";
+            this.label26.Text = "Kg";
             this.label26.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // textBox_QTY_AVAIL_frm_wgh

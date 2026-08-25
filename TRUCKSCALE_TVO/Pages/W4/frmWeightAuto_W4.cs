@@ -74,6 +74,12 @@ namespace TRUCKSCALE_TVO.W4
         /// </summary>
         private int PlcCountCheck { get; set; } = 0;
 
+
+        /// <summary>
+        /// STAND BY , FAST , SLOW, CLOSE
+        /// </summary>
+        private string StatusLoad { get; set; } =  "STAND BY";
+
         // prop sap
         private string SapUser { get; set; } = "";
         private string SapPass { get; set; } = "";
@@ -287,6 +293,27 @@ namespace TRUCKSCALE_TVO.W4
 
                         decimal.TryParse(Weight1, out this.Weight);
                         this.BeginInvoke(new MethodInvoker(delegate () { lbl_Weighting.Text = Weight.ToString(); }));
+
+                        if (CheckStatus != "LOAD_WG")
+                        {
+                            //// แสดงน้ำหนักควบคุมการ Load (น้ำหนักสุทธิ)
+                            //if (WeightModel.TRUCK_MAX_LOAD > 0) // ผู้ใช้ยังไม่ได้กำหนดน้ำหนักตามกฏหมายกำหนดหรือไม่มีข้อมูลมาจรก carq
+                            //{
+                            //    BeginInvoke(new MethodInvoker(delegate ()
+                            //    {
+                            //        textBox_Weight_Limit_LOAD_frm_wgh.Text = (WeightModel.TRUCK_MAX_LOAD - Weight).ToString();
+                            //    }));
+                            //}
+                            BeginInvoke(new MethodInvoker(delegate ()
+                            {
+                                textBox_Weight_Limit_LOAD_frm_wgh.Text = (WeightModel.TRUCK_MAX_LOAD - Weight).ToString();
+                            }));
+                        }
+                       // else
+                            //BeginInvoke(new MethodInvoker(delegate ()
+                            //{
+                            //    textBox_Weight_Limit_LOAD_frm_wgh.Text = (WeightModel.TRUCK_MAX_LOAD - Weight).ToString();
+                            //}));
                     }
                 }
                 else 
@@ -352,6 +379,11 @@ namespace TRUCKSCALE_TVO.W4
                 //MessageBox.Show("PLC");
                 Log.Error($"Send commmand error in function tm_PLC_tick : {ex.Message}");
             }
+        }
+
+        private void textBox_QTY_frm_wgh_TextChanged(object sender, EventArgs e)
+        {
+
         }
 
         private void frm_wgh_FormClosing(object sender, FormClosingEventArgs e)
@@ -463,6 +495,7 @@ namespace TRUCKSCALE_TVO.W4
                 // ผู้ใช้เริ่มบันทึกและ ให้เก็บข้อมูลไปที่ Model
                 WeightModel.Weight_net = int.Parse(snapWeightNet);
                 WeightModel.WeightOut = int.Parse(snapWeightOut);
+                WeightModel.WeightState = "SECOND";
 
                 // เช็คน้ำหนักต้องอยู่ในช่วง MAX-MIN
                 if (WeightModel.Weight_net <= (WeightModel.QTY - maxMin) && WeightModel.Weight_net >= (WeightModel.QTY - maxMin))
@@ -475,10 +508,18 @@ namespace TRUCKSCALE_TVO.W4
 
                 // บันทึกข้อมูลชั่งเข้าไปที่ Local server
                 finish_weight finish_Weight = new finish_weight();
+                frist_weight frist_Weight = new frist_weight();
                 finish_Weight.DeleteOrderByQueueNo(WeightModel.queue_no); // ลบข้อมูลเก่าก่อนเพื่อความมั่งใจไม่ให้เกิด duplicate
                 if (!finish_Weight.InsertToLocal(WeightModel))
                 {
                     MessageBox.Show($"เกิดข้อผิดผลาดในการบันทึกข้อมูล \n\nERROR : {finish_Weight.ERR}", "Local server", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                // ปรับสถานะ first weight form process to success
+                if (!frist_Weight.UPDATE_WEIGHT_STATE(WeightModel.queue_no))
+                {
+                    MessageBox.Show($"Error \n {frist_Weight.ERR}", "Update Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
 
@@ -499,6 +540,7 @@ namespace TRUCKSCALE_TVO.W4
                     }
                 }
 
+                
                 tmProcessWeightWithPLC.Stop();
                 tmCheckPlcAvailable.Start();
 
@@ -593,7 +635,7 @@ namespace TRUCKSCALE_TVO.W4
                 lbl_Note.Text = WeightModel.NOTE;
 
                 textBox_QUEUE_PLANING_frm_wgh.Text = WeightModel.QPLANNING;
-                textBox_Weight_Limit_LOAD_frm_wgh.Text = WeightModel.TRUCK_MAX_LOAD.ToString();
+               // textBox_Weight_Limit_LOAD_frm_wgh.Text = WeightModel.TRUCK_MAX_LOAD.ToString();
                 if(WeightModel.TRUCK_TYPE != "" && WeightModel.TRUCK_MAX_LOAD > 0)
                 {
                 comboBox_Type_Car.Items.Add($"{WeightModel.TRUCK_TYPE} | {WeightModel.TRUCK_MAX_LOAD}");
@@ -620,7 +662,7 @@ namespace TRUCKSCALE_TVO.W4
             tmCheckPlcAvailable.Start();
             ExitWithQuestion = true; // ตั้งเป็นออกให้ถามก่อน
 
-             MaximizeBox = false;
+            MaximizeBox = false;
             MinimizeBox = false;
         }
 
@@ -658,14 +700,23 @@ namespace TRUCKSCALE_TVO.W4
                     if (lbl_Weighting.Text == "ERROR") { /* --- */ }
                     else
                     {
+                        int weigthCar = Convert.ToInt32(textBox_Weight_Car.Text); // น้ำหนักรถ
+                        int weightCurrent = Convert.ToInt32(lbl_Weighting.Text); // นัำหนักปัจจุบัน
+                        int netCurrent = weightCurrent - weigthCar; // น้ำหนักสุทธิ์ปัจจุบันหลังลบกับน้ำหนักสินค้า
+                        int weightRange = Convert.ToInt32(tb_maxmin.Text); // ช่วงน้ำหนัก
+                       
+                        int mainFeed = Convert.ToInt32(textBox_Percent_Mainfeed_frm_wgh.Text);
+                        int freeFall = Convert.ToInt32(textBox_Percent_Freefail_frm_wgh.Text);
+                        int qtyRemaining = WeightModel.QTY - netCurrent; // นน.สินค้าคงเหลือหลังจากปล่อยลงรถไปแล้ว 
 
-                        int.TryParse(lbl_Fix.Text, out fixLox);
-                        totalLoad = (WeightModel.TRUCK_MAX_LOAD - WeightModel.Weight_in) - fixLox;
-                        this.textBox_Weight_Limit_LOAD_frm_wgh.Text = totalLoad.ToString();
 
-                        int qtynet = Convert.ToInt32(lbl_Weighting.Text) - WeightModel.Weight_in;
-                        tb_Net.Text = qtynet.ToString();
+                        // คำนวนน้ำหนักสุทธิ ณ ขณะนั้นที่ปล่อยจ่ายลงรถ
+                        int qtynet = Convert.ToInt32(weightCurrent) - WeightModel.Weight_in; // นน.ปัจจุบัน - น้ำหนักรถ
+                        int weightNetCurrent = qtynet; // นน.สุทธิที่ปล่อยสินค้าลงรถ ณ ขณะ นั้น
 
+                        tb_Net.Text = weightNetCurrent.ToString();
+
+                        // คำนวนการแสดง progressbar
                         decimal forProgressBarMaximum = WeightModel.QTY;
                         forProgressBarMaximum = (forProgressBarMaximum / forProgressBarMaximum) * 100;
                         myProgressBar1.Maximum = Convert.ToInt32(forProgressBarMaximum);
@@ -684,39 +735,18 @@ namespace TRUCKSCALE_TVO.W4
                             myProgressBar1.Value = Convert.ToInt32(forProgressBarValue);
                         }
 
-                        int weigthCar = Convert.ToInt32(textBox_Weight_Car.Text); // น้ำหนักรถ
-                        int weightCurrent = Convert.ToInt32(lbl_Weighting.Text); // นัำหนักปัจจุบัน
-                        int netCurrent = weightCurrent - weigthCar; // น้ำหนักสุทธิ์ปัจจุบันหลังลบกับน้ำหนักสินค้า
-                        int weightRange = Convert.ToInt32(tb_Net.Text); // ช่วงน้ำหนัก
-                        int mainFeed = Convert.ToInt32(textBox_Percent_Mainfeed_frm_wgh.Text);
-                        int freeFall = Convert.ToInt32(textBox_Percent_Freefail_frm_wgh.Text);
-                        int qty = WeightModel.QTY - netCurrent;
-                        textBox_QTY_AVAIL_frm_wgh.Text = qty.ToString();
 
-                       
+                        // แสดงน้ำหนักสินค้าคงเหลือ ณ ขณะ นั้น
+                        textBox_QTY_AVAIL_frm_wgh.Text = qtyRemaining.ToString();
 
-
-                         //------------freefall-----------
-                        if (Convert.ToInt32(tb_Net.Text) >= (Convert.ToInt32(textBox_QTY_frm_wgh.Text) - Convert.ToInt32(textBox_Percent_Freefail_frm_wgh.Text)))
-                        {
-                            Log.Information($"Weight free fall");
-                            if (lbl_freefall.BackColor == Color.Transparent)
-                            {
-
-                                byte[] connect = new byte[] { 0x02, 0x00, 0x16, 0x0d, 0x0a };
-                                Log.Information($"Send Command in function timer2_tick : {BitConverter.ToString(connect)}");
-                                _plcPort.Write(connect, 0, connect.Length);
-
-                                lbl_mainfeed.BackColor = Color.Transparent;
-                                lbl_freefall.BackColor = Color.Lime;
-                                textBox_STATUS_PLC.Text = "รอสินค้าที่เหลือลงมาจนหมด";
-                            }
-                        }
 
                         //------------main feed ---------
-                        else if (weightRange >= (WeightModel.QTY - mainFeed))
+                        if(StatusLoad == "FAST")
+                        if (weightNetCurrent >= (WeightModel.QTY - mainFeed))
                         {
-                            Log.Information($"Weight main fall");
+                                // กำหนดค่าสถานะการ Load ใหม่
+                                StatusLoad = "SLOW";
+                            Log.Information($"Slow feed loading.......");
                             if (lbl_mainfeed.BackColor == Color.Transparent)
                             {
                                 byte[] connect = new byte[] { 0x02, 0x00, 0x32, 0x0d, 0x0a };
@@ -729,13 +759,32 @@ namespace TRUCKSCALE_TVO.W4
                             }
                         }
 
-                       
-
-
-                        if ((Convert.ToInt32(textBox_QTY_AVAIL_frm_wgh.Text) <= 0) || (Convert.ToInt32(textBox_QTY_AVAIL_frm_wgh.Text) <= Convert.ToInt32(tb_maxmin.Text)))
+                        //------------freefall-----------
+                        if(StatusLoad == "SLOW")
                         {
-                            Log.Information($"Weight eles");
-                            CheckStatus = "OUT_WG";
+                            if (weightNetCurrent >= (WeightModel.QTY - freeFall))
+                            {
+                                // กำหนดค่าสถานะการ Load ใหม่
+                                StatusLoad = "CLOSE";
+                                Log.Information($"Close feed loading.......");
+                                if (lbl_freefall.BackColor == Color.Transparent)
+                                {
+                                    // ไม่ต้องส่งคำสั่งไป Log 
+
+                                    lbl_mainfeed.BackColor = Color.Transparent;
+                                    lbl_freefall.BackColor = Color.Lime;
+                                    textBox_STATUS_PLC.Text = "รอสินค้าที่เหลือลงมาจนหมด";
+                                }
+                            }
+                        }
+
+                        if(StatusLoad == "CLOSE")
+                        if (qtyRemaining <= 0 || qtyRemaining <= weightRange)
+                        {
+                            // กำหนดค่าสถานะการ Load ใหม่
+                            StatusLoad = "CLOSE";
+                            Log.Information($"Close feed loading.......");
+                            //CheckStatus = "OUT_WG";
 
                             byte[] connect = new byte[] { 0x02, 0x00, 0x16, 0x0d, 0x0a };
                             Log.Information($"Send Command in function timer2_tick : {BitConverter.ToString(connect)}");
@@ -833,6 +882,8 @@ namespace TRUCKSCALE_TVO.W4
                     Log.Information($"TX : {BitConverter.ToString(connect)}");
                     _plcPort.Write(connect, 0, connect.Length);
                     textBox_STATUS_PLC.Text = "ปล่อยสินค้าเร็ว";
+
+                    StatusLoad = "FAST";
                 }
                 catch (Exception ex)
                 {
@@ -846,7 +897,6 @@ namespace TRUCKSCALE_TVO.W4
                     }
                     return;
                 }
-
                 WeightModel.QTY = qty; // กำหนดค่าน้ำหนักใหม่อีกครั้ง
 
                 tmCheckPlcAvailable.Stop(); // หยุดการเช็คความพร้อมของ PLC
@@ -855,7 +905,6 @@ namespace TRUCKSCALE_TVO.W4
                 SaveEncryptedQr(WeightModel, WeightModel.queue_no);
                 // ส่งข้อมูลเข้า SAP
                 SendDataToSap();
-
 
                 // แสดงน้ำหนักรถให้ผู้ใช้เห็น
                 textBox_Weight_Car.Text = WeightModel.Weight_in.ToString();
