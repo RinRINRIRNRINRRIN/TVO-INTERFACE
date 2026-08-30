@@ -270,10 +270,15 @@ namespace TRUCKSCALE_TVO
                 try
                 {
                     string result = scale.GetWeight(scalePort);
-                    BeginInvoke(new MethodInvoker(delegate ()
+                    int weightIn;
+                    if(int.TryParse(scale.LastWeight,out weightIn))
                     {
-                        lblWeight.Text = result.ToString();
-                    }));
+                        BeginInvoke(new MethodInvoker(delegate ()
+                        {
+                            lblWeight.Text = weightIn.ToString();
+                        }));
+                    }
+
                 }
                 catch (Exception ex)
                 {

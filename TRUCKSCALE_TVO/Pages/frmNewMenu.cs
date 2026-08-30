@@ -1,6 +1,4 @@
 ﻿using ClosedXML.Excel;
-using LibVLCSharp.Shared;
-using LibVLCSharp.WinForms;
 using Microsoft.SqlServer.Management.SqlParser.SqlCodeDom;
 using System;
 using System.Configuration;
@@ -29,9 +27,6 @@ namespace TRUCKSCALE_TVO
 
             HideAllSubMenus();
         }
-
-        private LibVLC _libVLC;
-        private MediaPlayer _mediaPlayer;
         private System.Windows.Forms.Timer menuTimer;
 
         private Control activeMainMenu = null; // ป้อนเก็บว่ากำลัง hover ปุ่มหลักไหนอยู่
@@ -93,8 +88,8 @@ namespace TRUCKSCALE_TVO
 
         private void PlayVideo()
         {
-            var media = new Media(_libVLC, Application.StartupPath+"\\cover.mp4", FromType.FromPath);
-            _mediaPlayer.Play(media);
+            //var media = new Media(_libVLC, Application.StartupPath+"\\cover.mp4", FromType.FromPath);
+            //_mediaPlayer.Play(media);
             // ปรับสัดส่วนให้ยืดเต็มพื้นที่ VideoView
            // _mediaPlayer.AspectRatio = $"{videoView1.Width}:{videoView1.Height}";
 

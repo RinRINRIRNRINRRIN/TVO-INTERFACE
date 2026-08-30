@@ -1,6 +1,4 @@
-﻿using DocumentFormat.OpenXml.Office.PowerPoint.Y2021.M06.Main;
-using LibVLCSharp.Shared;
-using Serilog;
+﻿using Serilog;
 using System;
 using System.Configuration;
 using System.Drawing;
@@ -25,9 +23,9 @@ namespace TRUCKSCALE_TVO
 
             this.Text ="โปรแกรมเครื่องชั่งรถบรรทุก " + PROGRAM_TYPE;
         }
+
         private string PROGRAM_TYPE { get; set; }
-        private LibVLC _libVLC;
-        private MediaPlayer _mediaPlayer;
+
         private  void frm_main_Load(object sender, EventArgs e)
         {
             lbl_Plant.Text = config._plant;
@@ -47,8 +45,8 @@ namespace TRUCKSCALE_TVO
 
         private void PlayVideo()
         {
-            var media = new Media(_libVLC, @"C:\Users\User\Desktop\cover.mp4", FromType.FromPath);
-            _mediaPlayer.Play(media);
+            //var media = new Media(_libVLC, @"C:\Users\User\Desktop\cover.mp4", FromType.FromPath);
+            //_mediaPlayer.Play(media);
             // ปรับสัดส่วนให้ยืดเต็มพื้นที่ VideoView
            // _mediaPlayer.AspectRatio = $"{videoView1.Width}:{videoView1.Height}";
 
