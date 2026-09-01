@@ -36,7 +36,7 @@ namespace TRUCKSCALE_TVO
             gbAlert.Location = new Point(x, y);
             lblWeightAlert.Visible = false;
             weightModel.WeightStationIn = config._station;
-            weightModel.WeightStationOut = config._plant;
+            weightModel.WeightStationOut = config._station;
 
             // x = (panel2.Width - flowLayoutPanel1.Width) / 2;
             // y = (panel2.Height - flowLayoutPanel1.Height) / 2;
@@ -80,6 +80,12 @@ namespace TRUCKSCALE_TVO
         private Sap4Hana sap4Hana;
 
         #region Local Function
+
+        void logResponseSAP()
+        {
+            Log.Information("======================================== Response SAP");
+            Log.Information("Response : " + sap4Hana.Response);
+        }
 
         /// <summary>
         /// First weight or Second weight
@@ -132,6 +138,7 @@ namespace TRUCKSCALE_TVO
                         else
                             MessageBox.Show($"ส่งข้อมูลไม่สำเเร็จ กรุณาลองใหม่อีกครั้งที่หน้าเมนูส่งข้อมูล SAP \nReponse Exmessage: {sap4Hana.Response}", "ส่งข้อมูล SAP ไม่สำเร็จ", MessageBoxButtons.OK, MessageBoxIcon.Warning);
 
+                        logResponseSAP();
                         break;
                     case "SECOND":
                         jsonObject = JObject.FromObject(_weightModel);
@@ -144,6 +151,7 @@ namespace TRUCKSCALE_TVO
                         else
                             MessageBox.Show($"ส่งข้อมูลไม่สำเเร็จ กรุณาลองใหม่อีกครั้งที่หน้าเมนูส่งข้อมูล SAP \nReponse Exmessage: {sap4Hana.Response}", "ส่งข้อมูล SAP ไม่สำเร็จ", MessageBoxButtons.OK, MessageBoxIcon.Warning);
 
+                        logResponseSAP();
                         break;
                 }
             }
@@ -1642,7 +1650,7 @@ namespace TRUCKSCALE_TVO
             _weightModel.WeightStationOut = config._station;
             _weightModel.DateOut = DateTime.Now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.CreateSpecificCulture("en-EN"));
             _weightModel.TimeOut = DateTime.Now.ToString("HH:mm:ss", System.Globalization.CultureInfo.CreateSpecificCulture("en-EN"));
-            _weightModel.WeightStationOut = config._plant;
+            _weightModel.WeightStationOut = config._station;
 
             finish_weight finishWeight = new finish_weight();
 
