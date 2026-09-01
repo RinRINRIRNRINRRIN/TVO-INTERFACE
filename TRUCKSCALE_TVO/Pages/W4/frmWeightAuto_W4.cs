@@ -496,6 +496,9 @@ namespace TRUCKSCALE_TVO.W4
                 WeightModel.Weight_net = int.Parse(snapWeightNet);
                 WeightModel.WeightOut = int.Parse(snapWeightOut);
                 WeightModel.WeightState = "SECOND";
+                // กำหนดเวลา
+                WeightModel.DateOut = DateTime.Now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.CreateSpecificCulture("en-EN"));
+                WeightModel.TimeOut = DateTime.Now.ToString("HH:mm:ss", System.Globalization.CultureInfo.CreateSpecificCulture("en-EN"));
 
                 // เช็คน้ำหนักต้องอยู่ในช่วง MAX-MIN
                 if (WeightModel.Weight_net <= (WeightModel.QTY - maxMin) && WeightModel.Weight_net >= (WeightModel.QTY - maxMin))
