@@ -100,7 +100,7 @@ namespace TRUCKSCALE_TVO
                 WeightModel.WeightState = "FIRST";
                 WeightModel.queue_no = frist_Weight.SELECT_GENERATE();
                 WeightModel.WeightStationIn = config._station;
-                WeightModel.WeightStationOut = "";
+                WeightModel.WeightStationOut = config._station;
                 WeightModel.DateIn = DateTime.Now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.CreateSpecificCulture("en-EN"));
                 WeightModel.TimeIn = DateTime.Now.ToString("HH:mm:ss", System.Globalization.CultureInfo.CreateSpecificCulture("en-EN"));
             }
@@ -329,8 +329,8 @@ namespace TRUCKSCALE_TVO
         private async void btnSearch_Click(object sender, EventArgs e)
         {
             Button btn = sender as Button;
-            this.Enabled = false;
             WeightModel weightModel = GetFirstWeight(txtQrId.Text);
+            this.Enabled = false;   
             if (weightModel != null)
             {
                 if(ProgramType == "FIREBANK")
@@ -339,17 +339,18 @@ namespace TRUCKSCALE_TVO
                     this.Hide();
                     frmWeightManual.ShowDialog();
                     this.Show();
-                    return;
                 }
-
-                // กำหนดค่าไปที่ WeightModel เพื่อให้ W4 and K72 รับค่าได้
-                string[] truckTypeAndLoad = weightModel.TRUCK_TYPE.Split('|');
-                WeightModel = weightModel;
-                WeightModel.TRUCK_TYPE = truckTypeAndLoad[0].Trim();
-                WeightModel.TRUCK_MAX_LOAD = int.Parse(truckTypeAndLoad[1].Trim());
-                // ซ่อนหน้าข้อมูลแสดงป็อปอัพให้ผู้ใช้เลือก
-                pnInformation.Visible = false;
-                gbNextForm.Visible = true;
+                else
+                {
+                    // กำหนดค่าไปที่ WeightModel เพื่อให้ W4 and K72 รับค่าได้
+                    string[] truckTypeAndLoad = weightModel.TRUCK_TYPE.Split('|');
+                    WeightModel = weightModel;
+                    WeightModel.TRUCK_TYPE = truckTypeAndLoad[0].Trim();
+                    WeightModel.TRUCK_MAX_LOAD = int.Parse(truckTypeAndLoad[1].Trim());
+                    // ซ่อนหน้าข้อมูลแสดงป็อปอัพให้ผู้ใช้เลือก
+                    pnInformation.Visible = false;
+                    gbNextForm.Visible = true;
+                }
             }
             else
             {
@@ -375,7 +376,9 @@ namespace TRUCKSCALE_TVO
                 if (model != null)
                 {
                     frmWeightManual frmWeightManual = new frmWeightManual(model, "");
+                    this.Hide();
                     frmWeightManual.ShowDialog();
+                    this.Show();
                 }
                 else
                 {
@@ -566,11 +569,12 @@ namespace TRUCKSCALE_TVO
                         this.Hide();
                         frm.ShowDialog();
                         this.Show();
-                        return;
                     }
-
-                    gbNextForm.Visible = true;
-                    pnInformation.Visible = false;
+                    else
+                    {
+                        gbNextForm.Visible = true;
+                        pnInformation.Visible = false;
+                    }
                 }
                 else
                 {
