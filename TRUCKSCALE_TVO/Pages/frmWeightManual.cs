@@ -85,6 +85,12 @@ namespace TRUCKSCALE_TVO
             }
         }
 
+        void logResponseSAP()
+        {
+            Log.Information("======================================== Response SAP");
+            Log.Information("Response : " + sap4Hana.Response);
+        }
+
         /// <summary>
         /// First weight or Second weight
         /// </summary>
@@ -131,7 +137,7 @@ namespace TRUCKSCALE_TVO
                         }
                         else
                             MessageBox.Show($"ส่งข้อมูลไม่สำเเร็จ กรุณาลองใหม่อีกครั้งที่หน้าเมนูส่งข้อมูล SAP \nReponse Exmessage: {sap4Hana.Response}", "ส่งข้อมูล SAP ไม่สำเร็จ", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-
+                        logResponseSAP();
                         break;
                     case "SECOND":
                         jsonObject = JObject.FromObject(_weightModel);
@@ -143,7 +149,7 @@ namespace TRUCKSCALE_TVO
                         }
                         else
                             MessageBox.Show($"ส่งข้อมูลไม่สำเเร็จ กรุณาลองใหม่อีกครั้งที่หน้าเมนูส่งข้อมูล SAP \nReponse Exmessage: {sap4Hana.Response}", "ส่งข้อมูล SAP ไม่สำเร็จ", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-
+                        logResponseSAP();
                         break;
                 }
             }

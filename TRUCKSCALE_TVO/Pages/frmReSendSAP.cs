@@ -98,6 +98,11 @@ namespace TRUCKSCALE_TVO
             }
         }
 
+        void logResponseSAP()
+        {
+            Log.Information("======================================== Response SAP");
+            Log.Information("Response : " + sap4Hana.Response);
+        }
         async Task senddataToSap(string type)
         {
             Log.Information("======================================== Send data to sap");
@@ -126,7 +131,7 @@ namespace TRUCKSCALE_TVO
                                 if (jsonObject == null) // เช็คว่าหลังจาก convert ค่าแล้วข้อมูลมีหรือไม่
                                 {
                                     MessageBox.Show($"เกิดข้อผิดผลาดในการ convert ข้อมูลก่อนส่งไปหา SAP", "ส่งข้อมูล SAP ไม่สำเร็จ", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
+                                    return;
                                 }
 
                                 // ส่งข้อมูลไปที่ SAP
@@ -138,6 +143,8 @@ namespace TRUCKSCALE_TVO
                                 }
                                 else
                                     firstWeightDb1.UPDATE_STATUS_SAP(model.queue_no); // update status when post to sap success
+
+                                logResponseSAP();
                                 await Task.Delay(100);
                             }
                             break;
@@ -163,7 +170,8 @@ namespace TRUCKSCALE_TVO
                                 }
                                 else
                                     finishWeightDb.UPDATE_STATUS_SEND_SAP(model.queue_no); // update status when post to sap success
-                               
+
+                                logResponseSAP();
                                 await Task.Delay(100);
                             }
                             break;
