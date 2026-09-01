@@ -211,7 +211,7 @@ namespace TRUCKSCALE_TVO
             this.Account_ToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("Account_ToolStripMenuItem.Image")));
             this.Account_ToolStripMenuItem.Name = "Account_ToolStripMenuItem";
             this.Account_ToolStripMenuItem.Size = new System.Drawing.Size(158, 42);
-            this.Account_ToolStripMenuItem.Text = "(F5) บัญชีผู้ใช้งาน";
+            this.Account_ToolStripMenuItem.Text = "(F4) บัญชีผู้ใช้งาน";
             this.Account_ToolStripMenuItem.Click += new System.EventHandler(this.บญชผใชงานToolStripMenuItem_Click);
             // 
             // Setting_ToolStripMenuItem
@@ -222,20 +222,20 @@ namespace TRUCKSCALE_TVO
             this.Setting_ToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("Setting_ToolStripMenuItem.Image")));
             this.Setting_ToolStripMenuItem.Name = "Setting_ToolStripMenuItem";
             this.Setting_ToolStripMenuItem.Size = new System.Drawing.Size(110, 42);
-            this.Setting_ToolStripMenuItem.Text = "(F6) ตั้งค่า";
+            this.Setting_ToolStripMenuItem.Text = "(F5) ตั้งค่า";
             this.Setting_ToolStripMenuItem.Click += new System.EventHandler(this.Setting_ToolStripMenuItem_Click);
             // 
             // pLCToolStripMenuItem
             // 
             this.pLCToolStripMenuItem.Name = "pLCToolStripMenuItem";
-            this.pLCToolStripMenuItem.Size = new System.Drawing.Size(128, 42);
+            this.pLCToolStripMenuItem.Size = new System.Drawing.Size(180, 42);
             this.pLCToolStripMenuItem.Text = "PLC";
             this.pLCToolStripMenuItem.Click += new System.EventHandler(this.pLCToolStripMenuItem_Click);
             // 
             // ระบบToolStripMenuItem
             // 
             this.ระบบToolStripMenuItem.Name = "ระบบToolStripMenuItem";
-            this.ระบบToolStripMenuItem.Size = new System.Drawing.Size(128, 42);
+            this.ระบบToolStripMenuItem.Size = new System.Drawing.Size(180, 42);
             this.ระบบToolStripMenuItem.Text = "ระบบ";
             this.ระบบToolStripMenuItem.Click += new System.EventHandler(this.ระบบToolStripMenuItem_Click);
             // 
