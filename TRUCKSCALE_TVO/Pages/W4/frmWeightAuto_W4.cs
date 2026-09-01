@@ -113,6 +113,12 @@ namespace TRUCKSCALE_TVO.W4
             }
         }
 
+        void logResponseSAP()
+        {
+            Log.Information("======================================== Response SAP");
+            Log.Information("Response : " + sap4Hana.Response);
+        }
+
         /// <summary>
         /// First weight or Second weight
         /// </summary>
@@ -129,9 +135,6 @@ namespace TRUCKSCALE_TVO.W4
                 BAGUOM = WeightModel.UOM;
                 BAGQTY = decimal.Parse(WeightModel.QTY.ToString());
             }
-
-            WeightModel.DateOut = DateTime.Now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.CreateSpecificCulture("en-EN"));
-            WeightModel.TimeOut = DateTime.Now.ToString("HH:mm:ss", System.Globalization.CultureInfo.CreateSpecificCulture("en-EN"));
 
             // เช็คก่อนว่าจะต้องส่งข้อมูลไปที่ SAP ไหม 
             CarTypeSql carTypeSql = new CarTypeSql();
@@ -161,6 +164,7 @@ namespace TRUCKSCALE_TVO.W4
                         else
                             MessageBox.Show($"ส่งข้อมูลไม่สำเเร็จ กรุณาลองใหม่อีกครั้งที่หน้าเมนูส่งข้อมูล SAP \nReponse Exmessage: {sap4Hana.Response}", "ส่งข้อมูล SAP ไม่สำเร็จ", MessageBoxButtons.OK, MessageBoxIcon.Warning);
 
+                        logResponseSAP();
                         break;
                     case "SECOND":
                         jsonObject = JObject.FromObject(WeightModel);
@@ -173,7 +177,7 @@ namespace TRUCKSCALE_TVO.W4
                         }
                         else
                             MessageBox.Show($"ส่งข้อมูลไม่สำเเร็จ กรุณาลองใหม่อีกครั้งที่หน้าเมนูส่งข้อมูล SAP \nReponse Exmessage: {sap4Hana.Response}", "ส่งข้อมูล SAP ไม่สำเร็จ", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-
+                        logResponseSAP();
                         break;
                 }
             }
@@ -846,6 +850,9 @@ namespace TRUCKSCALE_TVO.W4
             {
                 // กำหนดค่าน้ำหนักรถ
                 WeightModel.Weight_in = int.Parse(lbl_Weighting.Text);
+                // กำหนดเวลา
+                WeightModel.DateOut = DateTime.Now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.CreateSpecificCulture("en-EN"));
+                WeightModel.TimeOut = DateTime.Now.ToString("HH:mm:ss", System.Globalization.CultureInfo.CreateSpecificCulture("en-EN"));
                 // บันทึกข้อมูลชั่งเข้าไปที่ Local server
                 frist_weight frist_Weight = new frist_weight();
                 frist_Weight.DeleteOrderByQueueNo(WeightModel.queue_no);  // ลบข้อมูลเก่าก่อนเพื่อความมั่งใจไม่ให้เกิด duplicate
