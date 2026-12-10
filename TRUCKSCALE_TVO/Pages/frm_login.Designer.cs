@@ -183,7 +183,7 @@ namespace TRUCKSCALE_TVO
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(80, 25);
             this.label7.TabIndex = 12;
-            this.label7.Text = "V 2.1.0";
+            this.label7.Text = "V 2.1.1";
             // 
             // frm_Login
             // 

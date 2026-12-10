@@ -17,6 +17,7 @@ using System.Windows.Forms;
 using ThaiScaleTools;
 using TRUCKSCALE_TVO.functions;
 using TRUCKSCALE_TVO.Models;
+using TRUCKSCALE_TVO.Pages;
 using TRUCKSCALE_TVO.SQL;
 using TRUCKSCALE_TVO.W4;
 
@@ -266,6 +267,7 @@ namespace TRUCKSCALE_TVO.W4
 
 
             }
+            comboBox_Type_Car.Enabled = false;
         }
 
         private void _scalePort_DataReceived(object sender, SerialDataReceivedEventArgs e)
@@ -388,6 +390,16 @@ namespace TRUCKSCALE_TVO.W4
         private void textBox_QTY_frm_wgh_TextChanged(object sender, EventArgs e)
         {
 
+        }
+
+        private void btnOpenAccess_Click(object sender, EventArgs e)
+        {
+            CustomDiaLog customDiaLog = new CustomDiaLog();
+            DialogResult result = customDiaLog.ShowDialog();
+            if (result == DialogResult.OK)
+            {
+                comboBox_Type_Car.Enabled = true;
+            }
         }
 
         private void frm_wgh_FormClosing(object sender, FormClosingEventArgs e)

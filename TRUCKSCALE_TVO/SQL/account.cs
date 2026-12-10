@@ -7,7 +7,7 @@ using System.Text;
 
 namespace TRUCKSCALE_TVO.SQL
 {
-    internal class account
+    public class account
     {
 
         public string ERR { get; set; }
@@ -61,6 +61,51 @@ namespace TRUCKSCALE_TVO.SQL
             }
             return true;
         }
+
+        public bool LOGIN_FOR_EDIT(string username, string password)
+        {
+            try
+            {
+                using (SqlConnection con = new SqlConnection(server.connectionStringLocal))
+                {
+                    string sql = $"SELECT * FROM TSC_Account WHERE ID_NAME = '{username}' and (ID_LEVEL = 'admin' or ID_LEVEL = 'SuperAdmin')";
+                    using (SqlDataAdapter da = new SqlDataAdapter(sql, con))
+                    {
+                        DataTable tb = new DataTable();
+                        da.Fill(tb);
+                        // ตรวจสอบว่ามีข้อมูลผู้ใช้หรือไม่
+                        if (tb.Rows.Count == 0)
+                        {
+                            return false;
+                        }
+
+                        string _password;
+                        foreach (DataRow item in tb.Rows)
+                        {
+                            // แปลงรหัสผ่านจาก HEX to String
+                            byte[] _bytepass = fromhex(item["ID_PASSWORD"].ToString());
+                            _password = Encoding.ASCII.GetString(_bytepass);
+                            // Check password
+                            if (_password != password)
+                            {
+                                return false;
+                            }
+                        }
+                    }
+                }
+            }
+            catch (System.Exception ex)
+            {
+                ERR = ex.Message;
+                string className = ex.TargetSite.DeclaringType.Name;
+                string methodName = ex.TargetSite.Name;
+                Log.Error($"!! CLASS {className} METHOD {methodName} : {ex.Message}");
+                return false;
+            }
+            return true;
+        }
+
+
 
         public byte[] fromhex(string hex)
         {

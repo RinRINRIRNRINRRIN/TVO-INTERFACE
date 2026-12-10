@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmWeightManual));
             this.lblWeight = new System.Windows.Forms.Label();
             this.lblScaleName = new System.Windows.Forms.Label();
             this.lblStationPLANT = new System.Windows.Forms.Label();
@@ -73,6 +74,8 @@
             this.label3 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
+            this.imageList1 = new System.Windows.Forms.ImageList(this.components);
+            this.btnOpenAccess = new System.Windows.Forms.Button();
             this.pnKeyIn.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -483,7 +486,7 @@
             this.cbbCarType.ImeMode = System.Windows.Forms.ImeMode.Alpha;
             this.cbbCarType.Location = new System.Drawing.Point(145, 9);
             this.cbbCarType.Name = "cbbCarType";
-            this.cbbCarType.Size = new System.Drawing.Size(207, 29);
+            this.cbbCarType.Size = new System.Drawing.Size(170, 29);
             this.cbbCarType.TabIndex = 12;
             this.cbbCarType.DropDown += new System.EventHandler(this.cbbCarType_DropDown);
             this.cbbCarType.SelectedIndexChanged += new System.EventHandler(this.cbbCarType_SelectedIndexChanged);
@@ -535,6 +538,7 @@
             // 
             // pnKeyIn
             // 
+            this.pnKeyIn.Controls.Add(this.btnOpenAccess);
             this.pnKeyIn.Controls.Add(this.cbbCarType);
             this.pnKeyIn.Controls.Add(this.label16);
             this.pnKeyIn.Controls.Add(this.txtRemark2);
@@ -605,6 +609,24 @@
             this.label6.Text = "จังหวัดหาง";
             this.label6.TextAlign = System.Drawing.ContentAlignment.TopRight;
             this.label6.Visible = false;
+            // 
+            // imageList1
+            // 
+            this.imageList1.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("imageList1.ImageStream")));
+            this.imageList1.TransparentColor = System.Drawing.Color.Transparent;
+            this.imageList1.Images.SetKeyName(0, "edit.png");
+            // 
+            // btnOpenAccess
+            // 
+            this.btnOpenAccess.Enabled = false;
+            this.btnOpenAccess.ImageIndex = 0;
+            this.btnOpenAccess.ImageList = this.imageList1;
+            this.btnOpenAccess.Location = new System.Drawing.Point(316, 7);
+            this.btnOpenAccess.Name = "btnOpenAccess";
+            this.btnOpenAccess.Size = new System.Drawing.Size(36, 33);
+            this.btnOpenAccess.TabIndex = 168;
+            this.btnOpenAccess.UseVisualStyleBackColor = true;
+            this.btnOpenAccess.Click += new System.EventHandler(this.btnOpenAccess_Click);
             // 
             // frmWeightManual
             // 
@@ -705,5 +727,7 @@
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label6;
+        private System.Windows.Forms.ImageList imageList1;
+        private System.Windows.Forms.Button btnOpenAccess;
     }
 }

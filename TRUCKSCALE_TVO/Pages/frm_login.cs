@@ -84,7 +84,7 @@ namespace TRUCKSCALE_TVO
             {
                 if (_account.LOGIN(tb_id.Text, tb_pass.Text))
                 {
-                    frm_main Mainform = new frm_main();
+                    frm_main Mainform = new frm_main(_account);
 
                     // Check position
                     switch (_account.position)
@@ -143,9 +143,9 @@ namespace TRUCKSCALE_TVO
             if (e.KeyCode == Keys.F9)
             {
                 _account.fullname = "UserTest";
-                _account.position = "SuperAdmin";
+                _account.position = "GOD";
 
-                frm_main frm_Main = new frm_main();
+                frm_main frm_Main = new frm_main(_account);
                 this.Hide();
                 frm_Main.ShowDialog();
             }

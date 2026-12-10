@@ -26,12 +26,23 @@ namespace TRUCKSCALE_TVO
             // ดึงข้อมูล car type จากฐานข้อมูลมาเช็คว่าควรจะพิมพ์ใบอะไร
             CarTypeSql carTypeSql = new CarTypeSql();
             CarTypeModel carTypeModel=carTypeSql.getTypeByCarTypeId(_weightModel.CAR_TYPE_ID);
+
+
+
             if(carTypeSql.Err != null)
             {
                 MessageBox.Show($"เกิดข้อผิดพลาดในการดึงข้อมูลประเภทรถ กรุณาลองใหม่อีกครั้ง \n Error : {carTypeSql.Err}", "แจ้งเตือน", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 this.Close();
                 return;
             }
+
+            if (carTypeModel == null)
+            {
+                MessageBox.Show("ไม่พบ cartype โปรดตรวจสอบว่ามีการบันทึกในระบบหรือยัง\n\n เมื่อเพิ่ม cartype ในระบบแล้ว สามารถพิมพ์ตั๋วชั่งได้ที่หน้าประวัติ", "ไม่พบ cartype", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                this.Close();
+                return;
+            }
+
             // เช็คว่าจะต้องพิมพ์ใบอะไร
             switch (carTypeModel.PrintType)
             {

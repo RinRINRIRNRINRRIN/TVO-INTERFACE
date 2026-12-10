@@ -15,6 +15,7 @@ using System.Windows.Forms;
 using ThaiScaleTools;
 using TRUCKSCALE_TVO.functions;
 using TRUCKSCALE_TVO.Models;
+using TRUCKSCALE_TVO.Pages;
 using TRUCKSCALE_TVO.Service;
 using TRUCKSCALE_TVO.SQL;
 
@@ -194,8 +195,11 @@ namespace TRUCKSCALE_TVO
             txtGROUP_NAME.Text = _weightModel.GROUP_NAME;
             txtCUST_NAME.Text = _weightModel.CUST_NAME;
             lblQA_NO.Text = _weightModel.qa_no;
-
             lblQueue.Text = _weightModel.queue_no;
+
+            // กำหนดน้ำหนักสูงสุดของรถจาก CarQ เลยไม่ต้องรอให้ผู้ใช้เลือก
+            lblTRUCK_MAX_LOAD.Text = _weightModel.TRUCK_MAX_LOAD.ToString().Trim();
+
             ///txtTranfer_no.Text = _weightModel.queue_no;
             int qty = 0;
             int total = 0;
@@ -236,6 +240,12 @@ namespace TRUCKSCALE_TVO
                     txtWeightIn.Visible = false;
                     btnSave.Text = "บันทึกชั่ง เข้า";
                     txtTranfer_no.Text = _weightModel.queue_no;
+
+                    // แสดงรายการรถตามกฏหมายกำหนดที่ car q ส่งมาให้
+                    cbbCarType.Items.Add(_weightModel.TRUCK_TYPE);
+                    cbbCarType.SelectedIndex = 0;
+                    cbbCarType.Enabled = false;
+                    btnOpenAccess.Enabled = true; // และเปิดให้มีการเลือกรถใหม่ได้แต่จะต้องใส่รหัสก่อน
                     break;
                 case "SECOND":
                     label9.Visible = true;
@@ -248,6 +258,7 @@ namespace TRUCKSCALE_TVO
                     cbbCarType.Items.Add(_weightModel.TRUCK_TYPE);
                     cbbCarType.SelectedIndex = 0;
                     cbbCarType.Enabled = false;
+                    btnOpenAccess.Enabled = false;
                     btnSave.Text = "บันทึกชั่ง ออก";
                     txtTranfer_no.Text = _weightModel.tranfer_no;
                     break;
@@ -559,6 +570,7 @@ namespace TRUCKSCALE_TVO
 
 
             }
+            cbbCarType.Enabled = false;
         }
 
         private void txtTranfer_no_TextChanged(object sender, EventArgs e)
@@ -654,6 +666,16 @@ namespace TRUCKSCALE_TVO
 
             //e.Graphics.DrawString($"{GROUP_NAME}                                                                                         KG                                                              {weight_net}", font, Brushes.Black, new Point(110, 510));
             //e.Graphics.DrawString($"SO : {SO_NO}  DO : ", font, Brushes.Black, new Point(100, 660));
+        }
+
+        private void btnOpenAccess_Click(object sender, EventArgs e)
+        {
+            CustomDiaLog customDiaLog = new CustomDiaLog();
+            DialogResult result = customDiaLog.ShowDialog();
+            if(result == DialogResult.OK)
+            {
+                cbbCarType.Enabled = true;
+            }
         }
     }
 }

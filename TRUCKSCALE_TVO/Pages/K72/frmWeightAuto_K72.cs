@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json.Linq;
+﻿using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using Serilog;
 using System;
 using System.Configuration;
@@ -12,13 +13,13 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using ThaiScaleTools;
-using TRUCKSCALE_TVO.functions.K72;
 using TRUCKSCALE_TVO.functions;
+using TRUCKSCALE_TVO.functions.K72;
 using TRUCKSCALE_TVO.Models;
+using TRUCKSCALE_TVO.Pages;
 using TRUCKSCALE_TVO.Service;
 using TRUCKSCALE_TVO.SQL;
 using ZXing;
-using Newtonsoft.Json;
 namespace TRUCKSCALE_TVO
 {
     public partial class frmWeightAuto_K72 : Form
@@ -519,6 +520,8 @@ namespace TRUCKSCALE_TVO
             textBox_QUEUE_PLANING_frm_wgh.Text = _weightModel.QPLANNING;
             comboBox_Type_Car.Items.Add(_weightModel.TRUCK_TYPE);
             comboBox_Type_Car.SelectedIndex = 0;
+            comboBox_Type_Car.Enabled = false;
+            btn
             comboBox_ZGROUP_NAME_frm_wgh.Items.Add(_weightModel.GROUP_NAME);
             comboBox_ZGROUP_NAME_frm_wgh.SelectedIndex = 0;
             txtSO.Text = _weightModel.SO_NO;
@@ -1518,6 +1521,7 @@ namespace TRUCKSCALE_TVO
                     break;
                 }
             }
+            comboBox_Type_Car.Enabled = true;
         }
 
         private void comboBox_Type_Car_DropDown(object sender, EventArgs e)
@@ -1530,6 +1534,16 @@ namespace TRUCKSCALE_TVO
             }
         }
 
+        private void btnOpenAccess_Click(object sender, EventArgs e)
+        {
+            CustomDiaLog customDiaLog = new CustomDiaLog();
+            DialogResult result = customDiaLog.ShowDialog();
+            if (result == DialogResult.OK)
+            {
+                comboBox_Type_Car.Enabled = true;
+            }
+        }
+
         private void comboBox_Type_Car_DropDownClosed(object sender, EventArgs e)
         {
             if (comboBox_Type_Car.Text == "")
@@ -1538,6 +1552,7 @@ namespace TRUCKSCALE_TVO
                 comboBox_Type_Car.Items.Add("ประเภทรถ");
                 comboBox_Type_Car.SelectedIndex = 0;
             }
+            comboBox_Type_Car.Enabled = false;
         }
 
         private void TEXTBOX_CHANGE(object sender, EventArgs e)

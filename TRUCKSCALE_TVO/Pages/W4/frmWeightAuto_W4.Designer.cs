@@ -132,6 +132,8 @@ namespace TRUCKSCALE_TVO.W4
             this.tmCheckPlcAvailable = new System.Windows.Forms.Timer(this.components);
             this._scalePort = new System.IO.Ports.SerialPort(this.components);
             this._plcPort = new System.IO.Ports.SerialPort(this.components);
+            this.btnOpenAccess = new System.Windows.Forms.Button();
+            this.imageList1 = new System.Windows.Forms.ImageList(this.components);
             this.groupBox_MANUAL.SuspendLayout();
             this.flowLayoutPanel1.SuspendLayout();
             this.panel4.SuspendLayout();
@@ -724,6 +726,7 @@ namespace TRUCKSCALE_TVO.W4
             // 
             this.panel5.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.panel5.BackColor = System.Drawing.Color.Transparent;
+            this.panel5.Controls.Add(this.btnOpenAccess);
             this.panel5.Controls.Add(this.lblScalePort);
             this.panel5.Controls.Add(this.lblScaleName);
             this.panel5.Controls.Add(this.lblScaleStatus);
@@ -1206,6 +1209,8 @@ namespace TRUCKSCALE_TVO.W4
             this.comboBox_Type_Car.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
+            this.comboBox_Type_Car.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboBox_Type_Car.Enabled = false;
             this.comboBox_Type_Car.Font = new System.Drawing.Font("Microsoft Sans Serif", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(222)));
             this.comboBox_Type_Car.ForeColor = System.Drawing.Color.Black;
             this.comboBox_Type_Car.FormattingEnabled = true;
@@ -1607,6 +1612,23 @@ namespace TRUCKSCALE_TVO.W4
             // 
             this._plcPort.DataReceived += new System.IO.Ports.SerialDataReceivedEventHandler(this._plcPort_DataReceived);
             // 
+            // btnOpenAccess
+            // 
+            this.btnOpenAccess.ImageIndex = 0;
+            this.btnOpenAccess.ImageList = this.imageList1;
+            this.btnOpenAccess.Location = new System.Drawing.Point(1564, 11);
+            this.btnOpenAccess.Name = "btnOpenAccess";
+            this.btnOpenAccess.Size = new System.Drawing.Size(36, 33);
+            this.btnOpenAccess.TabIndex = 162;
+            this.btnOpenAccess.UseVisualStyleBackColor = true;
+            this.btnOpenAccess.Click += new System.EventHandler(this.btnOpenAccess_Click);
+            // 
+            // imageList1
+            // 
+            this.imageList1.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("imageList1.ImageStream")));
+            this.imageList1.TransparentColor = System.Drawing.Color.Transparent;
+            this.imageList1.Images.SetKeyName(0, "edit.png");
+            // 
             // frmWeightAuto_W4
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -1740,5 +1762,7 @@ namespace TRUCKSCALE_TVO.W4
         private System.Windows.Forms.Label lblScaleName;
         private System.IO.Ports.SerialPort _plcPort;
         private System.Windows.Forms.FlowLayoutPanel flowLayoutPanel1;
+        private System.Windows.Forms.Button btnOpenAccess;
+        private System.Windows.Forms.ImageList imageList1;
     }
 }

@@ -14,11 +14,12 @@ namespace TRUCKSCALE_TVO
 {
     public partial class frm_main : Form
     {
-        public frm_main()
+        private readonly account _account;
+        public frm_main(account account)
         {
             InitializeComponent();
-          
 
+            _account = account;
             PROGRAM_TYPE = ConfigurationManager.AppSettings["PROGRAM_TYPE"];
 
             this.Text ="โปรแกรมเครื่องชั่งรถบรรทุก " + PROGRAM_TYPE;
@@ -65,7 +66,7 @@ namespace TRUCKSCALE_TVO
         private void บญชผใชงานToolStripMenuItem_Click(object sender, EventArgs e)// ปุ่ม Menu ออกจากระบบ
         {
 
-            frm_account AccountForm = new frm_account();
+            frm_account AccountForm = new frm_account(_account);
             AccountForm.ShowDialog();
 
         }

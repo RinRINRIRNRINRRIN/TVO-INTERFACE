@@ -8,10 +8,11 @@ namespace TRUCKSCALE_TVO
 {
     public partial class frm_account : Form
     {
-        public frm_account()
+        private readonly account _account;
+        public frm_account(account account)
         {
             InitializeComponent();
-
+            _account = account;
             #region CheckLevel
             if (_account.position == "GOD")
             {
@@ -52,9 +53,6 @@ namespace TRUCKSCALE_TVO
             #endregion
 
         }
-
-
-        account _account = new account();
 
         private string[] LevelAccountstr = new[] { "SuperAdmin", "Admin", "Operator", "User" };
         private string[] LevelAccountstr1 = new[] { "Admin", "Operator", "User" };
@@ -164,7 +162,7 @@ namespace TRUCKSCALE_TVO
                     }
                 }
 
-                if (_account.INSERT(textBox_Username.Text, passhex, cbbLevel.Text, cbb_plant.Text, tb_station_id.Text))
+                if (_account.INSERT(textBox_Username.Text, passhex, cbbLevel.Text, "1","1"))
                 {
                     ClearFrom();
                     MessageBox.Show("เพิ่มข้อมูลผู้ใช้สำเร็จ");
@@ -195,7 +193,7 @@ namespace TRUCKSCALE_TVO
                 }
 
                 // อัพเดทข้อมูล
-                if (_account.UPDATE(textBox_Username.Text, passhex, cbbLevel.Text, cbb_plant.Text, tb_station_id.Text, _usernameDGV))
+                if (_account.UPDATE(textBox_Username.Text, passhex, cbbLevel.Text, "1","1", _usernameDGV))
                 {
                     ClearFrom();
                     MessageBox.Show("แก้ไขข้อมูลสำเร็จ");
@@ -240,9 +238,9 @@ namespace TRUCKSCALE_TVO
                         textBox_Username.Text = _usernameDGV;
                         byte[] a = _account.fromhex(dataGridView1.Rows[e.RowIndex].Cells["cl_password"].Value.ToString());
                         textBox_Password.Text = Encoding.ASCII.GetString(a);
-                        cbb_plant.Text = dataGridView1.Rows[e.RowIndex].Cells["cl_plant"].Value.ToString();
+                       // cbb_plant.Text = dataGridView1.Rows[e.RowIndex].Cells["cl_plant"].Value.ToString();
                         cbbLevel.Text = dataGridView1.Rows[e.RowIndex].Cells["cl_level"].Value.ToString();
-                        tb_station_id.Text = dataGridView1.Rows[e.RowIndex].Cells["cl_stationID"].Value.ToString();
+                       //tb_station_id.Text = dataGridView1.Rows[e.RowIndex].Cells["cl_stationID"].Value.ToString();
                         break;
                 }
             }
